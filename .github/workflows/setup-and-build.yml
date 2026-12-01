@@ -727,6 +727,3 @@ jobs:
         run: |
           cp build/app/outputs/flutter-apk/app-release.apk gymlog.apk
           gh release create "build-${{ github.run_number }}" gymlog.apk --title "Gym Log build ${{ github.run_number }}" --notes "APK جاهز للتثبيت من الموبDAB7KUzq        GH_TOKEN: ${{ github.token }}
-        run: |
-          cp build/app/outputs/flutter-apk/app-release.apk gymlog.apk
-          gh release create "build-${{ github.run_number }}" gymlog.apk --title "Gym Log build ${{ github.run_number }}" --notes "APK جاهز للتثبيت من الموبايل"
