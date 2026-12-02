@@ -1,5 +1,6 @@
 import 'dart:math' as m;
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'data.dart';
 import 'ui.dart';
 
@@ -102,7 +103,7 @@ class Viewer extends StatefulWidget {
 
 class _VS extends State<Viewer> with SingleTickerProviderStateMixin {
   late final Pat def;
-  late final dynamic tk;
+  late final Ticker tk;
   double t = 0, yaw = .7, pitch = .15, speed = 1;
   bool paused = false;
   Duration last = Duration.zero;
@@ -223,7 +224,12 @@ class _Pt extends CustomPainter {
       for (final s in fr.segs.where((s) => s.tags.contains('abs') || s.tags.contains('back'))) {
         zs..add(s.a[2])..add(s.b[2]);
       }
-      final z0 = zs.reduce(m.min) - .25, z1 = zs.reduce(m.max) + .1;
+      var zmin = zs.first, zmax = zs.first;
+      for (final z in zs) {
+        if (z < zmin) zmin = z;
+        if (z > zmax) zmax = z;
+      }
+      final z0 = zmin - .25, z1 = zmax + .1;
       L.add(_L(pj([0, by, z0]), pj([0, by, z1]), .07, ['bench']));
     }
     L.sort((p, q) => (q.a[2] + q.b[2]).compareTo(p.a[2] + p.b[2]));

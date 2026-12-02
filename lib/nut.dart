@@ -19,7 +19,7 @@ double? fv(Map f, String k, double g) {
 String fmt(double? v, [String d = 'غير متاح']) =>
     v == null ? d : (v == v.roundToDouble() ? v.toStringAsFixed(0) : v.toStringAsFixed(1));
 Map<String, double> calcM(Map f, double g) =>
-    {'k': fv(f, 'k', g) ?? 0, 'p': fv(f, 'p', g) ?? 0, 'c': fv(f, 'c', g) ?? 0, 'f': fv(f, 'f', g) ?? 0};
+    {'k': fv(f, 'k', g) ?? 0.0, 'p': fv(f, 'p', g) ?? 0.0, 'c': fv(f, 'c', g) ?? 0.0, 'f': fv(f, 'f', g) ?? 0.0};
 String mealNow() {
   final h = DateTime.now().hour;
   return h < 11 ? 'فطار' : h < 17 ? 'غداء' : h < 21 ? 'عشاء' : 'سناك';
