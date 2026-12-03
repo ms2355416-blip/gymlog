@@ -728,14 +728,22 @@ jobs:
           grep -E "error" analyze.log | head -30 > errs.txt || true
           while IFS= read -r l; do echo "::error::$l"; done < errs.txt
           { echo '### Dart errors'; echo '```'; cat errs.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-      - name: Build APK
+      - name: Flutter doctor
+        continue-on-error: true
+        run: flutter doctor -v
+      - name: Build APK (with one retry)
         run: |
           set -o pipefail
-          flutter build apk --release 2>&1 | tee build.log
+          for i in 1 2; do
+            if flutter build apk --release 2>&1 | tee build.log; then break; fi
+            echo "محاولة $i فشلت - إعادة المحاولة بعد 20 ثانية"; sleep 20
+          done
+          test -f build/app/outputs/flutter-apk/app-release.apk
       - name: Show build errors
         if: failure()
         run: |
-          grep -E "Error|error:|\.dart:[0-9]+" build.log | head -30 > berrs.txt || true
+          grep -A 14 "What went wrong" build.log | head -45 > berrs.txt || true
+          grep -E "Error resolving|Caused by|Could not|Unsupported|\.dart:[0-9]+" build.log | head -20 >> berrs.txt || true
           while IFS= read -r l; do echo "::error::$l"; done < berrs.txt
           { echo '### Build errors'; echo '```'; cat berrs.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
