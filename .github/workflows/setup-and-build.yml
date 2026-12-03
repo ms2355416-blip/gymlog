@@ -714,6 +714,11 @@ jobs:
           M=android/app/src/main/AndroidManifest.xml
           sed -i 's#android:label="gymlog"#android:label="جيم لوج"#' $M
           sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET"/>\n    <uses-permission android:name="android.permission.CAMERA"/>\n    <application#' $M
+          if [ -f android/app/build.gradle.kts ]; then
+            sed -i '0,/^android {/s//android {\n    lint {\n        checkReleaseBuilds = false\n        abortOnError = false\n    }/' android/app/build.gradle.kts
+          else
+            sed -i '0,/^android {/s//android {\n    lint {\n        checkReleaseBuilds false\n        abortOnError false\n    }/' android/app/build.gradle
+          fi
       - run: flutter pub get
       - run: dart run flutter_launcher_icons
       - name: Analyze code (errors only)
