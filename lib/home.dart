@@ -5,6 +5,7 @@ import 'data.dart';
 import 'store.dart';
 import 'ui.dart';
 import 'nut.dart';
+import 'work.dart';
 
 class Ring extends StatelessWidget {
   final double v, mx;
@@ -87,16 +88,37 @@ class _HS extends State<HomePage> {
     return 'آخر مرة ($d): ${p.where((s) => s['date'] == d).map((s) => '${s['w']}×${s['r']}').join('  ')}';
   }
 
+  void pickName(String n) {
+    store.curEx = n;
+    ex.text = n;
+    final plan = store.db['plan'] as Map?;
+    final rows = plan == null ? null : plan['rows'];
+    final row = rows is Map ? rows[n] : null;
+    if (row is Map && '${row['w']}'.isNotEmpty) {
+      w.text = '${row['w']}';
+    } else {
+      final prev = store.sets.where((s) => s['ex'] == n).toList();
+      if (prev.isNotEmpty) w.text = '${prev.last['w']}';
+    }
+    if (row is Map && '${row['reps']}'.replaceAll(RegExp(r'[^0-9]'), '').isNotEmpty) {
+      r.text = '${row['reps']}'.replaceAll(RegExp(r'[^0-9]'), '');
+    }
+    setState(() {});
+  }
+
   void add() {
     final e = ex.text.trim(), wv = double.tryParse(w.text), rv = int.tryParse(r.text);
     if (e.isEmpty || wv == null || rv == null) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('اكتب التمرين والوزن والتكرارات')));
       return;
     }
+    final prevW = store.sets.where((s) => s['ex'] == e).map((s) => num0(s['w'])).toList();
+    final isPr = wv > 0 && prevW.isNotEmpty && wv > prevW.reduce((a, b) => a > b ? a : b);
     store.sets.add({'id': DateTime.now().millisecondsSinceEpoch, 'date': today(), 'ex': e, 'w': wv, 'r': rv});
     store.curEx = e;
     r.clear();
     store.touch();
+    if (isPr) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('رقم قياسي جديد في $e: $wv كجم!')));
     final s = int.parse(rs);
     if (s > 0) startRest(s);
   }
@@ -113,6 +135,11 @@ class _HS extends State<HomePage> {
       (gr[s['ex'] as String] ??= []).add(s);
     }
     final lastS = last();
+    final wk0 = DateTime.now().subtract(Duration(days: DateTime.now().weekday % 7));
+    final doneW = store.sets.where((s) => (s['date'] as String).compareTo(iso(wk0)) >= 0).map((s) => s['date']).toSet().length;
+    final goalW = num0(store.db['weekGoal']).toInt().clamp(1, 7);
+    final pool = EXS.where((e) => e.cat.isEmpty).toList();
+    final ed = pool[(DateTime.now().millisecondsSinceEpoch ~/ 86400000) % pool.length];
     return ListView(padding: const EdgeInsets.all(14), children: [
       Row(children: [
         Container(
@@ -163,6 +190,37 @@ class _HS extends State<HomePage> {
       gap(10),
       row2(tile(c, Icons.water_drop, '+ كوب مياه', () => store.water(250)), tile(c, Icons.list_alt, 'جدولي', () => store.go(1, w: 1))),
       gap(12),
+      card(c, Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          Expanded(child: Text('هدف الأسبوع: $doneW من $goalW تمرين', style: TextStyle(fontWeight: FontWeight.w700, color: c.tx))),
+          IconButton(
+              onPressed: () {
+                store.db['weekGoal'] = (goalW - 1).clamp(1, 7);
+                store.touch();
+              },
+              icon: Icon(Icons.remove_circle_outline, color: c.mu)),
+          IconButton(
+              onPressed: () {
+                store.db['weekGoal'] = (goalW + 1).clamp(1, 7);
+                store.touch();
+              },
+              icon: const Icon(Icons.add_circle_outline, color: kAc))
+        ]),
+        progBar(c, '', doneW.toDouble(), goalW.toDouble(), 'تمرين')
+      ])),
+      GestureDetector(
+          onTap: () => showEx(context, ed),
+          child: card(c, Row(children: [
+            Container(width: 44, height: 44, decoration: BoxDecoration(color: c.c2, borderRadius: BorderRadius.circular(12)), child: const Icon(Icons.lightbulb_outline, color: kAc)),
+            const SizedBox(width: 12),
+            Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('تمرين اليوم المقترح', style: TextStyle(color: c.mu, fontSize: 12)),
+              Text(ed.n, style: TextStyle(fontWeight: FontWeight.w800, color: c.tx)),
+              Text('${ed.en} • ${gName[ed.pri]}', style: TextStyle(color: c.mu, fontSize: 12))
+            ])),
+            Icon(Icons.chevron_left, color: c.mu)
+          ]))),
       if (plan != null)
         card(c, Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
@@ -176,11 +234,7 @@ class _HS extends State<HomePage> {
           ]),
           chipsWrap([
             for (final n in (plan['ex'] as List).cast<String>())
-              pill(c, n, gr.containsKey(n), () {
-                store.curEx = n;
-                ex.text = n;
-                setState(() {});
-              })
+              pill(c, n, gr.containsKey(n), () => pickName(n))
           ])
         ])),
       card(c, Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

@@ -9,15 +9,24 @@ double num0(dynamic v) => v is num ? v.toDouble() : 0.0;
 
 class Ex {
   final int id, lv;
-  final String n, eq, pt, pri;
+  final String n, en, eq, pt, pri, cat;
   final List<String> sec;
-  Ex(this.id, this.n, this.eq, this.pt, this.pri, this.sec, this.lv);
+  Ex(this.id, this.n, this.en, this.eq, this.pt, this.pri, this.sec, this.lv, this.cat);
 }
 
-final List<Ex> EXS = rawEx.trim().split('\n').asMap().entries.map((e) {
-  final a = e.value.split('|');
-  return Ex(e.key, a[0], a[1], a[2], a[3], a[4].isEmpty ? <String>[] : a[4].split(','), int.parse(a[5]));
-}).toList();
+final List<Ex> EXS = () {
+  final out = <Ex>[];
+  final a = rawEx.trim().split('\n');
+  for (var i = 0; i < a.length; i++) {
+    final p = a[i].split('|');
+    out.add(Ex(out.length, p[0], i < enEx.length ? enEx[i] : p[0], p[1], p[2], p[3], p[4].isEmpty ? <String>[] : p[4].split(','), int.parse(p[5]), ''));
+  }
+  for (final l in rawEx2.trim().split('\n')) {
+    final p = l.split('|');
+    out.add(Ex(out.length, p[1], p[0], p[2], p[3], p[4], p[5].isEmpty ? <String>[] : p[5].split(','), int.parse(p[6]), p.length > 7 ? p[7] : ''));
+  }
+  return out;
+}();
 final Map<String, Ex> BY = {for (final e in EXS) e.n: e};
 final List<Map<String, dynamic>> FOODS = rawFood.trim().split('\n').map((l) {
   final a = l.split('|');
@@ -38,7 +47,7 @@ class Store extends ChangeNotifier {
         'sets': [], 'body': [], 'meas': [], 'food': [], 'fav': [], 'draft': [], 'photos': [],
         'supp': {}, 'xs': [], 'water': {}, 'routines': [],
         'goals': {'kcal': 2500, 'p': 150, 'c': 280, 'f': 70, 'w': 3000},
-        'plan': null
+        'plan': null, 'favEx': [], 'weekGoal': 4
       };
 
   Future<void> init() async {

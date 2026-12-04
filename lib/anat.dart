@@ -43,6 +43,8 @@ Frame buildFrame(List<double> P, bool bench) {
   add(_ad(mid, nf, -.07), _ad(nb, nf, -.07), .11, ['back']);
   add(_ad(mid, nf, .03), _ad(nb, nf, .03), .12, ['chest']);
   add(hd, hd, .1, []);
+  add(nb, hd, .05, ['neck']);
+  add(_ad(O, nf, -.07), _ad(mid, nf, -.07), .11, ['lowerback']);
   final gl = _ad(O, nf, -.08);
   add(gl, gl, .1, ['glutes']);
   for (final s in [1.0, -1.0]) {
@@ -239,7 +241,7 @@ class _Pt extends CustomPainter {
           ? (dark ? const Color(0xFF3A4254) : const Color(0xFFC3CBD8))
           : base;
       var al = 1.0;
-      final isP = pri.contains('full') || s.tags.any((x) => pri.contains(x));
+      final isP = pri.contains('full') || pri.contains('fullbody') || s.tags.any((x) => pri.contains(x));
       final isS = !isP && s.tags.any((x) => sec.contains(x));
       if (isP) {
         col = const Color(0xFFFF4D6D);

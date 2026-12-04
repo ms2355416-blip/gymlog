@@ -56,7 +56,27 @@ class ProgPage extends StatefulWidget {
 class _PS extends State<ProgPage> {
   final bw = TextEditingController(), note = TextEditingController();
   final ms = List.generate(4, (_) => TextEditingController());
+  final pt = TextEditingController(), pb = TextEditingController(text: '20');
+  String plateMsg = '';
   String? sel;
+
+  void plates() {
+    final t = double.tryParse(pt.text), b = double.tryParse(pb.text) ?? 20;
+    if (t == null || t <= b) {
+      setState(() => plateMsg = 'الوزن لازم يكون أكبر من وزن البار');
+      return;
+    }
+    var rest = (t - b) / 2;
+    final out = <String>[];
+    for (final pl in [25.0, 20.0, 15.0, 10.0, 5.0, 2.5, 1.25]) {
+      final n = (rest / pl + 1e-9).floor();
+      if (n > 0) {
+        out.add('$n×${pl % 1 == 0 ? pl.toStringAsFixed(0) : pl}');
+        rest -= n * pl;
+      }
+    }
+    setState(() => plateMsg = 'على كل جانب: ${out.join(' + ')}${rest > .01 ? ' (باقي ${rest.toStringAsFixed(2)} كجم مش متاح)' : ''}');
+  }
 
   Future<void> addPhoto(ImageSource src) async {
     final x = await ImagePicker().pickImage(source: src, maxWidth: 1000, imageQuality: 75);
@@ -211,6 +231,14 @@ class _PS extends State<ProgPage> {
                   child: ClipRRect(borderRadius: BorderRadius.circular(10), child: Image.file(File(p['path'] as String), fit: BoxFit.cover)))
           ])
         ]
+      ])),
+      card(c, Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text('حاسبة الأقراص', style: TextStyle(fontWeight: FontWeight.w700, color: c.tx)),
+        gap(8),
+        row2(field(c, pt, 'الوزن المطلوب كجم', nm: true), field(c, pb, 'وزن البار', nm: true)),
+        gap(8),
+        btn(c, 'احسب', plates),
+        if (plateMsg.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 8), child: Text(plateMsg, style: TextStyle(color: c.mu)))
       ])),
       card(c, Row(children: [
         Expanded(child: btn(c, 'نسخ البيانات', () async {

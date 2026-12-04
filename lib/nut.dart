@@ -137,6 +137,43 @@ class _FS extends State<FoodSheet> {
   }
 }
 
+const fdcKey = String.fromEnvironment('FDC_KEY');
+
+Future<dynamic> cachedGet(String key, String url, {bool Function(dynamic)? ok}) async {
+  final k = 'cache:$key';
+  final s = store.sp.getString(k);
+  if (s != null) {
+    try {
+      return jsonDecode(s);
+    } catch (_) {}
+  }
+  final r = await http.get(Uri.parse(url), headers: ua);
+  final d = jsonDecode(r.body);
+  if (ok == null || ok(d)) store.sp.setString(k, r.body);
+  return d;
+}
+
+Map<String, dynamic>? usdaMap(dynamic f) {
+  if (f is! Map) return null;
+  double? g(List<int> ids) {
+    for (final n in (f['foodNutrients'] as List? ?? [])) {
+      if (n is Map && ids.contains(n['nutrientId']) && n['value'] is num) return (n['value'] as num).toDouble();
+    }
+    return null;
+  }
+
+  return {
+    'n': '${f['description']}',
+    'cat': 'USDA',
+    'k': g([1008, 2047, 2048]),
+    'p': g([1003]),
+    'c': g([1005]),
+    'f': g([1004]),
+    'fi': g([1079]),
+    'su': g([2000, 1063])
+  };
+}
+
 class ScanPage extends StatefulWidget {
   final BuildContext parent;
   const ScanPage(this.parent, {super.key});
@@ -144,22 +181,31 @@ class ScanPage extends StatefulWidget {
   State<ScanPage> createState() => _SP();
 }
 
-class _SP extends State<ScanPage> {
+class _SP extends State<ScanPage> with SingleTickerProviderStateMixin {
   final man = TextEditingController();
-  bool busy = false;
-  String msg = 'وجّه الكاميرا للباركود';
+  final ctl = MobileScannerController(facing: CameraFacing.back, detectionSpeed: DetectionSpeed.noDuplicates);
+  late final AnimationController anim = AnimationController(vsync: this, duration: const Duration(milliseconds: 1800))..repeat(reverse: true);
+  bool busy = false, torch = false;
+  String msg = 'وجّه الكاميرا للباركود داخل الإطار';
+
+  @override
+  void dispose() {
+    anim.dispose();
+    ctl.dispose();
+    man.dispose();
+    super.dispose();
+  }
 
   Future<void> find(String code) async {
     if (busy || code.isEmpty) return;
+    HapticFeedback.mediumImpact();
     setState(() {
       busy = true;
       msg = 'جاري البحث عن $code...';
     });
     try {
-      final r = await http.get(
-          Uri.parse('https://world.openfoodfacts.org/api/v3/product/${Uri.encodeComponent(code)}.json?fields=product_name,brands,nutriments'),
-          headers: ua);
-      final d = jsonDecode(r.body);
+      final d = await cachedGet('off:$code', 'https://world.openfoodfacts.org/api/v3/product/${Uri.encodeComponent(code)}.json?fields=product_name,brands,nutriments',
+          ok: (x) => x is Map && x['product'] != null);
       final f = d is Map ? offMap(d['product']) : null;
       if (f == null) {
         setState(() {
@@ -181,29 +227,81 @@ class _SP extends State<ScanPage> {
 
   @override
   Widget build(BuildContext c) => Scaffold(
-      appBar: AppBar(title: const Text('مسح الباركود')),
-      body: Padding(
-          padding: const EdgeInsets.all(14),
-          child: Column(children: [
-            ClipRRect(
-                borderRadius: BorderRadius.circular(16),
-                child: SizedBox(
-                    height: 300,
-                    child: MobileScanner(onDetect: (cap) {
-                      if (cap.barcodes.isNotEmpty) {
-                        final v = cap.barcodes.first.rawValue;
-                        if (v != null) find(v);
-                      }
-                    }))),
-            gap(10),
-            Text(msg, style: TextStyle(color: c.mu)),
-            gap(10),
-            Row(children: [
-              Expanded(child: field(c, man, 'أو اكتب رقم الباركود', nm: true)),
-              const SizedBox(width: 8),
-              SizedBox(width: 90, child: btn(c, 'بحث', () => find(man.text.trim())))
-            ])
-          ])));
+      backgroundColor: Colors.black,
+      body: Stack(fit: StackFit.expand, children: [
+        MobileScanner(
+            controller: ctl,
+            onDetect: (cap) {
+              if (cap.barcodes.isNotEmpty) {
+                final v = cap.barcodes.first.rawValue;
+                if (v != null) find(v);
+              }
+            }),
+        AnimatedBuilder(animation: anim, builder: (_, __) => CustomPaint(size: Size.infinite, painter: _Ov(anim.value))),
+        SafeArea(
+            child: Column(children: [
+          Padding(
+              padding: const EdgeInsets.all(8),
+              child: Row(children: [
+                IconButton(onPressed: () => Navigator.pop(c), icon: const Icon(Icons.arrow_forward, color: Colors.white)),
+                const Expanded(child: Text('مسح الباركود', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700))),
+                IconButton(
+                    onPressed: () async {
+                      await ctl.toggleTorch();
+                      setState(() => torch = !torch);
+                    },
+                    icon: Icon(torch ? Icons.flash_on : Icons.flash_off, color: torch ? kAc : Colors.white)),
+                IconButton(onPressed: () => ctl.switchCamera(), icon: const Icon(Icons.cameraswitch, color: Colors.white))
+              ])),
+          const Spacer(),
+          Container(
+              margin: const EdgeInsets.all(14),
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(color: const Color(0xE6161B22), borderRadius: BorderRadius.circular(18)),
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                if (busy) const Padding(padding: EdgeInsets.only(bottom: 8), child: LinearProgressIndicator(color: kAc)),
+                Text(msg, style: const TextStyle(color: Colors.white70), textAlign: TextAlign.center),
+                gap(10),
+                Row(children: [
+                  Expanded(child: field(c, man, 'أو اكتب رقم الباركود', nm: true)),
+                  const SizedBox(width: 8),
+                  SizedBox(width: 90, child: btn(c, 'بحث', () => find(man.text.trim())))
+                ])
+              ]))
+        ]))
+      ]));
+}
+
+class _Ov extends CustomPainter {
+  final double t;
+  _Ov(this.t);
+  @override
+  void paint(Canvas cv, Size s) {
+    final w = s.width * .78, h = w * .62;
+    final rect = Rect.fromCenter(center: Offset(s.width / 2, s.height * .4), width: w, height: h);
+    final rr = RRect.fromRectAndRadius(rect, const Radius.circular(18));
+    final dim = Path.combine(PathOperation.difference, Path()..addRect(Offset.zero & s), Path()..addRRect(rr));
+    cv.drawPath(dim, Paint()..color = const Color(0x99000000));
+    final cp = Paint()
+      ..color = kAc
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 4
+      ..strokeCap = StrokeCap.round;
+    const L = 28.0;
+    for (final sx in [0, 1]) {
+      for (final sy in [0, 1]) {
+        final x = sx == 0 ? rect.left : rect.right, y = sy == 0 ? rect.top : rect.bottom;
+        final dx = sx == 0 ? L : -L, dy = sy == 0 ? L : -L;
+        cv.drawLine(Offset(x, y), Offset(x + dx, y), cp);
+        cv.drawLine(Offset(x, y), Offset(x, y + dy), cp);
+      }
+    }
+    final ly = rect.top + 10 + (rect.height - 20) * t;
+    cv.drawLine(Offset(rect.left + 12, ly), Offset(rect.right - 12, ly), Paint()..color = const Color(0xCCFF4D6D)..strokeWidth = 2.5);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter o) => true;
 }
 
 class NutPage extends StatefulWidget {
@@ -220,7 +318,7 @@ class _NS extends State<NutPage> {
   List<Map<String, dynamic>> off = [];
   bool loading = false, showOff = false;
 
-  Future<void> offSearch() async {
+  Future<void> offSearch({bool usda = false}) async {
     final q = fq.text.trim();
     if (q.isEmpty) return;
     setState(() {
@@ -228,11 +326,15 @@ class _NS extends State<NutPage> {
       showOff = true;
     });
     try {
-      final r = await http.get(
-          Uri.parse('https://world.openfoodfacts.org/cgi/search.pl?search_simple=1&action=process&json=1&page_size=12&fields=product_name,brands,nutriments&search_terms=${Uri.encodeComponent(q)}'),
-          headers: ua);
-      final d = jsonDecode(r.body);
-      off = [for (final p in (d['products'] as List? ?? [])) if (offMap(p) != null) offMap(p)!];
+      if (usda) {
+        final d = await cachedGet('usda:$q', 'https://api.nal.usda.gov/fdc/v1/foods/search?query=${Uri.encodeComponent(q)}&pageSize=15&dataType=Foundation,SR%20Legacy&api_key=$fdcKey',
+            ok: (x) => x is Map && x['foods'] is List);
+        off = [for (final f in (d['foods'] as List? ?? [])) if (usdaMap(f) != null) usdaMap(f)!];
+      } else {
+        final d = await cachedGet('offs:$q', 'https://world.openfoodfacts.org/cgi/search.pl?search_simple=1&action=process&json=1&page_size=12&fields=product_name,brands,nutriments&search_terms=${Uri.encodeComponent(q)}',
+            ok: (x) => x is Map && x['products'] is List && (x['products'] as List).isNotEmpty);
+        off = [for (final p in (d['products'] as List? ?? [])) if (offMap(p) != null) offMap(p)!];
+      }
     } catch (_) {
       off = [];
     }
@@ -401,7 +503,8 @@ class _NS extends State<NutPage> {
       for (final f in (showOff ? off : L))
         itemRow(c, '${f['n']}', '${f['cat']} • لكل 100 جم', ['${fmt((f['k'] as num?)?.toDouble(), '—')} kcal', 'ب ${fmt((f['p'] as num?)?.toDouble(), '—')}'], () => showFood(c, f), i: Icons.restaurant),
       gap(6),
-      btn(c, 'ابحث في Open Food Facts', offSearch, ghost: true, i: Icons.search)
+      btn(c, 'ابحث في Open Food Facts', () => offSearch(), ghost: true, i: Icons.search),
+      if (fdcKey.isNotEmpty) ...[gap(8), btn(c, 'ابحث في USDA (اكتب بالإنجليزي)', () => offSearch(usda: true), ghost: true, i: Icons.public)]
     ];
   }
 

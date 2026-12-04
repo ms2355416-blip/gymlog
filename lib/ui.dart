@@ -73,9 +73,10 @@ Widget tile(BuildContext c, IconData i, String t, VoidCallback f) => GestureDete
 
 Widget row2(Widget a, Widget b) => Row(children: [Expanded(child: a), const SizedBox(width: 8), Expanded(child: b)]);
 
-Widget field(BuildContext c, TextEditingController ctl, String hint, {bool nm = false, void Function(String)? on}) =>
+Widget field(BuildContext c, TextEditingController ctl, String hint, {bool nm = false, void Function(String)? on, bool ro = false}) =>
     TextField(
         controller: ctl,
+        readOnly: ro,
         onChanged: on,
         keyboardType: nm ? const TextInputType.numberWithOptions(decimal: true) : TextInputType.text,
         style: TextStyle(color: c.tx),
