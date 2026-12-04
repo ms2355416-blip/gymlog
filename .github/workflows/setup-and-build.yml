@@ -43,7 +43,7 @@ jobs:
           cp -r "$RUNNER_TEMP/scaffold/android" android
           M=android/app/src/main/AndroidManifest.xml
           sed -i 's#android:label="gymlog"#android:label="جيم لوج"#' $M
-          sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET"/>\n    <uses-permission android:name="android.permission.CAMERA"/>\n    <application#' $M
+          sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET"/>\n    <uses-permission android:name="android.permission.CAMERA"/>\n    <uses-feature android:name="android.hardware.camera" android:required="false"/>\n    <uses-feature android:name="android.hardware.camera.flash" android:required="false"/>\n    <application#' $M
           if [ -f android/app/build.gradle.kts ]; then
             sed -i '0,/^android {/s//android {\n    lint {\n        checkReleaseBuilds = false\n        abortOnError = false\n    }/' android/app/build.gradle.kts
           else
@@ -66,7 +66,7 @@ jobs:
         run: |
           set -o pipefail
           for i in 1 2; do
-            if flutter build apk --release --dart-define=FDC_KEY="${{ secrets.FDC_KEY }}" 2>&1 | tee build.log; then break; fi
+            if flutter build apk --release --dart-define=FDC_KEY="${{ secrets.FDC_KEY }}" --dart-define=WORKOUTX_KEY="${{ secrets.WORKOUTX_KEY }}" 2>&1 | tee build.log; then break; fi
             echo "محاولة $i فشلت - إعادة المحاولة بعد 20 ثانية"; sleep 20
           done
           test -f build/app/outputs/flutter-apk/app-release.apk
