@@ -4,6 +4,7 @@ import 'anat.dart';
 import 'data.dart';
 import 'store.dart';
 import 'ui.dart';
+import 'wx.dart';
 
 bool isFav(Ex e) => (store.db['favEx'] as List).contains(e.n);
 
@@ -90,6 +91,8 @@ class ExSheet extends StatefulWidget {
 }
 
 class _XS extends State<ExSheet> {
+  bool real = false;
+
   Widget info(BuildContext c, String l, String v) => Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -142,7 +145,8 @@ class _XS extends State<ExSheet> {
             IconButton(onPressed: () => Navigator.pop(c), icon: Icon(Icons.close, color: c.mu))
           ]),
           gap(10),
-          Viewer(e.pt, [e.pri], e.sec),
+          segCtl(c, ['مجسم 3D', 'أنيميشن حقيقي'], real ? 1 : 0, (i) => setState(() => real = i == 1)),
+          if (real) WxGif(e.en) else Viewer(e.pt, [e.pri], e.sec),
           gap(10),
           Wrap(spacing: 16, runSpacing: 6, children: [
             dot(const Color(0xFFFF4D6D), 'أساسية: ${gName[e.pri]}'),

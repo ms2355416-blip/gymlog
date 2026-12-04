@@ -10,9 +10,10 @@ dependencies:
   shared_preferences: ^2.2.2
   http: ^1.2.0
   image_picker: ^1.0.7
-  mobile_scanner: ^5.1.1
+  mobile_scanner: ^7.1.2
   path_provider: ^2.1.2
   url_launcher: ^6.2.5
+  cached_network_image: ^3.3.1
 dev_dependencies:
   flutter_launcher_icons: ^0.13.1
   flutter_native_splash: ^2.4.0

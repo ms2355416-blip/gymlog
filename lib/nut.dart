@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
+import 'package:image_picker/image_picker.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'data.dart';
 import 'store.dart';
@@ -251,6 +252,18 @@ class _SP extends State<ScanPage> with SingleTickerProviderStateMixin {
                       setState(() => torch = !torch);
                     },
                     icon: Icon(torch ? Icons.flash_on : Icons.flash_off, color: torch ? kAc : Colors.white)),
+                IconButton(
+                    onPressed: () async {
+                      final x = await ImagePicker().pickImage(source: ImageSource.gallery);
+                      if (x == null) return;
+                      final cap = await ctl.analyzeImage(x.path);
+                      if (cap != null && cap.barcodes.isNotEmpty && cap.barcodes.first.rawValue != null) {
+                        find(cap.barcodes.first.rawValue!);
+                      } else if (mounted) {
+                        setState(() => msg = 'ماقدرتش أقرا باركود من الصورة دي');
+                      }
+                    },
+                    icon: const Icon(Icons.photo_library, color: Colors.white)),
                 IconButton(onPressed: () => ctl.switchCamera(), icon: const Icon(Icons.cameraswitch, color: Colors.white))
               ])),
           const Spacer(),
