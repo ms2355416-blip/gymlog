@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'data.dart';
+import 'data2.dart';
 
 String iso(DateTime d) => '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 String today() => iso(DateTime.now());
@@ -25,10 +26,14 @@ final List<Ex> EXS = () {
     final p = l.split('|');
     out.add(Ex(out.length, p[1], p[0], p[2], p[3], p[4], p[5].isEmpty ? <String>[] : p[5].split(','), int.parse(p[6]), p.length > 7 ? p[7] : ''));
   }
+  for (final l in rawEx3.trim().split('\n')) {
+    final p = l.split('|');
+    out.add(Ex(out.length, p[1], p[0], p[2], p[3], p[4], p[5].isEmpty ? <String>[] : p[5].split(','), int.parse(p[6]), p.length > 7 ? p[7] : ''));
+  }
   return out;
 }();
 final Map<String, Ex> BY = {for (final e in EXS) e.n: e};
-final List<Map<String, dynamic>> FOODS = rawFood.trim().split('\n').map((l) {
+final List<Map<String, dynamic>> FOODS = ('${rawFood.trim()}\n${rawFood2.trim()}\n${rawFood3.trim()}').split('\n').map((l) {
   final a = l.split('|');
   return <String, dynamic>{
     'n': a[0], 'cat': a[1], 'k': double.parse(a[2]), 'p': double.parse(a[3]),
@@ -47,7 +52,7 @@ class Store extends ChangeNotifier {
         'sets': [], 'body': [], 'meas': [], 'food': [], 'fav': [], 'draft': [], 'photos': [],
         'supp': {}, 'xs': [], 'water': {}, 'routines': [],
         'goals': {'kcal': 2500, 'p': 150, 'c': 280, 'f': 70, 'w': 3000},
-        'plan': null, 'favEx': [], 'weekGoal': 4
+        'plan': null, 'favEx': [], 'weekGoal': 4, 'theme': 0
       };
 
   Future<void> init() async {
@@ -102,6 +107,43 @@ class Store extends ChangeNotifier {
   }
 
   double waterToday() => num0((db['water'] as Map)[today()]);
+
+  int get themeIdx => num0(db['theme']).toInt().clamp(0, 2).toInt();
+
+  int bestStreak() {
+    final ds = sets.map((s) => s['date'] as String).toSet().toList()..sort();
+    var best = 0, cur = 0;
+    DateTime? prev;
+    for (final d in ds) {
+      final dt = DateTime.parse(d);
+      if (prev != null && (dt.difference(prev).inHours / 24).round() == 1) {
+        cur++;
+      } else {
+        cur = 1;
+      }
+      if (cur > best) best = cur;
+      prev = dt;
+    }
+    return best;
+  }
+
+  // عدد الأيام من آخر مرة اتدرّبت فيها كل عضلة (null = عمرك ما دربتها)
+  Map<String, int?> muscleDays() {
+    final now = DateTime.now();
+    final t0 = DateTime(now.year, now.month, now.day);
+    final out = <String, int?>{};
+    for (final s in sets) {
+      final e = BY[s['ex']];
+      if (e == null) continue;
+      final d = (t0.difference(DateTime.parse(s['date'] as String)).inHours / 24).round();
+      final o = out[e.pri];
+      if (o == null || d < o) out[e.pri] = d;
+    }
+    return out;
+  }
+
+  double volumeOn(String date) =>
+      sets.where((s) => s['date'] == date).fold(0.0, (a, s) => a + num0(s['w']) * num0(s['r']));
 }
 
 final store = Store();

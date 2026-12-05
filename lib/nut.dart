@@ -391,6 +391,25 @@ class _NS extends State<NutPage> {
       ])),
       row2(tile(c, Icons.qr_code_scanner, 'مسح باركود', () => Navigator.push(c, MaterialPageRoute(builder: (_) => ScanPage(c)))),
           tile(c, Icons.edit, 'إضافة يدوية', () => _manual(c))),
+      gap(10),
+      btn(c, 'انسخ أكل امبارح لليوم', () {
+        final yd = iso(DateTime.now().subtract(const Duration(days: 1)));
+        final Y = store.foods.where((x) => x['date'] == yd).toList();
+        if (Y.isEmpty) {
+          ScaffoldMessenger.of(c).showSnackBar(const SnackBar(content: Text('مفيش أكل متسجل امبارح')));
+          return;
+        }
+        var k = 0;
+        for (final x in Y) {
+          final m = Map<String, dynamic>.from(x as Map);
+          m['id'] = DateTime.now().millisecondsSinceEpoch + k;
+          m['date'] = today();
+          store.foods.add(m);
+          k++;
+        }
+        store.touch();
+        ScaffoldMessenger.of(c).showSnackBar(SnackBar(content: Text('اتنسخ ${Y.length} صنف')));
+      }, ghost: true, i: Icons.content_copy),
       gap(12),
       for (final m in meals)
         card(c, Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

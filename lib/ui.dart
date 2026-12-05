@@ -1,15 +1,45 @@
 import 'package:flutter/material.dart';
 
-const kAc = Color(0xFFFFC53D), kInk = Color(0xFF1B1D1F);
+const kAc = Color(0xFF5BC8F5), kInk = Color(0xFF08202B);
+const kWarn = Color(0xFFFFB020), kGood = Color(0xFF3DD68C), kBad = Color(0xFFFF5D73);
+
+/// دمبل مرسوم بلون الشعار (أزرق فاتح)
+class DbIcon extends StatelessWidget {
+  final double size;
+  final Color color;
+  const DbIcon({super.key, this.size = 24, this.color = kAc});
+  @override
+  Widget build(BuildContext c) => SizedBox(width: size, height: size, child: CustomPaint(painter: _DbP(color)));
+}
+
+class _DbP extends CustomPainter {
+  final Color col;
+  _DbP(this.col);
+  @override
+  void paint(Canvas cv, Size s) {
+    final w = s.width, h = s.height;
+    final p = Paint()..color = col..style = PaintingStyle.fill;
+    final r = Radius.circular(w * .05);
+    cv.drawRRect(RRect.fromLTRBR(w * .16, h * .44, w * .84, h * .56, Radius.circular(w * .03)), p);
+    cv.drawRRect(RRect.fromLTRBR(w * .22, h * .22, w * .34, h * .78, r), p);
+    cv.drawRRect(RRect.fromLTRBR(w * .66, h * .22, w * .78, h * .78, r), p);
+    cv.drawRRect(RRect.fromLTRBR(w * .08, h * .32, w * .19, h * .68, r), p);
+    cv.drawRRect(RRect.fromLTRBR(w * .81, h * .32, w * .92, h * .68, r), p);
+  }
+
+  @override
+  bool shouldRepaint(covariant _DbP o) => o.col != col;
+}
 
 extension Th on BuildContext {
   bool get dk => Theme.of(this).brightness == Brightness.dark;
   Color get bg => dk ? const Color(0xFF0D1117) : const Color(0xFFF2F4F7);
-  Color get c1 => dk ? const Color(0xFF161B22) : Colors.white;
+  Color get c1 => dk ? const Color(0xFF151B23) : Colors.white;
   Color get c2 => dk ? const Color(0xFF1F2630) : const Color(0xFFEEF1F5);
   Color get tx => dk ? const Color(0xFFF0F3F6) : const Color(0xFF151A21);
   Color get mu => dk ? const Color(0xFF8B95A5) : const Color(0xFF6A7482);
-  Color get ln => dk ? const Color(0xFF262D38) : const Color(0xFFDDE2E9);
+  Color get ln => dk ? const Color(0xFF232B36) : const Color(0xFFE1E6ED);
+  Color get ac => dk ? kAc : const Color(0xFF1B8FC4);
 }
 
 Widget gap(double h) => SizedBox(height: h);
@@ -17,19 +47,27 @@ Widget gap(double h) => SizedBox(height: h);
 Widget hdr(BuildContext c, String t, {Widget? trailing}) => Padding(
     padding: const EdgeInsets.only(bottom: 14),
     child: Row(children: [
+      Container(width: 5, height: 26, margin: const EdgeInsets.only(left: 10), decoration: BoxDecoration(color: kAc, borderRadius: BorderRadius.circular(3))),
       Expanded(child: Text(t, style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: c.tx))),
       if (trailing != null) trailing
     ]));
 
 Widget h2(BuildContext c, String t) => Padding(
     padding: const EdgeInsets.only(top: 14, bottom: 8),
-    child: Text(t, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: c.tx)));
+    child: Row(children: [
+      Container(width: 4, height: 16, margin: const EdgeInsets.only(left: 8), decoration: BoxDecoration(color: kAc, borderRadius: BorderRadius.circular(2))),
+      Text(t, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: c.tx))
+    ]));
 
 Widget card(BuildContext c, Widget ch) => Container(
     width: double.infinity,
     margin: const EdgeInsets.only(bottom: 12),
     padding: const EdgeInsets.all(14),
-    decoration: BoxDecoration(color: c.c1, borderRadius: BorderRadius.circular(18), border: Border.all(color: c.ln)),
+    decoration: BoxDecoration(
+        color: c.c1,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: c.ln),
+        boxShadow: [BoxShadow(color: Colors.black.withOpacity(c.dk ? .25 : .05), blurRadius: 12, offset: const Offset(0, 4))]),
     child: ch);
 
 Widget pill(BuildContext c, String t, bool on, VoidCallback f) => GestureDetector(
@@ -38,7 +76,7 @@ Widget pill(BuildContext c, String t, bool on, VoidCallback f) => GestureDetecto
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
             color: on ? kAc : c.c1,
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(22),
             border: Border.all(color: on ? kAc : c.ln)),
         child: Text(t,
             style: TextStyle(
@@ -63,10 +101,14 @@ Widget btn(BuildContext c, String t, VoidCallback f, {bool ghost = false, IconDa
 Widget tile(BuildContext c, IconData i, String t, VoidCallback f) => GestureDetector(
     onTap: f,
     child: Container(
-        height: 84,
-        decoration: BoxDecoration(color: c.c1, borderRadius: BorderRadius.circular(16), border: Border.all(color: c.ln)),
+        height: 92,
+        decoration: BoxDecoration(color: c.c1, borderRadius: BorderRadius.circular(18), border: Border.all(color: c.ln)),
         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          Icon(i, color: kAc, size: 28),
+          Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(color: kAc.withOpacity(.14), shape: BoxShape.circle),
+              child: i == Icons.fitness_center ? const Center(child: DbIcon(size: 24)) : Icon(i, color: c.ac, size: 22)),
           const SizedBox(height: 6),
           Text(t, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: c.tx))
         ])));
@@ -136,7 +178,7 @@ Widget itemRow(BuildContext c, String t, String sub, List<String> tags, VoidCall
                   width: 44,
                   height: 44,
                   decoration: BoxDecoration(color: c.c2, borderRadius: BorderRadius.circular(12)),
-                  child: Icon(i, color: kAc)),
+                  child: i == Icons.fitness_center ? const Center(child: DbIcon(size: 28)) : Icon(i, color: c.ac)),
               const SizedBox(width: 12),
               Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -148,8 +190,8 @@ Widget itemRow(BuildContext c, String t, String sub, List<String> tags, VoidCall
                   Container(
                       margin: const EdgeInsets.only(bottom: 3),
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                      decoration: BoxDecoration(color: c.c2, borderRadius: BorderRadius.circular(10)),
-                      child: Text(x, style: TextStyle(fontSize: 11, color: c.mu)))
+                      decoration: BoxDecoration(color: kAc.withOpacity(.12), borderRadius: BorderRadius.circular(10)),
+                      child: Text(x, style: TextStyle(fontSize: 11, color: c.ac)))
               ])
             ])));
 
@@ -157,11 +199,11 @@ Widget statBox(BuildContext c, String v, String l) => Container(
     padding: const EdgeInsets.all(12),
     decoration: BoxDecoration(color: c.c1, borderRadius: BorderRadius.circular(16), border: Border.all(color: c.ln)),
     child: Column(children: [
-      Text(v, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: c.tx)),
+      Text(v, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: c.ac)),
       Text(l, textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: c.mu))
     ]));
 
-Widget progBar(BuildContext c, String l, double v, double mx, String u) => Column(children: [
+Widget progBar(BuildContext c, String l, double v, double mx, String u, {Color col = kAc}) => Column(children: [
       Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
         Text(l, style: TextStyle(color: c.tx)),
         Text('${v.round()} / ${mx.round()} $u', style: TextStyle(fontWeight: FontWeight.w700, color: c.tx))
@@ -170,6 +212,6 @@ Widget progBar(BuildContext c, String l, double v, double mx, String u) => Colum
       ClipRRect(
           borderRadius: BorderRadius.circular(4),
           child: LinearProgressIndicator(
-              value: (v / (mx == 0 ? 1 : mx)).clamp(0.0, 1.0).toDouble(), minHeight: 8, backgroundColor: c.c2, color: kAc)),
+              value: (v / (mx == 0 ? 1 : mx)).clamp(0.0, 1.0).toDouble(), minHeight: 8, backgroundColor: c.c2, color: col)),
       const SizedBox(height: 10)
     ]);

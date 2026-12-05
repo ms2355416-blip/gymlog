@@ -121,6 +121,21 @@ class _XS extends State<ExSheet> {
           Text(t, style: TextStyle(fontSize: 13, color: c.tx))
         ]);
     final fav = isFav(e);
+    final hist = store.sets.where((s) => s['ex'] == e.n).toList();
+    var lastD = '', lastSets = '', bestW = '', e1rm = '';
+    if (hist.isNotEmpty) {
+      lastD = hist.last['date'] as String;
+      lastSets = hist.where((s) => s['date'] == lastD).map((s) => '${s['w']}×${s['r']}').join('  ');
+      var bw = 0.0, be = 0.0;
+      for (final s in hist) {
+        final wv = num0(s['w']), rv = num0(s['r']);
+        if (wv > bw) bw = wv;
+        final xv = wv * (1 + rv / 30);
+        if (xv > be) be = xv;
+      }
+      bestW = bw.toStringAsFixed(1);
+      e1rm = be.toStringAsFixed(1);
+    }
     return SizedBox(
         height: MediaQuery.of(c).size.height * .92,
         child: ListView(padding: const EdgeInsets.all(16), children: [
@@ -161,6 +176,15 @@ class _XS extends State<ExSheet> {
             info(c, 'المستوى', lvName[e.lv]),
             info(c, 'نوع الحركة', mvOf[e.pt] ?? '')
           ])),
+          if (hist.isNotEmpty) ...[
+            h2(c, 'أدائك السابق'),
+            card(c, Column(children: [
+              info(c, 'آخر مرة', '$lastD: $lastSets'),
+              info(c, 'أعلى وزن', '$bestW كجم'),
+              info(c, 'أقصى وزن تقديري', '$e1rm كجم (لمرة واحدة)'),
+              info(c, 'عدد المجموعات', '${hist.length} مجموعة')
+            ]))
+          ],
           h2(c, 'طريقة الأداء'),
           for (var i = 0; i < d.steps.length; i++)
             Padding(padding: const EdgeInsets.symmetric(vertical: 4), child: Text('${i + 1}. ${d.steps[i]}', style: TextStyle(color: c.tx, height: 1.5))),

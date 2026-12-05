@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
+import 'data.dart';
 import 'store.dart';
+import 'tools.dart';
 import 'ui.dart';
 
 class LineChart extends StatelessWidget {
@@ -101,6 +103,13 @@ class _PS extends State<ProgPage> {
     final P = all.where((s) => (s['date'] as String).compareTo(b) >= 0 && (s['date'] as String).compareTo(a) < 0).toList();
     int ses(List l) => l.map((s) => s['date']).toSet().length;
     int vol(List l) => l.fold(0.0, (t, s) => t + num0(s['w']) * num0(s['r'])).round();
+    final mc = <String, int>{};
+    for (final s in W) {
+      final e = BY[s['ex']];
+      if (e != null) mc[e.pri] = (mc[e.pri] ?? 0) + 1;
+    }
+    final mcl = mc.entries.toList()..sort((x, y) => y.value.compareTo(x.value));
+    final mcMax = mcl.isEmpty ? 1 : mcl.first.value;
     final pr = <String, Map>{};
     for (final s in all) {
       final e = s['ex'] as String, o = pr[e];
@@ -129,7 +138,7 @@ class _PS extends State<ProgPage> {
       (byMonth[(p['date'] as String).substring(0, 7)] ??= []).add(p as Map);
     }
     return ListView(padding: const EdgeInsets.all(14), children: [
-      hdr(c, 'التقدم'),
+      hdr(c, 'التقدم', trailing: IconButton(onPressed: () => Navigator.push(c, MaterialPageRoute(builder: (_) => const HistoryPage())), icon: Icon(Icons.history, color: c.mu))),
       row2(statBox(c, '${ses(W)}', 'تمارين هذا الأسبوع (الماضي ${ses(P)})'), statBox(c, '${vol(W)}', 'حجم التمرين كجم (الماضي ${vol(P)})')),
       gap(12),
       card(c, Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -138,6 +147,20 @@ class _PS extends State<ProgPage> {
         GridView.count(crossAxisCount: 7, shrinkWrap: true, physics: const NeverScrollableScrollPhysics(), mainAxisSpacing: 5, crossAxisSpacing: 5, children: [
           for (final d in days) Container(decoration: BoxDecoration(color: have.contains(d) ? kAc : c.c2, borderRadius: BorderRadius.circular(6)))
         ])
+      ])),
+      card(c, Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text('توزيع المجموعات على العضلات (الأسبوع ده)', style: TextStyle(fontWeight: FontWeight.w700, color: c.tx)),
+        gap(8),
+        if (mcl.isEmpty) Text('سجّل تمارينك وهتظهر هنا.', style: TextStyle(color: c.mu)),
+        for (final k in mcl)
+          Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Row(children: [
+                SizedBox(width: 96, child: Text('${gName[k.key]}', style: TextStyle(color: c.tx, fontSize: 13))),
+                Expanded(child: ClipRRect(borderRadius: BorderRadius.circular(4), child: LinearProgressIndicator(value: (k.value / mcMax).clamp(0.0, 1.0).toDouble(), minHeight: 8, backgroundColor: c.c2, color: kAc))),
+                SizedBox(width: 34, child: Text('${k.value}', textAlign: TextAlign.end, style: TextStyle(fontWeight: FontWeight.w700, color: c.tx)))
+              ])),
+        if (mcl.isNotEmpty) Text('مدى شائع للتضخيم: حوالي 10–20 مجموعة أسبوعيًا للعضلة (تقدير عام).', style: TextStyle(color: c.mu, fontSize: 12))
       ])),
       card(c, Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text('تطور القوة', style: TextStyle(fontWeight: FontWeight.w700, color: c.tx)),
@@ -232,6 +255,7 @@ class _PS extends State<ProgPage> {
           ])
         ]
       ])),
+      achievements(c),
       card(c, Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text('حاسبة الأقراص', style: TextStyle(fontWeight: FontWeight.w700, color: c.tx)),
         gap(8),

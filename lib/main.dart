@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'data.dart';
+import 'data2.dart';
 import 'home.dart';
 import 'nut.dart';
 import 'prog.dart';
@@ -25,25 +26,45 @@ class _AppS extends State<App> {
     await Future.wait([store.init(), Future.delayed(const Duration(milliseconds: 900))]);
   }
 
-  ThemeData _th(Brightness b) => ThemeData(
-      brightness: b,
-      useMaterial3: true,
-      colorScheme: ColorScheme.fromSeed(seedColor: kAc, brightness: b),
-      scaffoldBackgroundColor: b == Brightness.dark ? const Color(0xFF0D1117) : const Color(0xFFF2F4F7));
+  ThemeData _th(Brightness b) {
+    final dk = b == Brightness.dark;
+    final mu = dk ? const Color(0xFF8B95A5) : const Color(0xFF6A7482);
+    final sel = dk ? kAc : const Color(0xFF1B8FC4);
+    final bg = dk ? const Color(0xFF0D1117) : const Color(0xFFF2F4F7);
+    return ThemeData(
+        brightness: b,
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(seedColor: kAc, brightness: b),
+        scaffoldBackgroundColor: bg,
+        appBarTheme: AppBarTheme(backgroundColor: bg, elevation: 0, scrolledUnderElevation: 0, centerTitle: true),
+        snackBarTheme: SnackBarThemeData(behavior: SnackBarBehavior.floating, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
+        navigationBarTheme: NavigationBarThemeData(
+            height: 68,
+            backgroundColor: dk ? const Color(0xFF11161D) : Colors.white,
+            surfaceTintColor: Colors.transparent,
+            indicatorColor: kAc.withOpacity(.18),
+            iconTheme: WidgetStateProperty.resolveWith((st) => IconThemeData(color: st.contains(WidgetState.selected) ? sel : mu)),
+            labelTextStyle: WidgetStateProperty.resolveWith((st) => TextStyle(
+                fontSize: 12,
+                fontWeight: st.contains(WidgetState.selected) ? FontWeight.w800 : FontWeight.w500,
+                color: st.contains(WidgetState.selected) ? sel : mu))));
+  }
 
   @override
-  Widget build(BuildContext c) => MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'جيم لوج',
-      theme: _th(Brightness.light),
-      darkTheme: _th(Brightness.dark),
-      themeMode: ThemeMode.system,
-      builder: (ctx, ch) => Directionality(textDirection: TextDirection.rtl, child: ch!),
-      home: FutureBuilder<void>(
-          future: boot,
-          builder: (ctx, snap) => AnimatedSwitcher(
-              duration: const Duration(milliseconds: 350),
-              child: snap.connectionState == ConnectionState.done ? const Shell() : const Splash())));
+  Widget build(BuildContext c) => ListenableBuilder(
+      listenable: store,
+      builder: (ctx, _) => MaterialApp(
+          debugShowCheckedModeBanner: false,
+          title: 'جيم لوج',
+          theme: _th(Brightness.light),
+          darkTheme: _th(Brightness.dark),
+          themeMode: store.themeIdx == 1 ? ThemeMode.dark : store.themeIdx == 2 ? ThemeMode.light : ThemeMode.system,
+          builder: (ctx2, ch) => Directionality(textDirection: TextDirection.rtl, child: ch!),
+          home: FutureBuilder<void>(
+              future: boot,
+              builder: (ctx3, snap) => AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 350),
+                  child: snap.connectionState == ConnectionState.done ? const Shell() : const Splash()))));
 }
 
 class Splash extends StatelessWidget {
@@ -54,10 +75,14 @@ class Splash extends StatelessWidget {
       body: Center(
           child: Column(mainAxisSize: MainAxisSize.min, children: [
         Container(
-            width: 96,
-            height: 96,
-            decoration: BoxDecoration(color: const Color(0xFF161B22), borderRadius: BorderRadius.circular(28), border: Border.all(color: const Color(0xFF262D38))),
-            child: const Icon(Icons.fitness_center, color: Color(0xFF5BC8F5), size: 52)),
+            width: 104,
+            height: 104,
+            decoration: BoxDecoration(
+                gradient: const LinearGradient(colors: [Color(0xFF16222C), Color(0xFF0F151C)], begin: Alignment.topRight, end: Alignment.bottomLeft),
+                borderRadius: BorderRadius.circular(30),
+                border: Border.all(color: kAc.withOpacity(.4)),
+                boxShadow: [BoxShadow(color: kAc.withOpacity(.25), blurRadius: 28)]),
+            child: const Center(child: DbIcon(size: 60))),
         const SizedBox(height: 18),
         const Text('جيم لوج', style: TextStyle(color: Colors.white, fontSize: 26, fontWeight: FontWeight.w800)),
         const SizedBox(height: 6),
@@ -74,7 +99,7 @@ class LearnPage extends StatelessWidget {
         hdr(c, 'تعلّم'),
         Text('معلومات عامة للتوعية وليست بديلًا عن استشارة طبيب أو مدرب مختص.', style: TextStyle(color: c.mu, fontSize: 13)),
         gap(10),
-        for (final x in learnData)
+        for (final x in [...learnData, ...learnMore])
           Container(
               margin: const EdgeInsets.only(bottom: 10),
               decoration: BoxDecoration(color: c.c1, borderRadius: BorderRadius.circular(16), border: Border.all(color: c.ln)),
@@ -109,9 +134,9 @@ class Shell extends StatelessWidget {
                   onDestinationSelected: (i) => store.go(i),
                   destinations: const [
                     NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'الرئيسية'),
-                    NavigationDestination(icon: Icon(Icons.fitness_center), label: 'التمارين'),
+                    NavigationDestination(icon: DbIcon(color: Color(0xFF8B95A5)), selectedIcon: DbIcon(), label: 'التمارين'),
                     NavigationDestination(icon: Icon(Icons.restaurant_outlined), selectedIcon: Icon(Icons.restaurant), label: 'التغذية'),
-                    NavigationDestination(icon: Icon(Icons.show_chart), label: 'التقدم'),
+                    NavigationDestination(icon: Icon(Icons.show_chart), selectedIcon: Icon(Icons.stacked_line_chart), label: 'التقدم'),
                     NavigationDestination(icon: Icon(Icons.menu_book_outlined), selectedIcon: Icon(Icons.menu_book), label: 'تعلّم')
                   ]))));
 }

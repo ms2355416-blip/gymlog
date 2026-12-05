@@ -6,11 +6,13 @@ import 'store.dart';
 import 'ui.dart';
 import 'nut.dart';
 import 'work.dart';
+import 'tools.dart';
 
 class Ring extends StatelessWidget {
   final double v, mx;
   final String l, u;
-  const Ring(this.v, this.mx, this.l, this.u, {super.key});
+  final Color col;
+  const Ring(this.v, this.mx, this.l, this.u, {this.col = kAc, super.key});
   @override
   Widget build(BuildContext c) => Column(children: [
         SizedBox(
@@ -24,7 +26,7 @@ class Ring extends StatelessWidget {
                       value: (v / (mx == 0 ? 1 : mx)).clamp(0.0, 1.0).toDouble(),
                       strokeWidth: 7,
                       backgroundColor: c.c2,
-                      color: kAc,
+                      color: col,
                       strokeCap: StrokeCap.round)),
               Text('${v.round()}', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17, color: c.tx))
             ])),
@@ -78,6 +80,21 @@ class _HS extends State<HomePage> {
         setState(() => left = l);
       }
     });
+  }
+
+  void repeatLast() {
+    final ts = store.sets.where((s) => s['date'] == today()).toList();
+    if (ts.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('سجّل مجموعة الأول وبعدها كررها')));
+      return;
+    }
+    final l = ts.last;
+    store.sets.add({'id': DateTime.now().millisecondsSinceEpoch, 'date': today(), 'ex': l['ex'], 'w': l['w'], 'r': l['r']});
+    store.curEx = '${l['ex']}';
+    store.touch();
+    HapticFeedback.lightImpact();
+    final sec = int.parse(rs);
+    if (sec > 0) startRest(sec);
   }
 
   String last() {
@@ -134,6 +151,17 @@ class _HS extends State<HomePage> {
     for (final s in store.sets.where((s) => s['date'] == t)) {
       (gr[s['ex'] as String] ??= []).add(s);
     }
+    final remK = num0(g['kcal']) - sm('k');
+    final macroTot = sm('p') * 4 + sm('c') * 4 + sm('f') * 9;
+    final todaySets = store.sets.where((s) => s['date'] == t).toList();
+    final todayVol = todaySets.fold(0.0, (a, s) => a + num0(s['w']) * num0(s['r']));
+    final recents = <String>[];
+    for (final s in store.sets.reversed) {
+      final n = s['ex'] as String;
+      if (!recents.contains(n)) recents.add(n);
+      if (recents.length >= 6) break;
+    }
+    final md = store.muscleDays();
     final lastS = last();
     final wk0 = DateTime.now().subtract(Duration(days: DateTime.now().weekday % 7));
     final doneW = store.sets.where((s) => (s['date'] as String).compareTo(iso(wk0)) >= 0).map((s) => s['date']).toSet().length;
@@ -143,16 +171,28 @@ class _HS extends State<HomePage> {
     return ListView(padding: const EdgeInsets.all(14), children: [
       Row(children: [
         Container(
-            width: 46,
-            height: 46,
-            decoration: BoxDecoration(color: const Color(0xFF0D1117), borderRadius: BorderRadius.circular(14), border: Border.all(color: c.ln)),
-            child: const Icon(Icons.fitness_center, color: Color(0xFF5BC8F5), size: 26)),
-        const SizedBox(width: 10),
-        Expanded(child: Text('جيم لوج', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: c.tx))),
+            width: 50,
+            height: 50,
+            decoration: BoxDecoration(
+                gradient: const LinearGradient(colors: [Color(0xFF0D1117), Color(0xFF16222C)], begin: Alignment.topRight, end: Alignment.bottomLeft),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: kAc.withOpacity(.35))),
+            child: const Center(child: DbIcon(size: 30))),
+        const SizedBox(width: 12),
+        Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(greeting(), style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: c.tx)),
+          Text(arDay(DateTime.now()), style: TextStyle(fontSize: 12.5, color: c.mu))
+        ])),
         Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             decoration: BoxDecoration(color: c.c1, borderRadius: BorderRadius.circular(20), border: Border.all(color: c.ln)),
-            child: Row(children: [const Icon(Icons.local_fire_department, color: kAc, size: 20), const SizedBox(width: 4), Text('$sk', style: const TextStyle(color: kAc, fontWeight: FontWeight.w800))]))
+            child: Row(children: [
+              const Icon(Icons.local_fire_department, color: kWarn, size: 20),
+              const SizedBox(width: 4),
+              Text('$sk', style: const TextStyle(color: kWarn, fontWeight: FontWeight.w800))
+            ])),
+        IconButton(onPressed: () => showSettings(c), icon: Icon(Icons.tune, color: c.mu))
       ]),
       gap(14),
       if (left > 0)
@@ -163,6 +203,10 @@ class _HS extends State<HomePage> {
             child: Row(children: [
               const Expanded(child: Text('راحة بين المجموعات', style: TextStyle(color: kInk, fontWeight: FontWeight.w700))),
               Text('${left ~/ 60}:${(left % 60).toString().padLeft(2, '0')}', style: const TextStyle(color: kInk, fontWeight: FontWeight.w800, fontSize: 20)),
+              IconButton(
+                  visualDensity: VisualDensity.compact,
+                  onPressed: () => setState(() => end = end.add(const Duration(seconds: 15))),
+                  icon: const Icon(Icons.add_circle_outline, color: kInk)),
               TextButton(
                   onPressed: () {
                     tm?.cancel();
@@ -174,21 +218,61 @@ class _HS extends State<HomePage> {
         Container(
             margin: const EdgeInsets.only(bottom: 12),
             padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(color: kAc.withOpacity(.14), borderRadius: BorderRadius.circular(14), border: Border.all(color: kAc.withOpacity(.4))),
+            decoration: BoxDecoration(color: kWarn.withOpacity(.14), borderRadius: BorderRadius.circular(14), border: Border.all(color: kWarn.withOpacity(.45))),
             child: Row(children: [
-              const Icon(Icons.bolt, color: kAc),
+              const Icon(Icons.bolt, color: kWarn),
               const SizedBox(width: 8),
               Expanded(child: Text('$sk أيام تمرين متتالية — خد يوم راحة عشان عضلاتك تستشفي.', style: TextStyle(color: c.tx)))
             ])),
-      card(c, Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [
-        Ring(sm('k'), num0(g['kcal']), 'سعرات', 'kcal'),
-        Ring(sm('p'), num0(g['p']), 'بروتين', 'جم'),
-        Ring(store.waterToday(), num0(g['w']), 'مياه', 'مل')
-      ])),
+      Container(
+          width: double.infinity,
+          margin: const EdgeInsets.only(bottom: 12),
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+              gradient: LinearGradient(
+                  colors: c.dk ? [const Color(0xFF14232F), const Color(0xFF151B23)] : [const Color(0xFFE6F6FD), Colors.white],
+                  begin: Alignment.topRight,
+                  end: Alignment.bottomLeft),
+              borderRadius: BorderRadius.circular(22),
+              border: Border.all(color: kAc.withOpacity(.25))),
+          child: Column(children: [
+            Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [
+              Ring(sm('k'), num0(g['kcal']), 'سعرات', 'kcal'),
+              Ring(sm('p'), num0(g['p']), 'بروتين', 'جم', col: kGood),
+              Ring(store.waterToday(), num0(g['w']), 'مياه', 'مل', col: const Color(0xFF4DA3FF))
+            ]),
+            gap(12),
+            Text(remK >= 0 ? 'متبقي ${remK.round()} سعرة النهاردة' : 'زودت ${(-remK).round()} سعرة عن هدفك', style: TextStyle(fontWeight: FontWeight.w700, color: remK >= 0 ? c.tx : kWarn)),
+            if (macroTot > 0) ...[
+              gap(8),
+              ClipRRect(
+                  borderRadius: BorderRadius.circular(6),
+                  child: SizedBox(
+                      height: 8,
+                      child: Row(children: [
+                        Expanded(flex: (sm('p') * 4 * 100 / macroTot).round().clamp(1, 100).toInt(), child: Container(color: kGood)),
+                        Expanded(flex: (sm('c') * 4 * 100 / macroTot).round().clamp(1, 100).toInt(), child: Container(color: kAc)),
+                        Expanded(flex: (sm('f') * 9 * 100 / macroTot).round().clamp(1, 100).toInt(), child: Container(color: kWarn))
+                      ]))),
+              gap(6),
+              Text('بروتين ${(sm('p') * 4 * 100 / macroTot).round()}% • كارب ${(sm('c') * 4 * 100 / macroTot).round()}% • دهون ${(sm('f') * 9 * 100 / macroTot).round()}%', style: TextStyle(fontSize: 12, color: c.mu))
+            ]
+          ])),
       row2(tile(c, Icons.qr_code_scanner, 'مسح باركود', () => Navigator.push(c, MaterialPageRoute(builder: (_) => ScanPage(c)))),
           tile(c, Icons.restaurant, 'أضف وجبة', () => store.go(2, n: 1))),
       gap(10),
       row2(tile(c, Icons.water_drop, '+ كوب مياه', () => store.water(250)), tile(c, Icons.list_alt, 'جدولي', () => store.go(1, w: 1))),
+      gap(10),
+      row2(tile(c, Icons.history, 'سجل التمارين', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const HistoryPage()))),
+          tile(c, Icons.calculate, 'أدوات وحاسبات', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const ToolsPage())))),
+      gap(12),
+      Row(children: [
+        Expanded(child: statBox(c, '${todaySets.length}', 'مجموعات النهاردة')),
+        const SizedBox(width: 8),
+        Expanded(child: statBox(c, '${todayVol.round()}', 'حجم التمرين كجم')),
+        const SizedBox(width: 8),
+        Expanded(child: statBox(c, '${gr.length}', 'تمارين النهاردة'))
+      ]),
       gap(12),
       card(c, Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
@@ -208,6 +292,29 @@ class _HS extends State<HomePage> {
         ]),
         progBar(c, '', doneW.toDouble(), goalW.toDouble(), 'تمرين')
       ])),
+      if (store.sets.isNotEmpty)
+        card(c, Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('جاهزية العضلات', style: TextStyle(fontWeight: FontWeight.w700, color: c.tx)),
+          gap(8),
+          chipsWrap([
+            for (final m in const ['chest', 'back', 'shoulders', 'biceps', 'triceps', 'quads', 'hams', 'glutes', 'abs', 'calves'])
+              Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  decoration: BoxDecoration(color: c.c2, borderRadius: BorderRadius.circular(16)),
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    Container(
+                        width: 9,
+                        height: 9,
+                        decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: md[m] == null ? c.mu : md[m]! <= 1 ? kBad : md[m]! == 2 ? kWarn : kGood)),
+                    const SizedBox(width: 6),
+                    Text('${gName[m]}', style: TextStyle(fontSize: 12.5, color: c.tx))
+                  ]))
+          ]),
+          gap(6),
+          Text('أحمر: لسه بتتعافى • أصفر: قربت • أخضر: جاهزة • رمادي: ما اتدرّبتش', style: TextStyle(fontSize: 11.5, color: c.mu))
+        ])),
       GestureDetector(
           onTap: () => showEx(context, ed),
           child: card(c, Row(children: [
@@ -240,6 +347,12 @@ class _HS extends State<HomePage> {
       card(c, Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text('سجّل مجموعة', style: TextStyle(fontWeight: FontWeight.w700, color: c.tx)),
         gap(8),
+        if (recents.isNotEmpty && ex.text.trim().isEmpty) ...[
+          Text('آخر تمارينك', style: TextStyle(color: c.mu, fontSize: 12)),
+          gap(4),
+          chipsWrap([for (final n in recents) pill(c, n, false, () => pickName(n))]),
+          gap(8)
+        ],
         field(c, ex, 'اسم التمرين', on: (v) {
           store.curEx = v;
           setState(() {});
@@ -260,7 +373,8 @@ class _HS extends State<HomePage> {
         row2(field(c, w, 'الوزن كجم (0 لوزن الجسم)', nm: true), field(c, r, 'التكرارات', nm: true)),
         gap(8),
         row2(drop(c, rs, {'60': 'راحة 60 ث', '90': 'راحة 90 ث', '120': 'راحة 2 د', '180': 'راحة 3 د', '0': 'بدون مؤقت'}, (v) => setState(() => rs = v)),
-            btn(c, 'سجّل', add, i: Icons.check))
+            btn(c, 'سجّل', add, i: Icons.check)),
+        if (todaySets.isNotEmpty) ...[gap(8), btn(c, 'كرر آخر مجموعة', repeatLast, ghost: true, i: Icons.replay)]
       ])),
       for (final k in gr.keys)
         card(c, Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
