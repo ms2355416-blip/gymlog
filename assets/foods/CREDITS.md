@@ -3,10 +3,342 @@
 Images are cropped/resized. Licenses: CC0 / Public domain / CC BY / CC BY-SA.
 
 - لب أبيض — Dmitry Makeev — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Sunflower_seeds_-_white._img_04.jpg
+- سمك فيليه مقلي — Armineaghayan — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Pan-fried_white_fish_fillet_with_vegetables.jpg
+- زبيب — Daderot — CC0 — https://commons.wikimedia.org/wiki/File:Raisins_-_Massachusetts.jpg
+- أومليت بالجبنة — Sumit Surai — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Tomato_Cheese_Omelette.jpg
+- أم علي — Reem Al-Kashif — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Om_Ali_Dessert.jpg
+- فراولة مجففة — Vis M — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Dried_strawberry,_Kerala.jpg
+- ماكريل مدخن — Jocian — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Smoked_mackerel-01.jpg
+- ساندوتش تونة — jeffreyw — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Tuna_salad_sandwich.jpg
+- بنجر مسلوق — Nillerdk — CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Beetroot_boiled_and_peeled.JPG
+- فول سوداني محمص — Glane23 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Honey_roasted_peanuts.JPG
+- فلفل أسود — Fumikas Sagisavas — CC0 — https://commons.wikimedia.org/wiki/File:Black_pepper_bacon_spaghetti.jpg
+- أرز باللبن — Reiskeks — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Rice_milk_in_a_cup.jpg
+- آيس كريم فانيليا — W.carter — CC0 — https://commons.wikimedia.org/wiki/File:Apple_cake_with_vanilla_ice_cream_1.jpg
+- خوخ معلب — Nutrition, Food Safety & Health — CC0 — https://commons.wikimedia.org/wiki/File:Canned_peaches.jpg
+- أرز أبيض (مطبوخ) — Chouk Khmer — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Cooked_green_rice_and_white_rice.jpg
+- فشار — JethroElfman (talk) 06:23, 11 April 2011 (UTC) — CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Popcorn_Pumper_1.JPG
+- نعناع — Tiia Monto — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Cloetta_Mint_Mint.png
+- حلاوة جوز الهند — Aathavan jaffna — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Coconut_piece_halva.JPG
+- فاكهة التنين — Takeaway — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Dragon_fruit_CM.jpg
+- ساندوتش كبدة — Cary Bass — CC BY 3.0 — https://commons.wikimedia.org/wiki/File:House_of_liver_sandwiches.jpg
+- بطاطا نيئة — Geoff Peters from Vancouver, BC, Canada — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Raw_Food_Sweet_Potato_Gratin_(3461235405).jpg
+- تونة طازجة مشوية — HarshLight — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Grilled_Albacore_Tuna_(Rare).jpg
+- عصير فراولة — Jameswasswa — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Strawberry_juice.jpg
+- قشطة (فاكهة) — Skaja Lee — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Fruit_and_vegetable_cream_(30521928405).jpg
+- لوز محمص — The U.S. Food and Drug Administration — Public domain — https://commons.wikimedia.org/wiki/File:RECALL_Dry_Roasted_Almonds_(25302164630).jpg
+- كوسة مقلية — Chris Olszewski — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Fried_Zucchini_dish.jpg
+- ستيك بقري (مطبوخ) — Mike Sharp - User: (WT-shared) 2old at  wts wikivoyage — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Ohio_Beef_Steak_cooked.jpg
+- رمان — Ivar Leidus — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Pomegranate_(opened).jpg
+- بطاطس حلوة مسلوقة — Sannidhishetty — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Boiled_Sweet_Potato.jpg
+- سموذي فواكه — Tiia Monto — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Fruit_smoothie.jpg
+- أخطبوط (مطبوخ) — FotoosVanRobin from Netherlands — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Cooked_Octopus.jpg
+- نودلز مقلية بالخضار — daSupremo — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Fried_noodles_with_eggs_and_vegetables.jpg
+- كافيار — Pohled 111 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Caviar_01.jpg
+- أرز بالفراخ — Dharani 31 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Egg_rice_with_chicken_65.jpg
+- عيش فينو — Ravi Talwar — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Bread_Roll.JPG
 - فاصوليا خضراء — Gaurav Dhwaj Khadka — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Green_Beans_2.jpg
+- جمبري مسلوق — Jud McCranie — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:A_bowl_of_boiled_shrimp.jpg
+- سلمون (نيئ) — 에그란 — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Raw_salmon_1.jpg
+- أرز أبيض (نيئ) — Uthman salma — CC0 — https://commons.wikimedia.org/wiki/File:Raw_White_Rice.jpg
+- باذنجان مقلي — Roderick Suñaz Sumalinog — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Fried_eggplants.jpg
+- جزر مسلوق — Daderot — CC0 — https://commons.wikimedia.org/wiki/File:Baby_carrots,_grape_tomatoes,_hard-boiled_eggs,_and_sardines_on_lettuce,_with_cheddar_cheese_and_mango_vinaigrette_dressing_-_Massachusetts.jpg
+- بيض نيئ — kimishowota — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Abura_soba_with_raw_egg_by_kimishowota_in_Kichijoji,_Tokyo.jpg
+- بلطي مقلي — Isenna — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Fried_Tilapia.jpg
 - بذور اليقطين — Ranjithkumar Murugesan — CC0 — https://commons.wikimedia.org/wiki/File:GREEN_PUMPKIN_SEEDS.jpg
+- كاليماري مقلي — Banej — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Fried_calamari_ring.jpg
+- فلفل حار — NADERVISUALS — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Hot_peppers_04.jpg
+- زيتون أخضر — Bim24 — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Green_and_Black_Olives.jpg
+- جريب فروت — Ivar Leidus — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Grapefruits_-_whole-halved-segments.jpg
+- خوخ مجفف — Josefine Stenudd from Gothenburg, Sweden — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Dried_unbleached_peaches_(3076407313).jpg
+- بطاطس مسلوقة — Daderot — CC0 — https://commons.wikimedia.org/wiki/File:Boiled_potato_-_Massachusetts.jpg
+- عدس مطبوخ — Bhavana Homecook — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Bisi_Bele_Bath_(Rice_cooked_with_lentils_%26_vegetables).jpg
+- عصير خوخ — Nutrition, Food Safety & Health — CC0 — https://commons.wikimedia.org/wiki/File:Peaches_cooking_with_pectin,_lemon_juice,_and_butter.jpg
+- ساندوتش لحمة — Photo by JamesTeterenko — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Smoked_meat_sandwich.jpg
+- مكرونة (نيئة) — Kari Sullivan from Austin, TX — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Raw_Zucchini_Pasta_(3510776769).jpg
+- بيض سمان — Pdphoto.org — Public domain — https://commons.wikimedia.org/wiki/File:Potato_galettes_with_quail_eggs.jpg
+- يوسفي — Caballero1967 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Peeled_Mandarin_Orange.jpg
+- شوربة فراخ — E4024 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Chicken_soup_(broth).jpg
+- لبنة — Leslie Seaton from Seattle, WA, USA — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Labneh_(5196911587).jpg
+- كراث — TadejM — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Leeks.JPG
+- مشمش مجفف — Miansari66 — Public domain — https://commons.wikimedia.org/wiki/File:Apricot_(dried).jpg
+- كباب مشوي — Edithobayaa1 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Grilled_meat_(_kebab)_in_Ghana.jpg
+- عصير طماطم — Davide — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Tomato_Juice.jpg
+- حواوشي — Ashashyou — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Kushari_and_Hawawshi.jpg
+- بطاطس مقلية — 121 Unbiunium — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Fried_potato_pieces.jpg
+- فلفل رومي — AntanO — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Red_bell_pepper.jpg
+- ماكريل (نيئ) — Natalka Ukraine — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Homemade_fish_smoking_-_Raw_mackerel_prepared_for_smoking.jpg
+- هليون — Evan-Amos — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Asparagus-Bundle.jpg
+- تشيز برجر — theimpulsivebuy — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Burger_King_Angus_Bacon_%26_Cheese_Steak_Burger.jpg
+- خبز الحبوب الكاملة — Mattie Hagedorn — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Vegan_Nine_Grain_Whole_Wheat_Bread.jpg
+- بطاطس بالفرن — H.G. Hine and W.G. Mason — Public domain — https://commons.wikimedia.org/wiki/File:The_Baked_Potato_Man.jpg
+- مكرونة بالزبدة — Keith McDuffee from Northborough, MA, USA — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Pasta_salad_with_lobster,_butter_beans_and_chives.jpg
+- بطاطس نيئة — Rashid Jorvee — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Potato_Chips_raw.jpg
+- أرز أحمر (مطبوخ) — Elmer Centeno Guevarra — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:AROMATIC_RED_RICE_COOKED_INSIDE_A_BAMBOO.jpg
+- قاروص (مطبوخ) — Gatorfan252525 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Chilean_Sea_Bass_cooked_%22Hong_Kong%22_style_from_Eddie_V%27s_in_Fort_Lauderdale,_FL.jpg
+- خبز الشعير — Peggy Greb acquired from USDA ARS (Website) — Public domain — https://commons.wikimedia.org/wiki/File:Oats,_barley_and_bread.jpg
+- كرواسون بالزبدة — Fumikas Sagisavas — CC0 — https://commons.wikimedia.org/wiki/File:Freshippo_butter_croissant_pieces.jpg
+- أومليت — Gaurav Dhwaj Khadka — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Omelette_1.jpg
+- كرواسون — Maffeth.opiana — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Croissant_3.jpg
+- لفت — gran — CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Pickled_turnip_1.JPG
+- كاجو — Ranjithkumar Murugesan — CC0 — https://commons.wikimedia.org/wiki/File:CASHEW_NUTS.jpg
+- كريم تشيز — Renee Comet (photographer) — Public domain — https://commons.wikimedia.org/wiki/File:Philly_cream_cheese.jpg
+- كرنب مخلل — Ralff Nestor Nacor — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Pork_with_Pickled_Cabbage_Hot_Pot_(Taiwan).jpg
+- برتقال دم — Trougnouf (Benoit Brummer) — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Blood_orange_(DSCF7480).jpg
+- تفاح مجفف — Fumikas Sagisavas — CC0 — https://commons.wikimedia.org/wiki/File:Dried_apple_slices.jpg
+- جمبري (مطبوخ) — Fumikas Sagisavas — CC0 — https://commons.wikimedia.org/wiki/File:Cooked_shrimp.jpg
+- أرز بالزبدة — Uthman salma — CC0 — https://commons.wikimedia.org/wiki/File:Rice_with_Peanut_Butter_Soup.jpg
+- مخلل لفت — gran — CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Pickled_turnip.JPG
+- طحينة بالليمون — Kari Sullivan from Austin, TX — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Kale_with_Tahini_Lemon_Sauce_(122343044).jpg
+- قلب فراخ — Fumikas Sagisavas — CC0 — https://commons.wikimedia.org/wiki/File:Braised_chicken_hearts.jpg
+- بيبسي — Open Food Facts contributors — CC BY-SA — https://world.openfoodfacts.org/product/8902080104581
+- برجر دجاج مقلي — Pava — CC BY-SA 3.0 it — https://commons.wikimedia.org/wiki/File:Fried_chicken_Burger_in_Milan,_Italy.jpg
+- سبانخ نيئة — Hannahdownes — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:1_cup_of_raw_salad_leaves,_for_example_raw_spinach..JPG
+- جزر — Aruna at Malayalam Wikipedia — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Carrot-carving.JPG
+- بوري مشوي — Daderot — CC0 — https://commons.wikimedia.org/wiki/File:Grilled_cod,_shitake_puree,_seaweed_butter_-_Christchurch,_New_Zealand.jpg
+- موز مجمد — Vegan Feast Catering — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Frozen_Banana_(4851833785).jpg
+- هوت دوج — Sibler — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Hot_Dog_in_Berlin.jpg
+- جوافة — GTSPACE — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:GUAVA_FRUIT.jpg
+- زبدة السمسم — Tomertreves — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Sesame-butter.jpg
+- أناناس — Sanjay Rohila aka crazyrohila — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Pineapple_juice.JPG
+- كمثرى معلبة — Nutrition, Food Safety & Health — CC0 — https://commons.wikimedia.org/wiki/File:Canned_pear_jars.jpg
+- بسكويت بالشوكولاتة — Ralff Nestor Nacor — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Biscuit_with_chocolate_filling_in_Taiwan.jpg
+- خبز باجيت — www.Pixel.la Free Stock Photos — CC0 — https://commons.wikimedia.org/wiki/File:Bread-food-bowl-baguette_(24243445311).jpg
+- عنب أسود — E4024 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Purple-black_grapes.jpg
+- لوز — Gaurav Dhwaj Khadka — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Almond_on_a_blanket.jpg
+- خرشوف معلب — Dwight Burdette — CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Canned_marinated_artichoke_hearts.JPG
+- باذنجان — Helen Owl — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Eggplant_rolls.jpg
+- جمبري بالثوم — gran — CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Shrimp_with_butter_garlic_and_peas.jpg
+- جزر بيبي — Daderot — CC0 — https://commons.wikimedia.org/wiki/File:Carrots_(baby)_-_Arlington,_MA.jpg
+- مانجو مجمدة — Ashok modhvadia — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Frozen_mango_pulp.JPG
+- فراولة مجمدة — kimishowota — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Strawberry_milk_frozen_shake.jpg
+- مافن شوكولاتة — Full dew — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Chocolate_muffin_milk_bottle.png
+- سمسم — Reem Al-Kashif — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Sesame_Assaliyya.jpg
+- بيكون مطبوخ — Joy — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Bacon_in_a_pan_(cooked).jpg
+- جمبري مشوي — Eximiousincorp — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Grilled_Shrimp_Skewers.jpg
+- أناناس معلب — Hawaiian Pineapple Packers' Association
+
+(Life time: n/a) — Public domain — https://commons.wikimedia.org/wiki/File:Hawaiian_canned_pineapple,_1914.png
+- سلطة فواكه طازجة — Hariyono Suwardi — CC0 — https://commons.wikimedia.org/wiki/File:Fresh_fruit_salad.jpg
+- قرنبيط مشوي — Lablascovegmenu from London — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Grilled_cauliflower,_vegan_(7646252906).jpg
+- زيت سمسم — Adam Engelhart — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Sesame-oil.jpg
+- كيوي ذهبي — Vegan Feast Catering — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Golden_Kiwis_(4485268480).jpg
+- طماطم مشوية — William Stadtwald Demchick — CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Tomato_soup_and_grilled_cheese.JPG
+- عيش شمسي — MOs810 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Homemade_polish_bread_with_sun-dried_tomatoes,_rosemary_and_garlic.jpg
+- زيت جوز الهند — Tiia Monto — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Coconut_oil_2.jpg
+- كسكسي (مطبوخ) — T.K. Naliaka — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Thi%C3%A8r%C3%A9_millet_couscous_12._cooked_paste_seal.jpg
 - شوفان (نيئ) — Lablascovegmenu from London — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Raw_banana_icrecream_with_nuts,_oats_cream_and_nectarine_(7550702432).jpg
+- هوت دوج بالجبنة — Kurt Kaiser — CC0 — https://commons.wikimedia.org/wiki/File:Vegetarian_hot_dog_with_mac_and_cheese_and_chips.jpg
+- شمندر مخلل — Արարատ Թրվանց — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Pickled_beetroot.jpg
+- كمثرى — Rhododendrites — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:D%27anjou_pear.jpg
+- خوخ — Chabot4me — CC0 — https://commons.wikimedia.org/wiki/File:Peach_Bread.jpg
+- بيتزا لحم — Flixtey — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Pizza_(meat_deluxe).jpg
+- كاتشب — Khayri R.R. Woulfe — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Banana_Ketchup.jpg
+- كرفس — Ryosuke Hosoi — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Celery_Kinpira.jpg
+- بروكلي مسلوق — Daderot — CC0 — https://commons.wikimedia.org/wiki/File:Steelhead_trout_on_boiled_broccoli_and_potatoes_-_Massachusetts.jpg
+- كابوريا (مطبوخة) — Matt Johnson — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Cooked_lobster_at_Joe%27s_Crab_Shack.jpg
+- كابوريا معلبة — Fumikas Sagisavas — CC0 — https://commons.wikimedia.org/wiki/File:Canned_drunk_crab.jpg
+- زبادي مجمد — Gulatidhairya — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Frozen_Yogurt.JPG
+- زبادي يوناني — Infrogmation of New Orleans — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Earl_Grey_Tea_Greek_Yogurt_Cake.jpg
+- سبانخ بالأرز — Coolbrizzy — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Rice,_Spinach_meal.jpg
+- ليتشي — unknown — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Lychee_600.jpg
+- نكتارين — jjron — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Nectarine_Fruit_Development.jpg
+- أناناس مجفف — Bim24 — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Delicious_Dried_Pineapple.jpg
+- بامية مطبوخة — saM Fumbwani — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Ugali_(stiff_porridge),Anchovy_(dagaa,_Cooked_beans_(maharagwe)_and_bamia_(okra).jpg
+- بطاطا مشوية — HaJunkiyada — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Grilled_salmon_with_sweet_potatoes.jpg
+- بطيخ — Gaurav Dhwaj Khadka — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Watermelon_with_Salt.jpg
+- سموذي أخضر — Kari Sullivan from Austin, TX — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Green_Smoothie_(3652108873).jpg
+- يوسفي معلب — Roy Zuo — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:(20250916)_Penny_Greenland_canned_mandarin_oranges_01.jpg
+- عنب — E4024 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Grapes_of_%C4%B0zmir.jpg
+- برتقال — Evan-Amos — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Orange-Fruit-Pieces.jpg
+- بصل أحمر — Colin — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Red_Onion_on_White.JPG
+- ناجتس فراخ — Mx. Granger — CC0 — https://commons.wikimedia.org/wiki/File:Impossible_chicken_nuggets_1.jpg
+- سلمون مدخن — MOs810 — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Delicacy_of_smoked_salmon,_Poland.jpg
+- شيكولاتة بيضاء — Mixy Lorenzo — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Chopped_white_chocolate_chunks.jpg
+- زبدة — Bernard Gagnon — CC0 — https://commons.wikimedia.org/wiki/File:Yak_butter_in_Mongolia.jpg
+- ساندوتش سجق — With Associates — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Preparing_a_sausage_sandwich.jpg
+- كرز مجفف — Geoff — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Dried_cherries.JPG
+- مانجو — Ranjithsiji — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Mango_Small.JPG
+- عصير بطيخ — Gaurav Dhwaj Khadka — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Watermelon_Juice_1.jpg
+- جمبري مقلي — Kurt Bauschardt from Edmonton, Canada — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Deep-Fried_Shrimp_(16507010215).jpg
+- بذور عباد الشمس — Dmitry Makeev — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Seeds_-_sunflower_and_cucurbita_seeds._img_01.jpg
+- خس — Karen and Brad Emerson — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Lettuce_(7273955872).jpg
+- ويفر بالشوكولاتة — Technobulka — CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Chocolate_Wafer_(167649199).jpeg
+- عين جمل — Ввласенко — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Blooming_walnut_(Juglans_regia).jpg
+- فاصوليا بالصلصة — gran — CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Green_beans_in_tomato_sauce.jpg
+- جامبون ديك رومي — Biso — CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Ham_from_turkey,_tomatoes_and_cucumber.JPG
+- جبنة شيدر — joyce godsey — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Asparagus_cheddar_cheese_omelet.jpg
+- لبن اللوز — Mx. Granger — CC0 — https://commons.wikimedia.org/wiki/File:Alpro_almond_milk.jpg
+- تورتيلا ذرة — Vigilantcosmicpenguin — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Stack_of_corn_and_flour_tortillas.jpg
+- بلطي (مطبوخ) — Elmer Centeno Guevarra — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:COOKED_BURONG_TILAPIA_FROM_PANGASINAN.jpg
+- سمسم محمص — Karen and Brad Emerson — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Sesame-roasted_sweet_potato_wedges_with_Brocolli_(3257806891).jpg
+- بصل — Jubair Bin Iqbal — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Indian_Onion.jpg
+- فراخ بالجلد (مطبوخ) — Jojit Ballesteros — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Cooked_chicken_skin.JPG
+- ساندوتش بيض — Ocdp — CC0 — https://commons.wikimedia.org/wiki/File:Egg_Sandwich_001.jpg
+- بلطي (نيئ) — HaJunkiyada — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Raw_Tilapia_Prepared_for_Baking.jpg
+- توت العليق — Rhododendrites — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Raspberry_interior.jpg
+- سكر — Jubair Bin Iqbal — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Sugar_cane_jubair.jpg
+- شوربة عدس — Mx. Granger — CC0 — https://commons.wikimedia.org/wiki/File:Amy%27s_lentil_vegetable_soup.jpg
+- قاروص بالفرن — Kolforn (Kolforn)
+I'd appreciate if you could mail me (Kolforn@gmail.com) if you want to use this picture out of the Wik — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:-2015-10-04_Oven_Baked_Sea_Bass,_Trimingham.JPG
 - صدر فراخ (نيئ) — kakyusei — CC0 — https://commons.wikimedia.org/wiki/File:Raw_chicken_slices.jpg
+- زبادي بالثوم — E4024 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Dolma_with_garlic_yogurt_sauce.jpg
+- رنجة مدخنة — The U.S. Food and Drug Administration — Public domain — https://commons.wikimedia.org/wiki/File:RECALLED_%E2%80%93_Salted_Smoked_Split_Herring_(6322442010).jpg
+- بصل أخضر — Miyuki Meinaka — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Nissato_Green_Onion_5.jpg
+- بيبسي (علبة) — Gee KongLawm — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:HK_Soft_drink_pre-packed_canned_Pepsi_coke_blue_July_2017_IX1.jpg
+- خرشوف — Toby Hudson — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Artichoke_stack.JPG
+- طحينة — Miansari66 — CC0 — https://commons.wikimedia.org/wiki/File:Tahini_Sauce.JPG
+- بروكلي مجمد — U.S. Department of Agriculture — Public domain — https://commons.wikimedia.org/wiki/File:Magic_Crust_Quiche_with_frozen_broccoli_(29576293648).jpg
+- ساندوتش طعمية — Miyuki Meinaka — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Falafel_Sandwich_at_Utsunomiya.jpg
 - شيبسي — Thamizhpparithi Maari — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:%22Aesthetic_Potato_Chips%22.jpg
+- عنب أحمر — Krzysztof Golik — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Grapes_of_red_and_yellow_tomatoes.jpg
+- فلفل رومي أحمر — Bearas — CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Red_Bell_pepper.jpg
+- برقوق مجفف — Андрей Перцев — CC0 — https://commons.wikimedia.org/wiki/File:Dried_plums_01.jpg
+- سمان (نيئ) — GrammarFascist — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Raw_quail_egg_over_raw_tuna.jpg
+- زنجبيل طازج — Uthman salma — CC0 — https://commons.wikimedia.org/wiki/File:Fresh_Ginger_Root.jpg
+- خوخ مجمد — 先従隗始 — CC0 — https://commons.wikimedia.org/wiki/File:White_peach_and_frozen_yogurt_parfait_20230720.jpg
+- كورن فليكس — Miami U. Libraries - Digital Collections — Public domain — https://commons.wikimedia.org/wiki/File:Kellogg%27s_Corn_Flakes_(3093633412).jpg
+- صوص جبن شيدر — StoppedTime — CC0 — https://commons.wikimedia.org/wiki/File:Sauchef_Cheddar_Cheese_Sauce.jpg
+- زبدة كاجو — Taste with tublu — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Cashew_Butter_Chicken.jpg
+- مربى — Валентин Кизюн — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:JAM_CRANBERRY.jpg
+- بروكلي — Ivar Leidus — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Romanesco_broccoli_texture.jpg
+- مشروب طاقة — Open Food Facts contributors — CC BY-SA — https://world.openfoodfacts.org/product/6009644549320
+- لبن بالشوكولاتة — stevepb — CC0 — https://commons.wikimedia.org/wiki/File:Chocolate_milk.JPG
+- نشا الذرة — Ayapici — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Food_color_in_corn_starch.jpg
+- باذنجان مشوي — Daderot — CC0 — https://commons.wikimedia.org/wiki/File:Grilled_eggplant_-_Boston,_MA.jpg
+- عصير مانجو — Lisa Pinehill — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Glass_of_Mango_Juice.jpg
+- كريب شوكولاتة — Sannidhishetty — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Chocolate_Loaded_Crepe_%26_Mini_Pancakes.jpg
+- سلمون مشوي — Petar Milošević — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Grilled_salmon.jpg
+- طماطم — Softeis — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Tomato_je.jpg
+- كرنب — Zackgallagher — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Bacon_and_Cabbage_in_Ireland.jpg
+- لبن الصويا — Love Krittaya — Public domain — https://commons.wikimedia.org/wiki/File:Soy_milk_bottles.jpg
+- عنب أخضر — HaJunkiyada — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Green_grapes.jpg
+- رز بالشعرية — Apeach316 — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Home_rice_vermicelli.jpg
+- بيتزا جبنة — jeffreyw — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Cheese_crust_pizza_(4).jpg
+- قشطة — Lotus Head from Johannesburg, Gauteng, South Africa — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Ice_Cream_dessert_02.jpg
+- رز بالخضار — Daderot — CC0 — https://commons.wikimedia.org/wiki/File:Mixed_vegetables_on_brown_rice_-_Massachusetts.jpg
+- فلفل رومي أصفر — Fructibus — CC0 — https://commons.wikimedia.org/wiki/File:2_x_Green-orange-yellow_bell_pepper_2017.jpg
+- جناح فراخ (مطبوخ) — LINZEGAIM WOODS — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:HK_SKD_%E5%AF%B6%E7%90%B3_Po_Lam_%E6%96%B0%E9%83%BD%E5%9F%8E_Metro_City_Plaza_MCP_Two_Central_mall_%E7%A8%BB%E9%A6%99%E8%8C%B6%E5%B1%85_Tao_Heung_Restaurant_food_%E9%9D%9A%E4%BB%94%E7%99%BD%E9%A3%AF_cooked_rice_with_roasted_chicken_wing_February_2023_Px3.jpg
+- مانجو مجففة — Vipiak — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Dried_Mango_Shavings.JPG
+- كشري — Basma — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Egyptian_Koshari.jpg
 - بيض مقلي — Jan Helebrant — CC0 — https://commons.wikimedia.org/wiki/File:Food_burger_001_beef_with_fried_egg_and_bacon.jpg
+- ذرة مسلوقة — Kasyap — CC0 — https://commons.wikimedia.org/wiki/File:Boiled_Sweet_Corn.jpg
+- زبدة فول سوداني — The U.S. Food and Drug Administration — Public domain — https://commons.wikimedia.org/wiki/File:RECALLED_%E2%80%93_Peanuts,_Peanut_Butter_(8103729547).jpg
+- كيكة شوكولاتة — MohammadHuzam — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Chocolate_cake_1.jpg
+- مايونيز — jules — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Mayonnaise_(1).jpg
+- طماطم مجففة — Nutrition, Food Safety & Health — CC0 — https://commons.wikimedia.org/wiki/File:Dried_tomato_slices.jpg
+- زبادي بالعسل — LeonardKong — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Muesli,_Fresh_Fruit,_Honey_%26_Yogurt_(9646801012).jpg
+- شاي أخضر — Soon Koon — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Green_Tea_Mochi.jpg
+- آيس كريم شوكولاتة — Shriram Swaminathan — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Chocolate_Ice_Cream_2.jpg
+- صدر فراخ مسلوق — Daderot — CC0 — https://commons.wikimedia.org/wiki/File:Chicken_breast,_corn,_and_a_hard-boiled_egg_on_lettuce,_with_garlic_olive_oil,_red_wine_vinegar,_and_black_pepper_-_Massachusetts.jpg
+- بيض بالطماطم — Zhuo1221 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Tomato_and_egg_noodles.jpg
+- بابا غنوج — CNEcija12345 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Baba_ghanoush_food.jpg
+- مخلل خيار — Shisma — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Glasses_of_pickled_cucumbers.jpg
+- صلصة طماطم — Dennis Klein klein2 — CC0 — https://commons.wikimedia.org/wiki/File:Fresh_Tomato_Sauce_(Unsplash).jpg
+- مهلبية — E4024 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Meyveli_muhallebi.jpg
+- عصير تفاح — Memorino — CC BY-SA 3.0 de — https://commons.wikimedia.org/wiki/File:Apple_juice_with_2apples.jpg
+- دونات — Gaurav Dhwaj Khadka — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Doughnut_1.jpg
+- جبنة حلوم — عباد ديرانية — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Halloumi_Cheese_Aqaba.jpg
+- سردين مقلي — Shilpa shree m v — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Spicy_fried_sardines.jpg
+- بسلة مجمدة — Francis Bijl from Groningen, Netherlands — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Frozen_peas_(384924971).jpg
+- عيش فينو بالجبنة — Fatimahope — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Cheese_Stuffed_Bread_Roll.jpg
+- باشن فروت — Siddhantsahni28 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Passion_Fruit_Cake.JPG
+- كيوي — Khả Vân Đại Hãn — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Kiwi_v%C3%A0ng_Ph%C3%A1p.jpg
+- سجق — László Szalai (Beyond silence) — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Sausage_making-H-5-edited2.jpg
+- ماء جوز الهند — Miansari66 — CC0 — https://commons.wikimedia.org/wiki/File:Fresh_Coconut_with_Coconut_Water.JPG
+- بابايا — Paul Sableman — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Papaya_King.jpg
+- بطاطس مهروسة بالزبدة — Jon Sullivan — Public domain — https://commons.wikimedia.org/wiki/File:Mashed_potatoes_butter_chives_food_dinner_cooking.jpg
+- كزبرة خضراء — Sapna Sony — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Coriander_Green_Seeds_(Coriandrum_sativum)_in_Shimla.jpg
+- بندق — sunny mama — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Hazelnuts_(16759909450).jpg
+- كرنب أحمر — Charles Haynes — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Red_Cabbage_Gazpacho.jpg
+- ديك رومي مدخن — Sandra Cohen-Rose and   Colin Rose from Montreal, Canada — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Cardiologists%27_Food,_Croissant_with_Smoked_Turkey_(2593797522).jpg
+- شعير (مطبوخ) — 국립국어원 — CC BY-SA 2.0 kr — https://commons.wikimedia.org/wiki/File:Kkongboribap_(cooked_barley).jpg
+- قرنبيط — Divya Kudua — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Cauliflower_Sabzi_for_Roti.jpg
+- خبز برجر — Mokshjuneja — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Vegetarian_Burger_with_Multi_grain_bread_01.jpg
+- كفتة مشوية — Mohamod  Fasil — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Arabic_Chicken_Kofta_Rice_with_Grilled_Chicken.jpg
+- بسلة خضراء — Vis M — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Green_peas_2023.jpg
+- دقيق قمح كامل — Margaret Hoogstrate — CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Whole_wheat_grain_flour_being_scooped.jpg
+- فول سوداني — Edithobayaa1 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Peanuts_in_Ghana.jpg
+- تشيز كيك — Lauren Stephan — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Oreo_cheese_cake_and_lemonade.jpg
+- سبانخ بالثوم — ProjectManhattan — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Spinach_with_garlic.jpg
+- ثوم — Ivar Leidus — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Garlic_bulbs_and_cloves.jpg
+- زبادي — T.Tseng — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Yogurt,_grape.jpg
+- زبدة بندق — Justin Grimes — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Hazelnut_brown_butter_cake.jpg
+- موز مجفف — Tiia Monto — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Dried_banana.png
+- محشي كوسة — MOs810 — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Zucchini_stuffed_with_vegetables.jpg
+- باذنجان بالصلصة — gran — CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Tomato_sauce_for_eggplant_stew.jpg
+- قرنبيط مقلي — Shadster — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Fried_cauliflower_and_potatoes.jpg
+- بانكيك — Shisma — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Pancake_stack.jpg
+- سكر بني — Rickfrombaltimore — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Brown_Sugar_60x.jpg
+- تين مجفف — Tiia Monto — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Dried_fig.png
+- كريز — Evan-Amos — CC0 — https://commons.wikimedia.org/wiki/File:Cherry-Tomatoes-in-Pack.jpg
+- سبانخ — Nillerdk — CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Spinach_leaves.jpg
+- تمر — Harsha dates — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Harsha_dates_premium_dates.jpg
+- فلافل (طعمية) — Emna Mizouni — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Falafel_and_avocado.jpg
+- صدر ديك رومي (مطبوخ) — Missvain — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Cooked_turkey_breast_-_November_2023_-_Sarah_Stierch.jpg
+- أرز بسمتي (مطبوخ) — Pradeepraajkumar1981 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Basmati_Fried_Rice-Veggie_cooked_in_Melbourne.jpg
+- كاجو محمص — Choo Yut Shing from Singapore, Singapore — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Roasted_Cashew_Nuts_(52746470588).jpg
+- بيض مسلوق — Ramesh NG — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Boiled_Egg_-_Crossection.jpg
+- سميد — Uskeone — CC0 — https://commons.wikimedia.org/wiki/File:Semolina_and_ewedu.jpg
+- فستق — Choo Yut Shing from Singapore, Singapore — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Pistachios_(53561271342).jpg
+- فجل — CNEcija12345 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Ginger_radish_sauce.jpg
+- مشمش — Finbar.concaig — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Apricot_delight.jpg
+- خيار — Sonia Goyal — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Cucumber-raita.jpg
+- بار بروتين — Mx. Granger — CC0 — https://commons.wikimedia.org/wiki/File:Three_protein_bars.jpg
+- جناح فراخ (نيئ) — ProjectManhattan — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Raw_chicken_wings.jpg
+- شيكولاتة داكنة — Mx. Granger — CC0 — https://commons.wikimedia.org/wiki/File:Green_and_Black%27s_dark_chocolate_bar_1.jpg
+- بابايا مجففة — ד"ר יעל ויילר ישראל ,יעל י — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Dried_papaya.jpg
+- لبن خالي الدسم — Daniel Barcelona — Public domain — https://commons.wikimedia.org/wiki/File:Kirkland_Signature_Fat_Free_Milk.jpg
+- بوري مقلي — T.Tseng — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Panuchos_crispy_fried_corn_tortilla,_black_bean_puree,_shredded_turkey,_pickled_red_onions,_avocado_(26928039785).jpg
+- خس روماني — Rainer Zenz — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Romaine_lettuce.jpg
+- موز — Sandra Fauconnier — CC0 — https://commons.wikimedia.org/wiki/File:Banana_-_Q503.jpg
+- فطر — George Chernilevsky — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Edible_mushrooms_in_baskets_2022_G1.jpg
+- زيت زيتون — E4024 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:P%C4%B1rasa_(in_olive_oil).jpg
+- بطاطس بالصلصة — Karen and Brad Emerson — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Potatoes_and_green_beans_with_chunky_tomato_sauce_(3611342029).jpg
+- ميرندا برتقال (علبة) — Danaimge — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:HK_North_Point_%E5%92%8C%E7%94%B0_Wada_Japanese_Restaurant_dinner_%E9%BA%B5%E8%B1%89%E6%B9%AF_Miso_soup_Mar-2013_canned_Fanta_Orange_n_Coca_Cola.JPG
+- كرنب بالصلصة — gran — CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Tomato_sauce_for_stuffed_cabbage.jpg
+- بسلة بالجزر — Kurinjikathambam — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Carrot_Peas_Idli.JPG
+- شاي بالحليب — Gaurav Dhwaj Khadka — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Milk_Tea_4.jpg
+- جبنة رومي — E4024 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Cheese_from_Turkey.jpg
+- مكرونة بصلصة الطماطم — pelican from Tokyo, Japan — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Mushroom_and_tomato_sauce_pasta_(4261192837).jpg
+- تفاح أخضر — MariappanSanthy — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Green_Apple.jpg
+- سلق — mercedesfromtheeighties — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Chard_in_the_Victory_Garden.jpg
+- ورق عنب بالزيت — Wiki leylek — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Turkish_stuffed_grape_leaves.jpg
+- سلطة خضراء — FranHogan — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Mixed_green_salad.jpg
+- صويا صوص — Paul Sableman from St. Louis, MO — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Soy_Sauce_(49517967708).jpg
+- شبت — Robert Loescher — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Chicken_salad_sandwich_with_dill_pickles.jpg
+- جبنة ماعز — M0tty — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Goat_cheese_with_thymus.JPG
+- جبنة موزاريلا — Jon Sullivan — Public domain — https://commons.wikimedia.org/wiki/File:Mozzarella_cheese_(1).jpg
+- محار (نيئ) — Naotake Murayama from San Francisco, CA, USA — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Raw_Oysters_(6639229789).jpg
+- جرانولا بار — Evan-Amos — CC0 — https://commons.wikimedia.org/wiki/File:Chewy-Granola-Bar.jpg
+- بقلاوة — Challiyan — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Baklava_1.jpg
+- جرانولا — Myyapples — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Granola_elan.jpg
+- بروكلي مشوي — Famartin — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:2020-08-30_06_33_37_A_serving_of_Healthy_Choice_Simply_Steamers_Grilled_Chicken_%26_Broccoli_Alfredo_(Chicken_Breast_%26_Broccoli_in_a_Creamy_Alfredo_Sauce)_before_application_of_Alfredo_sauce_in_the_Dulles_section_of_Sterling,_Loudoun_County,_Virginia.jpg
+- عصير جزر — Silar — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:020240210_carrot_juice.jpg
+- برقوق — Jeremy Bronson from Grand Rapids — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Plum_Pasta_Salad.jpg
+- جوز الهند (حليب) — Bearas — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Coconut_milk_latte.jpg
+- بامية باللحم — Johnnybam — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Rich_Okra_Soup_with_Meat_and_Ponmo.jpg
+- برجر فراخ — Evan-Amos — Public domain — https://commons.wikimedia.org/wiki/File:Burger-King-Chicken-Tenders.jpg
+- يقطين مسلوق — Daderot — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Rotini_with_boiled_carrots,_in_a_broth_of_pumpkin,_carrots,_ginger,_and_Ning_Chi_garlic_chili_paste_-_Massachusetts.jpg
+- فلفل أخضر — FranHogan — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Red_and_green_peppers.jpg
+- كباب بالصلصة — avlxyz — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Doner_Kebab_with_Tomato_Sauce_and_Yoghurt_-_Pinarbasi.jpg
+- بطيخ أصفر — NICOLE CUNCOLIM — CC0 — https://commons.wikimedia.org/wiki/File:Yellow_Watermelon.jpg
+- كوسة مشوية — Jeremy Keith — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Grilled_zucchini.jpg
+- شمندر — Yakshitha — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Beetroot_Cutlet.jpg
+- أفوكادو — Calipso03 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Avocado_Maltrateco.jpg
+- تفاح — Challiyan at Malayalam Wikipedia — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Apple_peal.jpg
+- كوسة بالصلصة — Julien Seguinot from Lille, France — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Pasta_with_tomato_sauce_and_zucchini_(50540732361).jpg
 - سمك مشوي (بلطي) — Noahalorwu — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Grilled_Tilapia_-_Winneba.jpg
+- ليمون — David Goehring — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Lemon_juice.jpg
+- ريكوتا — Davide Mauro — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Ricotta_fresca_a_Isnello.jpg
+- زيت عباد الشمس — Tiia Monto — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Sunflower_oil.jpg
+- توت أزرق — Hasna e — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Blue_berry_cheese_cake.jpg
+- جمبري (نيئ) — Perplexing — CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Raw_Shrimp.jpg
+- مسقعة — Lablascovegmenu from London — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Vegan_moussaka_(5676028508).jpg
+- كمثرى مجففة — Vegan Feast Catering — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Dried_Pears_(3996929840).jpg
+- أرز مقلي — Gaurav Dhwaj Khadka — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Fried_Rice_(82288).jpg
+- سردين مشوي — Wimmiden — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Grilled_sardines_with_onions.jpg
+- بصل مشوي — Karen and Brad Emerson — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Grilled_onions_(4656854440).jpg
+- ماكريل مشوي — Kernow Skies — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Grilled_mackerel_on_a_BBQ.jpg
+- كوسة — Daderot — CC0 — https://commons.wikimedia.org/wiki/File:Zucchini_-_Massachusetts.jpg
+- شمام — Yongho Kim — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Korean_melons,_watermelon,_cantaloupe,_avocado,_tomatoes.jpg

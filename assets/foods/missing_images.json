@@ -1,9 +1,177 @@
 [
  {
+  "food_id": "f0ec0c5e8",
+  "name_ar": "فراولة",
+  "category": "فواكه",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f6ae25e53",
+  "name_ar": "تين طازج",
+  "category": "فواكه",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fa962c221",
+  "name_ar": "فخذ فراخ بدون جلد (نيئ)",
+  "category": "لحوم وفراخ",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f132ae503",
+  "name_ar": "فخذ فراخ بدون جلد (مطبوخ)",
+  "category": "لحوم وفراخ",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fe8ff92ca",
+  "name_ar": "فراخ بالجلد (نيئ)",
+  "category": "لحوم وفراخ",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f51a94261",
+  "name_ar": "لحم بقري مفروم (نيئ)",
+  "category": "لحوم وفراخ",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f1545c543",
+  "name_ar": "لحم بقري مفروم (مطبوخ)",
+  "category": "لحوم وفراخ",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f7f24dfc7",
+  "name_ar": "لحم ضاني (مطبوخ)",
+  "category": "لحوم وفراخ",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fd1330b9a",
+  "name_ar": "كبدة بقري (نيئة)",
+  "category": "لحوم وفراخ",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f82ba9e58",
+  "name_ar": "كبدة بقري (مطبوخة)",
+  "category": "لحوم وفراخ",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f1d5cf5c2",
+  "name_ar": "صدر ديك رومي (نيئ)",
+  "category": "لحوم وفراخ",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f55da41d8",
+  "name_ar": "تونة طازجة (نيئة)",
+  "category": "أسماك",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f59d39816",
+  "name_ar": "تونة طازجة (مطبوخة)",
+  "category": "أسماك",
+  "reason": "below-threshold"
+ },
+ {
   "food_id": "f4027f642",
   "name_ar": "تونة معلبة بالماء",
   "category": "أسماك",
   "reason": "no-candidate"
+ },
+ {
+  "food_id": "f33dc5ca8",
+  "name_ar": "فول مدمس مطبوخ",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f1cfb9f29",
+  "name_ar": "جبنة بيضاء",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f8e16cbdb",
+  "name_ar": "حلاوة طحينية",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f57a42879",
+  "name_ar": "لبن كامل الدسم",
+  "category": "ألبان وبيض",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "ff32c6b79",
+  "name_ar": "مكرونة (مطبوخة)",
+  "category": "نشويات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f77e10371",
+  "name_ar": "خبز توست أبيض",
+  "category": "نشويات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f3cb901e5",
+  "name_ar": "تمر مجدول",
+  "category": "فواكه",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f9d8b0c48",
+  "name_ar": "جوز هند طازج",
+  "category": "فواكه",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f52dfd405",
+  "name_ar": "كاكا",
+  "category": "فواكه",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f2850ddc3",
+  "name_ar": "تين شوكي",
+  "category": "فواكه",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f24b06c14",
+  "name_ar": "جرجير",
+  "category": "خضار",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "ff70a817a",
+  "name_ar": "بقدونس",
+  "category": "خضار",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f5d9d5188",
+  "name_ar": "قرع عسلي",
+  "category": "خضار",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f2979f7c6",
+  "name_ar": "ملوخية مطبوخة",
+  "category": "خضار",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f935949aa",
+  "name_ar": "قرنبيط مسلوق",
+  "category": "خضار",
+  "reason": "below-threshold"
  },
  {
   "food_id": "f888deed4",
@@ -12,8 +180,176 @@
   "reason": "no-candidate"
  },
  {
+  "food_id": "fec03f45b",
+  "name_ar": "وراك فراخ بالجلد (مطبوخ)",
+  "category": "لحوم وفراخ",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "fe3d7ac8c",
+  "name_ar": "حمام (نيئ)",
+  "category": "لحوم وفراخ",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fb5858c15",
+  "name_ar": "بط بالجلد (نيئ)",
+  "category": "لحوم وفراخ",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f9ce25bee",
+  "name_ar": "بط بدون جلد (نيئ)",
+  "category": "لحوم وفراخ",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f1df36435",
+  "name_ar": "ديك رومي مفروم (مطبوخ)",
+  "category": "لحوم وفراخ",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f6006a4b3",
+  "name_ar": "فخذ ديك رومي (مطبوخ)",
+  "category": "لحوم وفراخ",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "fc0f54fe7",
+  "name_ar": "لحم بقري مفروم قليل الدسم (نيئ)",
+  "category": "لحوم وفراخ",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "fe4252ec5",
+  "name_ar": "لحم بقري مفروم قليل الدسم (مطبوخ)",
+  "category": "لحوم وفراخ",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f7a2b8a68",
+  "name_ar": "فيليه بقري (مطبوخ)",
+  "category": "لحوم وفراخ",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f32150ebe",
+  "name_ar": "لحم عجل (نيئ)",
+  "category": "لحوم وفراخ",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fcc1b867c",
+  "name_ar": "لحم عجل (مطبوخ)",
+  "category": "لحوم وفراخ",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "ffc9dd321",
+  "name_ar": "كبدة فراخ (نيئة)",
+  "category": "لحوم وفراخ",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f8398ee32",
+  "name_ar": "كلاوي بقري",
+  "category": "لحوم وفراخ",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f8e22a66d",
+  "name_ar": "أرنب (نيئ)",
+  "category": "لحوم وفراخ",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f5905b027",
+  "name_ar": "أرنب (مطبوخ)",
+  "category": "لحوم وفراخ",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f50152c08",
+  "name_ar": "لحم ضأن مفروم (مطبوخ)",
+  "category": "لحوم وفراخ",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f17192e23",
+  "name_ar": "بسطرمة",
+  "category": "لحوم وفراخ",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f9e632685",
+  "name_ar": "ماكريل (مطبوخ)",
+  "category": "أسماك",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f4e9a1c78",
+  "name_ar": "بوري (نيئ)",
+  "category": "أسماك",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f5cf26ede",
+  "name_ar": "بوري (مطبوخ)",
+  "category": "أسماك",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fc3d86d1e",
+  "name_ar": "قاروص (نيئ)",
+  "category": "أسماك",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f8cdff929",
+  "name_ar": "دنيس (نيئ)",
+  "category": "أسماك",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f9eb582fb",
+  "name_ar": "دنيس (مطبوخ)",
+  "category": "أسماك",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f2f6e71b6",
+  "name_ar": "سلمون معلب",
+  "category": "أسماك",
+  "reason": "too-small:(960, 123)"
+ },
+ {
+  "food_id": "f971994db",
+  "name_ar": "بلح البحر (مطبوخ)",
+  "category": "أسماك",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f1756cc6c",
+  "name_ar": "سمك القد (نيئ)",
+  "category": "أسماك",
+  "reason": "below-threshold"
+ },
+ {
   "food_id": "f6b1b265a",
   "name_ar": "سمك القد (مطبوخ)",
+  "category": "أسماك",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f760fedd4",
+  "name_ar": "هامور (نيئ)",
+  "category": "أسماك",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f799b97e2",
+  "name_ar": "هامور (مطبوخ)",
   "category": "أسماك",
   "reason": "below-threshold"
  },
@@ -24,15 +360,657 @@
   "reason": "below-threshold"
  },
  {
+  "food_id": "f95fa025a",
+  "name_ar": "سمك موسى (نيئ)",
+  "category": "أسماك",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fa4309749",
+  "name_ar": "فول بالطحينة",
+  "category": "مصري",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "fa7b0f16d",
+  "name_ar": "بيصارة",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fa34f099e",
+  "name_ar": "ملوخية بالمرق",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fe99c91a5",
+  "name_ar": "محشي ورق عنب",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "ffec1acfc",
+  "name_ar": "أرز معمر",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fada2dcc0",
+  "name_ar": "فتة بالأرز واللحم",
+  "category": "مصري",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "fd8e00823",
+  "name_ar": "شوربة خضار",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f907924fa",
+  "name_ar": "حمام محشي أرز",
+  "category": "مصري",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "ff1f541bb",
+  "name_ar": "ساندوتش فول",
+  "category": "مصري",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f6157e11a",
+  "name_ar": "كنافة بالمكسرات",
+  "category": "مصري",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f6b2e181b",
+  "name_ar": "قطايف بالمكسرات",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f4140ed9e",
+  "name_ar": "فطير مشلتت",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "febb40901",
+  "name_ar": "جبنة قريش خالية الدسم",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f0bdb98c9",
+  "name_ar": "سمن بلدي",
+  "category": "مصري",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "fafa89e9d",
+  "name_ar": "حمص بالطحينة",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f64125a1c",
+  "name_ar": "سلطة زبادي بالخيار",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fee8d2f0a",
+  "name_ar": "ترمس مسلوق",
+  "category": "مصري",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f20f1ccfd",
+  "name_ar": "لب سوري",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f302f4751",
+  "name_ar": "دقة",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f1ef1c3a8",
+  "name_ar": "كبدة إسكندراني",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f27056ce7",
+  "name_ar": "حلاوة بالفستق",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fe151679e",
+  "name_ar": "أرز بني (نيئ)",
+  "category": "نشويات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fcbf2a1d9",
+  "name_ar": "مكرونة قمح كامل (مطبوخة)",
+  "category": "نشويات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f5ce1397e",
+  "name_ar": "شعيرية (مطبوخة)",
+  "category": "نشويات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f38498da4",
+  "name_ar": "برغل (نيئ)",
+  "category": "نشويات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fd50ac672",
+  "name_ar": "شوفان مطبوخ بالماء",
+  "category": "نشويات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f144945d2",
+  "name_ar": "فاصوليا حمراء مطبوخة",
+  "category": "نشويات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f5c43059b",
+  "name_ar": "حمص نيئ",
+  "category": "نشويات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f7ae5d9be",
+  "name_ar": "فول جاف نيئ",
+  "category": "نشويات",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f9ed41904",
+  "name_ar": "لوبيا مطبوخة",
+  "category": "نشويات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f003794ef",
+  "name_ar": "بازلاء مجففة نيئة",
+  "category": "نشويات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fd0bc6828",
+  "name_ar": "بسكويت دايجستف",
+  "category": "نشويات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fe49a43cc",
+  "name_ar": "كيك إسفنجي",
+  "category": "نشويات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fe14c90ac",
+  "name_ar": "بيتزا مارجريتا",
+  "category": "نشويات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f29e6df62",
+  "name_ar": "نودلز سريعة (جاف)",
+  "category": "نشويات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f8ed890cb",
+  "name_ar": "رقائق الأرز",
+  "category": "نشويات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fab675357",
+  "name_ar": "شوفان سريع (نيئ)",
+  "category": "نشويات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f5ca4b293",
+  "name_ar": "عدس أصفر مطبوخ",
+  "category": "نشويات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f3df371f8",
+  "name_ar": "تورتيلا قمح",
+  "category": "نشويات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fb95f0717",
+  "name_ar": "خبز التوست الأبيض المحمص",
+  "category": "نشويات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f6b795b44",
+  "name_ar": "بياض بيض",
+  "category": "ألبان وبيض",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fd6f83209",
+  "name_ar": "صفار بيض",
+  "category": "ألبان وبيض",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f69f15b59",
+  "name_ar": "حليب مبخر",
+  "category": "ألبان وبيض",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "ff875e617",
+  "name_ar": "حليب مكثف محلى",
+  "category": "ألبان وبيض",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fc81b250b",
+  "name_ar": "زبادي خالي الدسم",
+  "category": "ألبان وبيض",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fa7e4a9dc",
+  "name_ar": "زبادي بالفواكه",
+  "category": "ألبان وبيض",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f30991b29",
+  "name_ar": "كريمة الطبخ",
+  "category": "ألبان وبيض",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fbc412ef2",
+  "name_ar": "جبنة بارميزان",
+  "category": "ألبان وبيض",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "faae23be0",
+  "name_ar": "جبنة سويسرية",
+  "category": "ألبان وبيض",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fecf8260c",
+  "name_ar": "موزاريلا قليلة الدسم",
+  "category": "ألبان وبيض",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f2ad1748b",
+  "name_ar": "سوربيه",
+  "category": "ألبان وبيض",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "fc61f32bd",
+  "name_ar": "كريم كراميل",
+  "category": "ألبان وبيض",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fc66832f3",
+  "name_ar": "مصل اللبن",
+  "category": "ألبان وبيض",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f95627f8d",
+  "name_ar": "كفير",
+  "category": "ألبان وبيض",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "fafa60556",
+  "name_ar": "جبنة جودة",
+  "category": "ألبان وبيض",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fec181184",
+  "name_ar": "زبدة قشدة",
+  "category": "ألبان وبيض",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f2e7b2813",
+  "name_ar": "مكاديميا",
+  "category": "مكسرات ودهون",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f4e7d102b",
+  "name_ar": "بيكان",
+  "category": "مكسرات ودهون",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f28c4c5f3",
+  "name_ar": "برازيلي",
+  "category": "مكسرات ودهون",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f4b22a340",
+  "name_ar": "صنوبر",
+  "category": "مكسرات ودهون",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fa5a8a822",
+  "name_ar": "بذور الكتان",
+  "category": "مكسرات ودهون",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fbb117b4c",
+  "name_ar": "بذور الشيا",
+  "category": "مكسرات ودهون",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f2a729523",
+  "name_ar": "جوز هند مبشور",
+  "category": "مكسرات ودهون",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f5280b561",
+  "name_ar": "نوتيلا",
+  "category": "مكسرات ودهون",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f1de81f6f",
+  "name_ar": "كاكاو بودرة",
+  "category": "مكسرات ودهون",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f25ffb3be",
+  "name_ar": "زيت كانولا",
+  "category": "مكسرات ودهون",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f204fbbe5",
+  "name_ar": "سمنة نباتية",
+  "category": "مكسرات ودهون",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f3afa7861",
+  "name_ar": "مارجرين",
+  "category": "مكسرات ودهون",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "fb780d814",
+  "name_ar": "خليط مكسرات",
+  "category": "مكسرات ودهون",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fa0e13f47",
+  "name_ar": "شاي بدون سكر",
+  "category": "مشروبات",
+  "reason": "too-small:(201, 400)"
+ },
+ {
+  "food_id": "f38e3aeeb",
+  "name_ar": "نسكافيه 3 في 1 محضر",
+  "category": "مشروبات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f78391af6",
+  "name_ar": "عصير قصب",
+  "category": "مشروبات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f3d3d897d",
+  "name_ar": "كركديه محلى",
+  "category": "مشروبات",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "feb9536fe",
+  "name_ar": "سوبيا",
+  "category": "مشروبات",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f7aea40a3",
+  "name_ar": "كوكاكولا",
+  "category": "مشروبات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f0b896479",
+  "name_ar": "سفن أب",
+  "category": "مشروبات",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "fd42fe72a",
+  "name_ar": "مشروب رياضي",
+  "category": "مشروبات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f0118f407",
+  "name_ar": "ميلك شيك فانيليا",
+  "category": "مشروبات",
+  "reason": "too-small:(146, 400)"
+ },
+ {
+  "food_id": "f85d2ef05",
+  "name_ar": "عصير جوافة",
+  "category": "مشروبات",
+  "reason": "too-small:(204, 400)"
+ },
+ {
+  "food_id": "f0d1642bb",
+  "name_ar": "عصير رمان",
+  "category": "مشروبات",
+  "reason": "too-small:(141, 400)"
+ },
+ {
+  "food_id": "fe85dcdfe",
+  "name_ar": "عرقسوس",
+  "category": "مشروبات",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f894573dc",
+  "name_ar": "تمر هندي مشروب",
+  "category": "مشروبات",
+  "reason": "too-small:(183, 400)"
+ },
+ {
+  "food_id": "f1ec0da36",
+  "name_ar": "ماء بالنكهات",
+  "category": "مشروبات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fbff5cda3",
+  "name_ar": "بيرة خالية من الكحول",
+  "category": "مشروبات",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "fc0d38e04",
+  "name_ar": "كازين بودرة",
+  "category": "مكملات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f71154e64",
+  "name_ar": "جينر بودرة",
+  "category": "مكملات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f2feca448",
+  "name_ar": "كرياتين بودرة",
+  "category": "مكملات",
+  "reason": "no-candidate"
+ },
+ {
   "food_id": "f8c617c6e",
   "name_ar": "BCAA بودرة",
   "category": "مكملات",
   "reason": "too-small:(214, 400)"
  },
  {
+  "food_id": "f2336ac15",
+  "name_ar": "بار طاقة",
+  "category": "مكملات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f58777736",
+  "name_ar": "جل طاقة",
+  "category": "مكملات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f79dfb55b",
+  "name_ar": "بيتزا بيبروني",
+  "category": "وجبات سريعة",
+  "reason": "below-threshold"
+ },
+ {
   "food_id": "fff0a8ac4",
   "name_ar": "بيتزا خضار",
   "category": "وجبات سريعة",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f6af2bcef",
+  "name_ar": "براونيز",
+  "category": "وجبات سريعة",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f65a50447",
+  "name_ar": "جيلي",
+  "category": "وجبات سريعة",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f0cb433ef",
+  "name_ar": "مارشميلو",
+  "category": "وجبات سريعة",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f15bb0a58",
+  "name_ar": "بسكويت لوتس",
+  "category": "وجبات سريعة",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f2715f581",
+  "name_ar": "تشيتوس",
+  "category": "وجبات سريعة",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f9cfed759",
+  "name_ar": "بار شوكولاتة بالكراميل",
+  "category": "وجبات سريعة",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f58087cbb",
+  "name_ar": "بطاطس مقلية سريعة",
+  "category": "وجبات سريعة",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f485e313c",
+  "name_ar": "ماكنزي ناجتس جبنة",
+  "category": "وجبات سريعة",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f8e27134e",
+  "name_ar": "تاكو لحم",
+  "category": "وجبات سريعة",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f99ce977e",
+  "name_ar": "مسطردة",
+  "category": "صلصات وتوابل",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f31c7bf57",
+  "name_ar": "معجون طماطم",
+  "category": "صلصات وتوابل",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fedd54f0e",
+  "name_ar": "خل",
+  "category": "صلصات وتوابل",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fdb16f469",
+  "name_ar": "صوص رانش",
+  "category": "صلصات وتوابل",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f8cc481bf",
+  "name_ar": "صوص باربيكيو",
+  "category": "صلصات وتوابل",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f90570f37",
+  "name_ar": "صلصة حارة",
+  "category": "صلصات وتوابل",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fad8114ec",
+  "name_ar": "قرفة",
+  "category": "صلصات وتوابل",
   "reason": "below-threshold"
  },
  {
@@ -42,14 +1020,1394 @@
   "reason": "below-threshold"
  },
  {
+  "food_id": "f704a64c6",
+  "name_ar": "شراب القيقب",
+  "category": "صلصات وتوابل",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f2cb16787",
+  "name_ar": "مايونيز خفيف",
+  "category": "صلصات وتوابل",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f54d8a201",
+  "name_ar": "صوص بيستو",
+  "category": "صلصات وتوابل",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fce3d2713",
+  "name_ar": "خردل عسل",
+  "category": "صلصات وتوابل",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f904115a1",
+  "name_ar": "جوافة مجففة",
+  "category": "فواكه",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f4bce7cdf",
+  "name_ar": "جريب فروت وردي",
+  "category": "فواكه",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fdf66fcea",
+  "name_ar": "سفرجل",
+  "category": "فواكه",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f28162b52",
+  "name_ar": "شمر",
+  "category": "خضار",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fb4a2ad90",
+  "name_ar": "جرجير مطبوخ",
+  "category": "خضار",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f1966e42a",
+  "name_ar": "فلفل ألوان",
+  "category": "خضار",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fb3ae27ed",
+  "name_ar": "كوسة محشية بالأرز",
+  "category": "خضار",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f1557b532",
+  "name_ar": "قلقاس مطبوخ",
+  "category": "خضار",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "faffa8c8f",
+  "name_ar": "ممبار",
+  "category": "لحوم وفراخ",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f6b967737",
+  "name_ar": "ديك رومي مفروم (نيئ)",
+  "category": "لحوم وفراخ",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fb933592a",
+  "name_ar": "ستربس فراخ",
+  "category": "لحوم وفراخ",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f4b1ebca4",
+  "name_ar": "سوسيس فراخ",
+  "category": "لحوم وفراخ",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f6d30340d",
+  "name_ar": "شيش طاووق",
+  "category": "لحوم وفراخ",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f9b87607b",
+  "name_ar": "رقبة خروف (مطبوخ)",
+  "category": "لحوم وفراخ",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fcbc836a2",
+  "name_ar": "فسيخ",
+  "category": "أسماك",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f2ae7297c",
+  "name_ar": "دقيق شوفان مطبوخ باللبن",
+  "category": "نشويات",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f9aa0ad86",
+  "name_ar": "عيش أسمر بلدي",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f1a51c3e4",
+  "name_ar": "مكرونة بالبشاميل (قطعة)",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f5d350f60",
+  "name_ar": "طعمية بالسمسم",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fcc735b54",
+  "name_ar": "فول بالليمون والزيت",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f20e3f093",
+  "name_ar": "أرز بالخلطة",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fb92440a1",
+  "name_ar": "سلطة بابا غنوج بالطماطم",
+  "category": "مصري",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "fe30be887",
+  "name_ar": "مجدرة",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f196b675e",
+  "name_ar": "عدس بجبة",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f5a4919b4",
+  "name_ar": "كشري بالصلصة والدقة",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fad3f8755",
+  "name_ar": "حليب مجفف خالي الدسم",
+  "category": "ألبان وبيض",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "ff96dc653",
+  "name_ar": "مياه غازية بالليمون",
+  "category": "مشروبات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f453e959a",
+  "name_ar": "عصير برتقال معلب",
+  "category": "مشروبات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f41a97813",
+  "name_ar": "بروتين شيك جاهز",
+  "category": "مكملات",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "fb6922b3d",
+  "name_ar": "شوكولاتة داكنة 85%",
+  "category": "مكسرات ودهون",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fb03f74a7",
+  "name_ar": "جوافة وردية",
+  "category": "فواكه",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fabfff20a",
+  "name_ar": "فواكه مشكلة معلبة",
+  "category": "فواكه",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fd9a0bc21",
+  "name_ar": "كرنب بروكسل",
+  "category": "خضار",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f7140b68b",
+  "name_ar": "طماطم شيري",
+  "category": "خضار",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f6c1b540e",
+  "name_ar": "بامية مجمدة",
+  "category": "خضار",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "fabb5eac5",
+  "name_ar": "ملوخية مجمدة",
+  "category": "خضار",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f68ac79ee",
+  "name_ar": "ورق عنب معلب",
+  "category": "خضار",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f325caa0b",
+  "name_ar": "صدر فراخ مشوي بدون جلد",
+  "category": "لحوم وفراخ",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f65e83ac8",
+  "name_ar": "فراخ مشوية بالفرن (كاملة)",
+  "category": "لحوم وفراخ",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "ff1917f38",
+  "name_ar": "لحم بقري مسلوق",
+  "category": "لحوم وفراخ",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f568839c0",
+  "name_ar": "لحم جاموسي (نيئ)",
+  "category": "لحوم وفراخ",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "fea75011f",
+  "name_ar": "كبدة بالبصل",
+  "category": "لحوم وفراخ",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f01bbe310",
+  "name_ar": "ديك رومي مشوي كامل",
+  "category": "لحوم وفراخ",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f1fb4f8f6",
+  "name_ar": "همبرجر لحم قليل الدسم (مطبوخ)",
+  "category": "لحوم وفراخ",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f755b6efc",
+  "name_ar": "فراخ بانيه",
+  "category": "لحوم وفراخ",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f0a108a5d",
+  "name_ar": "كباب حلة",
+  "category": "لحوم وفراخ",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f1b653cea",
+  "name_ar": "فراخ مسحبة",
+  "category": "لحوم وفراخ",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f1247674b",
+  "name_ar": "تونة معلبة بالزيت",
+  "category": "أسماك",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fdadc2476",
+  "name_ar": "سلطعون مطبوخ",
+  "category": "أسماك",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f563fda68",
+  "name_ar": "سردين بالطماطم معلب",
+  "category": "أسماك",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "ff6aa2959",
+  "name_ar": "كفتة بالأرز (صينية)",
+  "category": "مصري",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f50e30e9e",
+  "name_ar": "رز بالكبد والقوانص",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fb05b6fcb",
+  "name_ar": "محشي مشكل",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fe5ab27a9",
+  "name_ar": "فتة بالخل والثوم",
+  "category": "مصري",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "ffa573190",
+  "name_ar": "طاجن بامية باللحم",
+  "category": "مصري",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f5b1671e8",
+  "name_ar": "طاجن لحمة بالبطاطس",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f838b1d9b",
+  "name_ar": "طاجن عكاوي",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "ffb226a63",
+  "name_ar": "سلطة بلدي",
+  "category": "مصري",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "fb96d7763",
+  "name_ar": "مكدوس",
+  "category": "مصري",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "fbcbf2f94",
+  "name_ar": "فطير بالعسل والقشطة",
+  "category": "مصري",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f6367434b",
+  "name_ar": "رقاق باللحمة",
+  "category": "مصري",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "faca8aca1",
+  "name_ar": "بط محشي فريك",
+  "category": "مصري",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f70937cfe",
+  "name_ar": "فريك مطبوخ",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f2631531b",
+  "name_ar": "بليلة بالحليب",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f81953248",
+  "name_ar": "رز معمر بالمكسرات",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f6b35e964",
+  "name_ar": "زلابية",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fd6dd9ebb",
+  "name_ar": "عيش بلدي بالنخالة",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f325946c0",
+  "name_ar": "زبادي يوناني قليل الدسم",
+  "category": "ألبان وبيض",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f931fe005",
+  "name_ar": "جبنة كوتيج",
+  "category": "ألبان وبيض",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f9c073d0f",
+  "name_ar": "لبن رايب خالي الدسم",
+  "category": "ألبان وبيض",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f0cd6fe91",
+  "name_ar": "أسكايير",
+  "category": "ألبان وبيض",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f320d5a62",
+  "name_ar": "لبن بقري طازج",
+  "category": "ألبان وبيض",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f6343c5d7",
+  "name_ar": "لبن جاموسي",
+  "category": "ألبان وبيض",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f1b9e7002",
+  "name_ar": "جبنة دمياطي",
+  "category": "ألبان وبيض",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f19581cfc",
+  "name_ar": "أرز بسمتي (نيئ)",
+  "category": "نشويات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f6ba957b7",
+  "name_ar": "مكرونة سباجيتي قمح كامل (نيئة)",
+  "category": "نشويات",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f45a9e0d7",
+  "name_ar": "فول الصويا المطبوخ",
+  "category": "نشويات",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f177f9d72",
+  "name_ar": "إدامامي",
+  "category": "نشويات",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f7cede5ad",
+  "name_ar": "بقول مشكلة مطبوخة",
+  "category": "نشويات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f92e1db05",
+  "name_ar": "باجل",
+  "category": "نشويات",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f85655303",
+  "name_ar": "مكرونة أرز (مطبوخة)",
+  "category": "نشويات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f60b47f16",
+  "name_ar": "بذور القنب",
+  "category": "مكسرات ودهون",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f9f481bcc",
+  "name_ar": "أفوكادو مهروس",
+  "category": "مكسرات ودهون",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f6fb715e1",
+  "name_ar": "فستق حلبي مملح",
+  "category": "مكسرات ودهون",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fc0b10c57",
+  "name_ar": "جوز مقشر",
+  "category": "مكسرات ودهون",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fd4d54178",
+  "name_ar": "لوز مطحون",
+  "category": "مكسرات ودهون",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f2967291f",
+  "name_ar": "لاتيه",
+  "category": "مشروبات",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "ff7b5731e",
+  "name_ar": "كابتشينو",
+  "category": "مشروبات",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f2f64f67a",
+  "name_ar": "إسبريسو",
+  "category": "مشروبات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "ff9a97ab5",
+  "name_ar": "ينسون",
+  "category": "مشروبات",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "ff983a1ea",
+  "name_ar": "بطاطس ودجز",
+  "category": "وجبات سريعة",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f6ffd884d",
+  "name_ar": "ناتشوز بالجبنة",
+  "category": "وجبات سريعة",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fa3e040e2",
+  "name_ar": "بوريتو دجاج",
+  "category": "وجبات سريعة",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f92b6c5ca",
+  "name_ar": "سمبوسك لحمة",
+  "category": "وجبات سريعة",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fb6f53865",
+  "name_ar": "سبرينج رول",
+  "category": "وجبات سريعة",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "fb7c9868d",
+  "name_ar": "دونر كباب",
+  "category": "وجبات سريعة",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "ffaae04a8",
+  "name_ar": "بيتزا سوبريم",
+  "category": "وجبات سريعة",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fc546d04f",
+  "name_ar": "ثومية",
+  "category": "صلصات وتوابل",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f4d253678",
+  "name_ar": "سماق",
+  "category": "صلصات وتوابل",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f0976fd0c",
+  "name_ar": "سويت تشيلي صوص",
+  "category": "صلصات وتوابل",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fbc79b068",
+  "name_ar": "قبل التمرين بودرة",
+  "category": "مكملات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f787fe2b8",
+  "name_ar": "مشروب بروتين جاهز",
+  "category": "مكملات",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "fb65bb20a",
+  "name_ar": "أوميغا 3 كبسولات",
+  "category": "مكملات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f8643ff83",
+  "name_ar": "بار بروتين قليل السكر",
+  "category": "مكملات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f6c0904d1",
+  "name_ar": "بطيخ مكعبات",
+  "category": "فواكه",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fcdebc655",
+  "name_ar": "كمكوات",
+  "category": "فواكه",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "fdaad2987",
+  "name_ar": "تمر سكري",
+  "category": "فواكه",
+  "reason": "below-threshold"
+ },
+ {
   "food_id": "fdb2ea962",
   "name_ar": "توت مجمد مشكل",
   "category": "فواكه",
   "reason": "no-candidate"
  },
  {
+  "food_id": "fd09f669e",
+  "name_ar": "مانجو عويس",
+  "category": "فواكه",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f45b9db9f",
+  "name_ar": "جوافة معلبة",
+  "category": "فواكه",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "fc75f4d3a",
+  "name_ar": "لفت مسلوق",
+  "category": "خضار",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f92b58c38",
+  "name_ar": "قلب نخيل",
+  "category": "خضار",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f2e24c0ad",
+  "name_ar": "عيش الغراب مشوي",
+  "category": "خضار",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f5757533b",
+  "name_ar": "كرنب أخضر مسلوق",
+  "category": "خضار",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f72f97780",
+  "name_ar": "خس أيسبرج",
+  "category": "خضار",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fe7f1d988",
+  "name_ar": "سلطة كول سلو",
+  "category": "خضار",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fdc23a59e",
+  "name_ar": "صدر فراخ بالليمون والأعشاب",
+  "category": "لحوم وفراخ",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f2ae8f9f2",
+  "name_ar": "فراخ تكا",
+  "category": "لحوم وفراخ",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fb2408e54",
+  "name_ar": "ورك فراخ مشوي بدون جلد",
+  "category": "لحوم وفراخ",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fa5a5ccdd",
+  "name_ar": "كبدة ضاني مطبوخة",
+  "category": "لحوم وفراخ",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "fbc6628d1",
+  "name_ar": "موزة ضاني مطبوخة",
+  "category": "لحوم وفراخ",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f69cdaf55",
+  "name_ar": "سلامي",
+  "category": "لحوم وفراخ",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fc985a1d8",
+  "name_ar": "مورتاديلا",
+  "category": "لحوم وفراخ",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "ffb29c52d",
+  "name_ar": "بط مشوي بدون جلد",
+  "category": "لحوم وفراخ",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "fe75b95da",
+  "name_ar": "فراخ إير فراير",
+  "category": "لحوم وفراخ",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f25072297",
+  "name_ar": "طعمية مشوية بالفرن",
+  "category": "مصري",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f56b2b9ad",
+  "name_ar": "شوربة كوارع",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fe1b858de",
+  "name_ar": "ملوخية بالفراخ",
+  "category": "مصري",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f52ac15df",
+  "name_ar": "قرنبيط بالصلصة",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f3734395f",
+  "name_ar": "صينية فراخ بالخضار",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f802e63ae",
+  "name_ar": "صينية سمك بالخضار",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f08212d76",
+  "name_ar": "حمام مشوي",
+  "category": "مصري",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f4efa9664",
+  "name_ar": "حمام بالفريك",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f8db85969",
+  "name_ar": "طاجن سجق",
+  "category": "مصري",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f6127fedb",
+  "name_ar": "بيض بالبسطرمة",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fd086bb21",
+  "name_ar": "سميط",
+  "category": "مصري",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "fcdf97d60",
+  "name_ar": "مهلبية بالشوكولاتة",
+  "category": "مصري",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f4b5b8d11",
+  "name_ar": "قطايف بالقشطة",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f5e5a129c",
+  "name_ar": "كنافة بالقشطة",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f42a2c204",
+  "name_ar": "عيش السراي",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f3bbf9dad",
+  "name_ar": "بسبوسة بالقشطة",
+  "category": "مصري",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "fbe663e66",
+  "name_ar": "جلاش باللبن",
+  "category": "مصري",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fc7c5cd0d",
+  "name_ar": "بيض مخفوق (سكرامبل)",
+  "category": "ألبان وبيض",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fafe39085",
+  "name_ar": "زبادي بالفراولة",
+  "category": "ألبان وبيض",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fda1b3b90",
+  "name_ar": "جبنة بيضاء مخزنة",
+  "category": "ألبان وبيض",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fcb13d042",
+  "name_ar": "خبز كايزر",
+  "category": "نشويات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f052923e5",
+  "name_ar": "خبز الحبوب بالبذور",
+  "category": "نشويات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fe3365a6a",
+  "name_ar": "كعك سادة",
+  "category": "نشويات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f4faeb0a1",
+  "name_ar": "بقسماط",
+  "category": "نشويات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f760dae64",
+  "name_ar": "كراكرز",
+  "category": "نشويات",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f50512f56",
+  "name_ar": "حبوب الإفطار بالشوكولاتة",
+  "category": "نشويات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fd969fe18",
+  "name_ar": "عصيدة الشوفان بالموز",
+  "category": "نشويات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fa8684231",
+  "name_ar": "تمر محشي لوز",
+  "category": "مكسرات ودهون",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "fea8be702",
+  "name_ar": "ياميش مشكل",
+  "category": "مكسرات ودهون",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f2f557bfc",
+  "name_ar": "زيت بذر العنب",
+  "category": "مكسرات ودهون",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fd6a242c3",
+  "name_ar": "كاجو بالعسل",
+  "category": "مكسرات ودهون",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f0d9793e2",
+  "name_ar": "موكا",
+  "category": "مشروبات",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f8f7f8bf5",
+  "name_ar": "شاي كرك",
+  "category": "مشروبات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fc3056841",
+  "name_ar": "عصير ليمون بالنعناع",
+  "category": "مشروبات",
+  "reason": "too-small:(273, 400)"
+ },
+ {
+  "food_id": "f0c55b343",
+  "name_ar": "قمر الدين",
+  "category": "مشروبات",
+  "reason": "too-small:(180, 400)"
+ },
+ {
+  "food_id": "f3f5230e9",
+  "name_ar": "مشروب الشعير غير الكحولي",
+  "category": "مشروبات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f7f88df00",
+  "name_ar": "ساندوتش كفتة",
+  "category": "وجبات سريعة",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f81f88bb3",
+  "name_ar": "وينجز فراخ",
+  "category": "وجبات سريعة",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f78860374",
+  "name_ar": "ساندوتش فاهيتا",
+  "category": "وجبات سريعة",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f62e0b850",
+  "name_ar": "ناجتس سمك",
+  "category": "وجبات سريعة",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fe6b74d24",
+  "name_ar": "فطيرة لحم",
+  "category": "وجبات سريعة",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f76c42425",
+  "name_ar": "إلكتروليت بودرة",
+  "category": "مكملات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f8805d3cc",
+  "name_ar": "بروتين بيض بودرة",
+  "category": "مكملات",
+  "reason": "too-small:(185, 400)"
+ },
+ {
+  "food_id": "fca50e62c",
+  "name_ar": "مشروب كولاجين",
+  "category": "مكملات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f633a9867",
+  "name_ar": "ليز كلاسيك",
+  "category": "منتجات",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f71e8f43c",
+  "name_ar": "ليز كاتشب",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f6598b2c3",
+  "name_ar": "دوريتوس جبنة",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fded205a1",
+  "name_ar": "برينجلز أصلي",
+  "category": "منتجات",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "ff88590e8",
+  "name_ar": "فشار ميكروويف بالزبدة",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f9c4cdd14",
+  "name_ar": "كيري كريمي علبة",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "febdbe0c3",
+  "name_ar": "بيبي بيل",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fd41c82b3",
+  "name_ar": "دومتي فيتا علبة",
+  "category": "منتجات",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f83f2aa64",
+  "name_ar": "دومتي كريمي علبة",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fe0af8066",
+  "name_ar": "دومتي رومي علبة",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f2fe21600",
+  "name_ar": "فيلادلفيا",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f92b015d4",
+  "name_ar": "شيدر مثلثات",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fabd8f947",
+  "name_ar": "جيشا تونة بالزيت",
+  "category": "منتجات",
+  "reason": "too-small:(225, 400)"
+ },
+ {
+  "food_id": "f00a77dda",
+  "name_ar": "جيشا تونة بالماء",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f7a77ec36",
+  "name_ar": "جون ويست تونة بالزيت",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f33cf7acb",
+  "name_ar": "جون ويست تونة بالماء",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f2ffda1e7",
+  "name_ar": "ريو ماري تونة بالزيت",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fbdc1a9fa",
+  "name_ar": "ريو ماري تونة بالماء",
+  "category": "منتجات",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f9df533fc",
+  "name_ar": "كالفو تونة بالزيت",
+  "category": "منتجات",
+  "reason": "too-small:(225, 400)"
+ },
+ {
+  "food_id": "f3bb72a45",
+  "name_ar": "تشيكن أوف ذا سي تونة بالماء",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f92afa95d",
+  "name_ar": "بامبل بي تونة بالماء",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "ff60d444b",
+  "name_ar": "تونة قطع بالزيت النباتي",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f10147b9c",
+  "name_ar": "جهينة لبن كامل الدسم",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f71efaecf",
+  "name_ar": "المراعي لبن كامل الدسم",
+  "category": "منتجات",
+  "reason": "too-small:(290, 400)"
+ },
+ {
+  "food_id": "f2583cddc",
+  "name_ar": "دومتي لبن كامل الدسم",
+  "category": "منتجات",
+  "reason": "too-small:(290, 400)"
+ },
+ {
+  "food_id": "f7fbc55f5",
+  "name_ar": "لبن بيتي كامل الدسم",
+  "category": "منتجات",
+  "reason": "too-small:(290, 400)"
+ },
+ {
+  "food_id": "f71ab09dc",
+  "name_ar": "مكرونة سباجيتي عادية (نيئة)",
+  "category": "منتجات",
+  "reason": "too-small:(185, 400)"
+ },
+ {
+  "food_id": "f67e6dc73",
+  "name_ar": "مولتو شوكولاتة",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f2123b66d",
+  "name_ar": "مولتو فراولة",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f17e69d20",
+  "name_ar": "مولتو فانيليا",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f6be64e8e",
+  "name_ar": "كوكا كولا",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f6c5d1bde",
+  "name_ar": "بيبسي ماكس",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fb4e79058",
+  "name_ar": "هوهوز شوكولاتة",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f1f6e886b",
+  "name_ar": "هوهوز فانيليا",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f4d69cabe",
+  "name_ar": "هوهوز فراولة",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f609c5179",
+  "name_ar": "تودو شوكولاتة",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "ff95a6b66",
+  "name_ar": "تودو فانيليا",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f94b28019",
+  "name_ar": "توينكيز",
+  "category": "منتجات",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f07fce279",
+  "name_ar": "سويس رول شوكولاتة",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f0aba5466",
+  "name_ar": "سويس رول فانيليا",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fe650039d",
+  "name_ar": "كب كيك مغلف",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f967b194e",
+  "name_ar": "ماربل كيك مغلف",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fd19da1c1",
+  "name_ar": "كوكا كولا زيرو (علبة)",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f82eed5e2",
+  "name_ar": "سفن أب (علبة)",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f89d66aa8",
+  "name_ar": "سفن أب فري (علبة)",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "faca924e7",
+  "name_ar": "ميرندا فراولة (علبة)",
+  "category": "منتجات",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "fa145a0ae",
+  "name_ar": "ميرندا تفاح (علبة)",
+  "category": "منتجات",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f06f859b2",
+  "name_ar": "سبرايت زيرو (علبة)",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f95c20335",
+  "name_ar": "شويبس رمان (علبة)",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f5da29699",
+  "name_ar": "في كولا (علبة)",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f8cf5647e",
+  "name_ar": "فيروز تفاح (علبة)",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fdfde541a",
+  "name_ar": "بيريل شعير (علبة)",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f8203758b",
+  "name_ar": "بيريل تفاح (علبة)",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
   "food_id": "f90b7da20",
   "name_ar": "ريد بول (علبة)",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f1b29cc23",
+  "name_ar": "ريد بول بدون سكر (علبة)",
+  "category": "منتجات",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f4d16a1a9",
+  "name_ar": "باور هورس (علبة)",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f9703c712",
+  "name_ar": "مونتين ديو (علبة)",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fc277af09",
+  "name_ar": "بيبسي دايت (علبة)",
+  "category": "منتجات",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f90ddc7b2",
+  "name_ar": "كوكا كولا (علبة)",
   "category": "منتجات",
   "reason": "below-threshold"
  }
