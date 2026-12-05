@@ -164,7 +164,7 @@ Widget drop(BuildContext c, String v, Map<String, String> items, void Function(S
         }));
 
 Widget itemRow(BuildContext c, String t, String sub, List<String> tags, VoidCallback f,
-        {IconData i = Icons.fitness_center}) =>
+        {IconData i = Icons.fitness_center, Widget? lead}) =>
     GestureDetector(
         onTap: f,
         child: Container(
@@ -174,7 +174,7 @@ Widget itemRow(BuildContext c, String t, String sub, List<String> tags, VoidCall
             decoration:
                 BoxDecoration(color: c.c1, borderRadius: BorderRadius.circular(16), border: Border.all(color: c.ln)),
             child: Row(children: [
-              Container(
+              lead ?? Container(
                   width: 44,
                   height: 44,
                   decoration: BoxDecoration(color: c.c2, borderRadius: BorderRadius.circular(12)),

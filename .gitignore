@@ -5,3 +5,5 @@ android
 .flutter-plugins-dependencies
 .packages
 pubspec.lock
+
+tools/food_images/work

@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'data.dart';
+import 'foodimg.dart';
 import 'store.dart';
 import 'ui.dart';
 
@@ -533,7 +534,7 @@ class _NS extends State<NutPage> {
       if (showOff && loading) const Padding(padding: EdgeInsets.all(20), child: Center(child: CircularProgressIndicator())),
       if (showOff && !loading && off.isEmpty) Text('مفيش نتائج أو تعذّر الاتصال', style: TextStyle(color: c.mu)),
       for (final f in (showOff ? off : L))
-        itemRow(c, '${f['n']}', '${f['cat']} • لكل 100 جم', ['${fmt((f['k'] as num?)?.toDouble(), '—')} kcal', 'ب ${fmt((f['p'] as num?)?.toDouble(), '—')}'], () => showFood(c, f), i: Icons.restaurant),
+        itemRow(c, '${f['n']}', '${f['cat']} • لكل 100 جم', ['${fmt((f['k'] as num?)?.toDouble(), '—')} kcal', 'ب ${fmt((f['p'] as num?)?.toDouble(), '—')}'], () => showFood(c, f), i: Icons.restaurant, lead: showOff ? null : FoodThumb(f, bg: c.c2, fg: c.ac)),
       gap(6),
       btn(c, 'ابحث في Open Food Facts', () => offSearch(), ghost: true, i: Icons.search),
       if (fdcKey.isNotEmpty) ...[gap(8), btn(c, 'ابحث في USDA (اكتب بالإنجليزي)', () => offSearch(usda: true), ghost: true, i: Icons.public)]

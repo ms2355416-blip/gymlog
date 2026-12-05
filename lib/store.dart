@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'data.dart';
 import 'data2.dart';
+import 'foodimg.dart';
 
 String iso(DateTime d) => '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 String today() => iso(DateTime.now());
@@ -36,7 +37,7 @@ final Map<String, Ex> BY = {for (final e in EXS) e.n: e};
 final List<Map<String, dynamic>> FOODS = ('${rawFood.trim()}\n${rawFood2.trim()}\n${rawFood3.trim()}').split('\n').map((l) {
   final a = l.split('|');
   return <String, dynamic>{
-    'n': a[0], 'cat': a[1], 'k': double.parse(a[2]), 'p': double.parse(a[3]),
+    'id': foodId(a[0], a[1]), 'n': a[0], 'cat': a[1], 'k': double.parse(a[2]), 'p': double.parse(a[3]),
     'c': double.parse(a[4]), 'f': double.parse(a[5]), 'fi': double.parse(a[6])
   };
 }).toList();
