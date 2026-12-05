@@ -1,0 +1,56 @@
+[
+ {
+  "food_id": "f4027f642",
+  "name_ar": "تونة معلبة بالماء",
+  "category": "أسماك",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f888deed4",
+  "name_ar": "ساق فراخ بدون جلد (مطبوخ)",
+  "category": "لحوم وفراخ",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f6b1b265a",
+  "name_ar": "سمك القد (مطبوخ)",
+  "category": "أسماك",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fdf3a84e5",
+  "name_ar": "شبوط (نيئ)",
+  "category": "أسماك",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f8c617c6e",
+  "name_ar": "BCAA بودرة",
+  "category": "مكملات",
+  "reason": "too-small:(214, 400)"
+ },
+ {
+  "food_id": "fff0a8ac4",
+  "name_ar": "بيتزا خضار",
+  "category": "وجبات سريعة",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "f6ea090f1",
+  "name_ar": "بابريكا",
+  "category": "صلصات وتوابل",
+  "reason": "below-threshold"
+ },
+ {
+  "food_id": "fdb2ea962",
+  "name_ar": "توت مجمد مشكل",
+  "category": "فواكه",
+  "reason": "no-candidate"
+ },
+ {
+  "food_id": "f90b7da20",
+  "name_ar": "ريد بول (علبة)",
+  "category": "منتجات",
+  "reason": "below-threshold"
+ }
+]
