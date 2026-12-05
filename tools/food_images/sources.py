@@ -9,7 +9,7 @@ Licensing notes (checked per file, not per source):
 import hashlib, json, re, time, urllib.parse, urllib.request, html
 from foodlib import WORK, license_ok
 
-UA = 'GymLogFoodImages/1.0 (personal fitness app; contact: set-your-email@example.com)'
+UA = 'GymLogFoodImages/1.0 (personal fitness app; contact: ms2355416@gmail.com)'
 _last = {}
 MIN_GAP = {'commons.wikimedia.org': 0.4, 'world.openfoodfacts.org': 6.5, 'upload.wikimedia.org': 0.4, 'images.openfoodfacts.org': 0.3}
 
