@@ -164,7 +164,7 @@ Widget drop(BuildContext c, String v, Map<String, String> items, void Function(S
         }));
 
 Widget itemRow(BuildContext c, String t, String sub, List<String> tags, VoidCallback f,
-        {IconData i = Icons.fitness_center, Widget? lead}) =>
+        {IconData i = Icons.fitness_center}) =>
     GestureDetector(
         onTap: f,
         child: Container(
@@ -174,7 +174,7 @@ Widget itemRow(BuildContext c, String t, String sub, List<String> tags, VoidCall
             decoration:
                 BoxDecoration(color: c.c1, borderRadius: BorderRadius.circular(16), border: Border.all(color: c.ln)),
             child: Row(children: [
-              lead ?? Container(
+              Container(
                   width: 44,
                   height: 44,
                   decoration: BoxDecoration(color: c.c2, borderRadius: BorderRadius.circular(12)),
@@ -215,3 +215,94 @@ Widget progBar(BuildContext c, String l, double v, double mx, String u, {Color c
               value: (v / (mx == 0 ? 1 : mx)).clamp(0.0, 1.0).toDouble(), minHeight: 8, backgroundColor: c.c2, color: col)),
       const SizedBox(height: 10)
     ]);
+
+/// حلقة تقدم متحركة (تتحرك من القيمة السابقة إلى الجديدة)
+class AnimRing extends StatelessWidget {
+  final double v, mx, size;
+  final Color col;
+  final Widget center;
+  const AnimRing({super.key, required this.v, required this.mx, required this.col, required this.center, this.size = 84});
+  @override
+  Widget build(BuildContext c) {
+    final t = (v / (mx <= 0 ? 1 : mx)).clamp(0.0, 1.0).toDouble();
+    return TweenAnimationBuilder<double>(
+        tween: Tween<double>(begin: 0, end: t),
+        duration: const Duration(milliseconds: 700),
+        curve: Curves.easeOutCubic,
+        builder: (ctx, val, _) => SizedBox(
+            width: size,
+            height: size,
+            child: Stack(alignment: Alignment.center, children: [
+              SizedBox(
+                  width: size,
+                  height: size,
+                  child: CircularProgressIndicator(value: val, strokeWidth: 7, backgroundColor: c.c2, color: col, strokeCap: StrokeCap.round)),
+              center
+            ])));
+  }
+}
+
+/// مستطيل تحميل نابض (Skeleton)
+class Skeleton extends StatefulWidget {
+  final double h, w;
+  final double r;
+  const Skeleton({super.key, this.h = 16, this.w = double.infinity, this.r = 10});
+  @override
+  State<Skeleton> createState() => _SkS();
+}
+
+class _SkS extends State<Skeleton> with SingleTickerProviderStateMixin {
+  late final AnimationController a = AnimationController(vsync: this, duration: const Duration(milliseconds: 900))..repeat(reverse: true);
+  @override
+  void dispose() {
+    a.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext c) => AnimatedBuilder(
+      animation: a,
+      builder: (ctx, _) => Container(
+          height: widget.h,
+          width: widget.w,
+          decoration: BoxDecoration(color: Color.lerp(c.c2, c.ln, a.value), borderRadius: BorderRadius.circular(widget.r))));
+}
+
+/// حالة فارغة مع أيقونة وزر اختياري
+Widget emptyState(BuildContext c, IconData i, String t, String sub, {String? action, VoidCallback? onTap}) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 12),
+    child: Column(children: [
+      Container(
+          width: 56,
+          height: 56,
+          decoration: BoxDecoration(color: kAc.withOpacity(.12), shape: BoxShape.circle),
+          child: Icon(i, color: c.ac, size: 28)),
+      const SizedBox(height: 10),
+      Text(t, textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w800, color: c.tx)),
+      const SizedBox(height: 4),
+      Text(sub, textAlign: TextAlign.center, style: TextStyle(fontSize: 12.5, color: c.mu)),
+      if (action != null && onTap != null) ...[const SizedBox(height: 10), SizedBox(width: 180, child: btn(c, action, onTap, ghost: true))]
+    ]));
+
+/// نافذة سفلية لإدخال رقم واحد (تعيد null عند الإلغاء)
+Future<double?> askNum(BuildContext c, String title, String hint, {double? init}) {
+  final ctl = TextEditingController(text: (init == null || init == 0) ? '' : '$init');
+  return showModalBottomSheet<double>(
+      context: c,
+      isScrollControlled: true,
+      backgroundColor: c.c1,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+      builder: (ctx) => Padding(
+          padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + MediaQuery.of(ctx).viewInsets.bottom),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(title, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: ctx.tx)),
+            gap(10),
+            field(ctx, ctl, hint, nm: true),
+            gap(10),
+            btn(ctx, 'حفظ', () {
+              final v = double.tryParse(ctl.text.trim().replaceAll(',', '.'));
+              if (v == null || v < 0) return;
+              Navigator.pop(ctx, v);
+            }, i: Icons.check)
+          ])));
+}

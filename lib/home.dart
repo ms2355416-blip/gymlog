@@ -7,6 +7,11 @@ import 'ui.dart';
 import 'nut.dart';
 import 'work.dart';
 import 'tools.dart';
+import 'dash.dart';
+import 'onboarding.dart';
+import 'scan.dart';
+import 'foodsearch.dart' show toNum;
+import 'strength.dart';
 
 class Ring extends StatelessWidget {
   final double v, mx;
@@ -15,21 +20,7 @@ class Ring extends StatelessWidget {
   const Ring(this.v, this.mx, this.l, this.u, {this.col = kAc, super.key});
   @override
   Widget build(BuildContext c) => Column(children: [
-        SizedBox(
-            width: 84,
-            height: 84,
-            child: Stack(alignment: Alignment.center, children: [
-              SizedBox(
-                  width: 84,
-                  height: 84,
-                  child: CircularProgressIndicator(
-                      value: (v / (mx == 0 ? 1 : mx)).clamp(0.0, 1.0).toDouble(),
-                      strokeWidth: 7,
-                      backgroundColor: c.c2,
-                      color: col,
-                      strokeCap: StrokeCap.round)),
-              Text('${v.round()}', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17, color: c.tx))
-            ])),
+        AnimRing(v: v, mx: mx, col: col, center: Text('${v.round()}', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17, color: c.tx))),
         Text(l, style: TextStyle(fontWeight: FontWeight.w700, color: c.tx)),
         Text('من ${mx.round()} $u', style: TextStyle(fontSize: 11, color: c.mu))
       ]);
@@ -57,6 +48,13 @@ class _HS extends State<HomePage> {
     super.initState();
     ex.text = store.curEx;
     store.addListener(sync);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (store.loadError) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(duration: Duration(seconds: 8), content: Text('ملف بياناتك القديم كان تالفًا. اتحفظت نسخة منه بدل ما تضيع (gymlog.v4.corrupt).')));
+      }
+      maybeShowOnboarding(context);
+    });
   }
 
   @override
@@ -75,6 +73,7 @@ class _HS extends State<HomePage> {
       if (l <= 1 && DateTime.now().isAfter(end)) {
         tm?.cancel();
         HapticFeedback.vibrate();
+        SystemSound.play(SystemSoundType.alert);
         if (mounted) setState(() => left = 0);
       } else if (mounted) {
         setState(() => left = l);
@@ -89,6 +88,7 @@ class _HS extends State<HomePage> {
       return;
     }
     final l = ts.last;
+    if (DateTime.now().millisecondsSinceEpoch - num0(l['id']) < 2500) return; // منع التكرار بالضغط المزدوج
     store.sets.add({'id': DateTime.now().millisecondsSinceEpoch, 'date': today(), 'ex': l['ex'], 'w': l['w'], 'r': l['r']});
     store.curEx = '${l['ex']}';
     store.touch();
@@ -99,10 +99,56 @@ class _HS extends State<HomePage> {
 
   String last() {
     final e = ex.text.trim();
-    final p = store.sets.where((s) => s['ex'] == e && (s['date'] as String).compareTo(today()) < 0).toList();
-    if (p.isEmpty) return '';
-    final d = p.last['date'];
-    return 'آخر مرة ($d): ${p.where((s) => s['date'] == d).map((s) => '${s['w']}×${s['r']}').join('  ')}';
+    if (e.isEmpty) return '';
+    final days = store.sets.where((s) => s['ex'] == e && (s['date'] as String).compareTo(today()) < 0).map((s) => s['date'] as String).toSet().toList()..sort();
+    if (days.isEmpty) return '';
+    final d = days.last;
+    final line = 'آخر مرة ($d): ${store.sets.where((s) => s['ex'] == e && s['date'] == d).map((s) => '${s['w']}×${s['r']}').join('  ')}';
+    final st = exStat(e);
+    return st.any ? '$line\n${st.bestTxt}' : line;
+  }
+
+  String skipTxt(String e) {
+    final n = num0((store.db['skips'] as Map)['${today()}|$e']).toInt();
+    return n > 0 ? ' • متخطّاة $n' : '';
+  }
+
+  void skip() {
+    final e = ex.text.trim();
+    if (e.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('اختر التمرين أولًا')));
+      return;
+    }
+    final m = store.db['skips'] as Map;
+    final k = '${today()}|$e';
+    m[k] = num0(m[k]).toInt() + 1;
+    store.touch();
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('اتخطّيت مجموعة في $e')));
+  }
+
+  Future<void> editSet(BuildContext c, Map s) async {
+    final wc = TextEditingController(text: '${s['w']}'), rc = TextEditingController(text: '${s['r']}');
+    final ok = await showModalBottomSheet<bool>(
+        context: c,
+        isScrollControlled: true,
+        backgroundColor: c.c1,
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+        builder: (ctx) => Padding(
+            padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + MediaQuery.of(ctx).viewInsets.bottom),
+            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('تعديل المجموعة — ${s['ex']}', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: ctx.tx)),
+              gap(10),
+              row2(field(ctx, wc, 'الوزن كجم', nm: true), field(ctx, rc, 'التكرارات', nm: true)),
+              gap(10),
+              btn(ctx, 'حفظ', () {
+                final wv = toNum(wc.text), rv = toNum(rc.text);
+                if (wv == null || rv == null || wv < 0 || wv > 1000 || rv < 1 || rv > 200) return;
+                s['w'] = wv;
+                s['r'] = rv.toInt();
+                Navigator.pop(ctx, true);
+              }, i: Icons.check)
+            ])));
+    if (ok == true) store.touch();
   }
 
   void pickName(String n) {
@@ -124,18 +170,30 @@ class _HS extends State<HomePage> {
   }
 
   void add() {
-    final e = ex.text.trim(), wv = double.tryParse(w.text), rv = int.tryParse(r.text);
-    if (e.isEmpty || wv == null || rv == null) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('اكتب التمرين والوزن والتكرارات')));
-      return;
+    void warn(String m) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
+    final e = ex.text.trim(), wv = toNum(w.text), rv = toNum(r.text);
+    if (e.isEmpty || wv == null || rv == null) return warn('اكتب التمرين والوزن والتكرارات');
+    if (wv < 0 || wv > 1000) return warn('الوزن لازم يكون بين 0 و 1000 كجم');
+    if (rv < 1 || rv > 200 || rv != rv.roundToDouble()) return warn('التكرارات لازم تكون رقم صحيح من 1 إلى 200');
+    final reps = rv.toInt(), now = DateTime.now().millisecondsSinceEpoch;
+    // منع التسجيل المزدوج: نفس المجموعة تمامًا خلال أقل من 2.5 ثانية
+    if (store.sets.isNotEmpty) {
+      final l = store.sets.last;
+      if (l['ex'] == e && num0(l['w']) == wv && num0(l['r']) == reps && now - num0(l['id']) < 2500) return;
     }
+    final before = exStat(e);
     final prevW = store.sets.where((s) => s['ex'] == e).map((s) => num0(s['w'])).toList();
     final isPr = wv > 0 && prevW.isNotEmpty && wv > prevW.reduce((a, b) => a > b ? a : b);
-    store.sets.add({'id': DateTime.now().millisecondsSinceEpoch, 'date': today(), 'ex': e, 'w': wv, 'r': rv});
+    final isE = before.any && e1rm(wv, reps) > before.bestE * 1.001;
+    store.sets.add({'id': now, 'date': today(), 'ex': e, 'w': wv, 'r': reps});
     store.curEx = e;
     r.clear();
     store.touch();
-    if (isPr) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('رقم قياسي جديد في $e: $wv كجم!')));
+    if (isPr) {
+      warn('رقم قياسي جديد في $e: $wv كجم!');
+    } else if (isE) {
+      warn('أفضل أداء جديد في $e (تقدير 1RM أعلى)');
+    }
     final s = int.parse(rs);
     if (s > 0) startRest(s);
   }
@@ -265,7 +323,22 @@ class _HS extends State<HomePage> {
       gap(10),
       row2(tile(c, Icons.history, 'سجل التمارين', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const HistoryPage()))),
           tile(c, Icons.calculate, 'أدوات وحاسبات', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const ToolsPage())))),
+      gap(10),
+      row2(
+          tile(c, Icons.monitor_weight, 'سجّل وزنك', () async {
+            final last = store.db['body'] as List;
+            final v = await askNum(c, 'وزنك اليوم (كجم)', 'مثال: 72.5', init: last.isEmpty ? null : num0(last.last['kg']));
+            if (v == null) return;
+            if (v < 20 || v > 400) {
+              if (c.mounted) ScaffoldMessenger.of(c).showSnackBar(const SnackBar(content: Text('الوزن لازم يكون بين 20 و 400 كجم')));
+              return;
+            }
+            store.logWeight(v);
+            HapticFeedback.lightImpact();
+          }),
+          tile(c, Icons.play_arrow, 'ابدأ تمرين', () => store.go(1))),
       gap(12),
+      dashExtra(c, foods: F, goals: g),
       Row(children: [
         Expanded(child: statBox(c, '${todaySets.length}', 'مجموعات النهاردة')),
         const SizedBox(width: 8),
@@ -374,18 +447,29 @@ class _HS extends State<HomePage> {
         gap(8),
         row2(drop(c, rs, {'60': 'راحة 60 ث', '90': 'راحة 90 ث', '120': 'راحة 2 د', '180': 'راحة 3 د', '0': 'بدون مؤقت'}, (v) => setState(() => rs = v)),
             btn(c, 'سجّل', add, i: Icons.check)),
-        if (todaySets.isNotEmpty) ...[gap(8), btn(c, 'كرر آخر مجموعة', repeatLast, ghost: true, i: Icons.replay)]
+        gap(8),
+        row2(btn(c, 'تخطي المجموعة', skip, ghost: true, i: Icons.skip_next), todaySets.isNotEmpty ? btn(c, 'كرر آخر مجموعة', repeatLast, ghost: true, i: Icons.replay) : const SizedBox.shrink())
       ])),
       for (final k in gr.keys)
         card(c, Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(k, style: TextStyle(fontWeight: FontWeight.w700, color: c.tx)),
+          Text('$k${skipTxt(k)}', style: TextStyle(fontWeight: FontWeight.w700, color: c.tx)),
           for (var i = 0; i < gr[k]!.length; i++)
             Row(children: [
-              Expanded(child: Text('مجموعة ${i + 1}: ${gr[k]![i]['w']} كجم × ${gr[k]![i]['r']}', style: TextStyle(color: c.tx))),
+              Expanded(child: GestureDetector(onTap: () => editSet(c, gr[k]![i]), behavior: HitTestBehavior.opaque, child: Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: Text('مجموعة ${i + 1}: ${gr[k]![i]['w']} كجم × ${gr[k]![i]['r']}  ✎', style: TextStyle(color: c.tx))))),
               IconButton(
                   onPressed: () {
-                    store.sets.remove(gr[k]![i]);
+                    final st = gr[k]![i];
+                    final at = store.sets.indexOf(st);
+                    store.sets.remove(st);
                     store.touch();
+                    ScaffoldMessenger.of(c).showSnackBar(SnackBar(
+                        content: const Text('اتحذفت المجموعة'),
+                        action: SnackBarAction(
+                            label: 'تراجع',
+                            onPressed: () {
+                              store.sets.insert(at < 0 || at > store.sets.length ? store.sets.length : at, st);
+                              store.touch();
+                            })));
                   },
                   icon: Icon(Icons.delete_outline, color: c.mu))
             ])

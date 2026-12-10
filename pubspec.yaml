@@ -19,9 +19,6 @@ dev_dependencies:
   flutter_native_splash: ^2.4.0
 flutter:
   uses-material-design: true
-  assets:
-    - assets/foods/index.json
-    - assets/foods/img/
 flutter_launcher_icons:
   android: true
   ios: false

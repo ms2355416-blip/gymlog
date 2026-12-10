@@ -1,9 +1,9 @@
+import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'data.dart';
 import 'data2.dart';
-import 'foodimg.dart';
 
 String iso(DateTime d) => '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 String today() => iso(DateTime.now());
@@ -37,7 +37,7 @@ final Map<String, Ex> BY = {for (final e in EXS) e.n: e};
 final List<Map<String, dynamic>> FOODS = ('${rawFood.trim()}\n${rawFood2.trim()}\n${rawFood3.trim()}').split('\n').map((l) {
   final a = l.split('|');
   return <String, dynamic>{
-    'id': foodId(a[0], a[1]), 'n': a[0], 'cat': a[1], 'k': double.parse(a[2]), 'p': double.parse(a[3]),
+    'n': a[0], 'cat': a[1], 'src': 'قاعدة التطبيق المحلية', 'k': double.parse(a[2]), 'p': double.parse(a[3]),
     'c': double.parse(a[4]), 'f': double.parse(a[5]), 'fi': double.parse(a[6])
   };
 }).toList();
@@ -51,29 +51,48 @@ class Store extends ChangeNotifier {
 
   Map<String, dynamic> _def() => {
         'sets': [], 'body': [], 'meas': [], 'food': [], 'fav': [], 'draft': [], 'photos': [],
-        'supp': {}, 'xs': [], 'water': {}, 'routines': [],
+        'supp': {}, 'xs': [], 'water': {}, 'routines': [], 'sleep': {}, 'steps': {}, 'savedMeals': [], 'products': {}, 'reports': [], 'skips': {}, 'onboarded': false,
         'goals': {'kcal': 2500, 'p': 150, 'c': 280, 'f': 70, 'w': 3000},
         'plan': null, 'favEx': [], 'weekGoal': 4, 'theme': 0
       };
 
+  static const _key = 'gymlog.v4';
+  bool loadError = false;
+  Timer? _saveT;
+
   Future<void> init() async {
     sp = await SharedPreferences.getInstance();
     final d = _def();
-    final s = sp.getString('gymlog.v4');
+    final s = sp.getString(_key);
     if (s != null) {
       try {
         final o = jsonDecode(s) as Map<String, dynamic>;
         o.forEach((k, v) {
           d[k] = v;
         });
-      } catch (_) {}
+      } catch (_) {
+        // البيانات تالفة: احتفظ بنسخة قبل أن يكتب التطبيق فوقها
+        loadError = true;
+        await sp.setString('$_key.corrupt', s);
+      }
     }
     db = d;
+    // مستخدم قديم عنده بيانات: لا نعرض له الـ Onboarding
+    if (d['onboarded'] != true && ((d['sets'] as List).isNotEmpty || (d['food'] as List).isNotEmpty)) d['onboarded'] = true;
   }
 
+  // حفظ مؤجّل 300ms: يدمج التعديلات المتتالية ويمنع إبطاء الواجهة
   void touch() {
-    sp.setString('gymlog.v4', jsonEncode(db));
+    _saveT?.cancel();
+    _saveT = Timer(const Duration(milliseconds: 300), flush);
     notifyListeners();
+  }
+
+  Future<void> flush() async {
+    _saveT?.cancel();
+    try {
+      await sp.setString(_key, jsonEncode(db));
+    } catch (_) {}
   }
 
   void go(int t, {int? w, int? n}) {
@@ -104,6 +123,25 @@ class Store extends ChangeNotifier {
     final t = today();
     final v = (num0(m[t]) + n).clamp(0, 100000).toInt();
     m[t] = v;
+    touch();
+  }
+
+  // قيم يومية (نوم/خطوات): خريطة تاريخ -> رقم
+  double dayVal(String key, [String? d]) => num0((db[key] as Map)[d ?? today()]);
+  void setDayVal(String key, double v) {
+    (db[key] as Map)[today()] = v;
+    touch();
+  }
+
+  // تسجيل الوزن: يحدّث قيمة اليوم بدل إضافة سطر مكرر
+  void logWeight(double kg) {
+    final l = db['body'] as List;
+    final i = l.indexWhere((x) => x['date'] == today());
+    if (i >= 0) {
+      l[i] = {'date': today(), 'kg': kg};
+    } else {
+      l.add({'date': today(), 'kg': kg});
+    }
     touch();
   }
 

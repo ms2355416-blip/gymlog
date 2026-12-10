@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'data.dart';
 import 'data2.dart';
+import 'assistant.dart';
+import 'glossary.dart';
 import 'home.dart';
 import 'nut.dart';
 import 'prog.dart';
@@ -19,8 +21,26 @@ class App extends StatefulWidget {
   State<App> createState() => _AppS();
 }
 
-class _AppS extends State<App> {
+class _AppS extends State<App> with WidgetsBindingObserver {
   late final Future<void> boot = _boot();
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  // احفظ فورًا عند خروج التطبيق للخلفية حتى لا تضيع آخر تعديلات
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState s) {
+    if (s != AppLifecycleState.resumed) store.flush();
+  }
 
   Future<void> _boot() async {
     await Future.wait([store.init(), Future.delayed(const Duration(milliseconds: 900))]);
@@ -34,6 +54,10 @@ class _AppS extends State<App> {
     return ThemeData(
         brightness: b,
         useMaterial3: true,
+        pageTransitionsTheme: const PageTransitionsTheme(builders: {
+          TargetPlatform.android: ZoomPageTransitionsBuilder(),
+          TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+        }),
         colorScheme: ColorScheme.fromSeed(seedColor: kAc, brightness: b),
         scaffoldBackgroundColor: bg,
         appBarTheme: AppBarTheme(backgroundColor: bg, elevation: 0, scrolledUnderElevation: 0, centerTitle: true),
@@ -99,6 +123,17 @@ class LearnPage extends StatelessWidget {
         hdr(c, 'تعلّم'),
         Text('معلومات عامة للتوعية وليست بديلًا عن استشارة طبيب أو مدرب مختص.', style: TextStyle(color: c.mu, fontSize: 13)),
         gap(10),
+        card(
+            c,
+            Row(children: [
+              Container(width: 44, height: 44, decoration: BoxDecoration(color: kAc.withOpacity(.15), shape: BoxShape.circle), child: Icon(Icons.smart_toy_outlined, color: c.ac)),
+              const SizedBox(width: 12),
+              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('Gym Assistant', style: TextStyle(fontWeight: FontWeight.w800, color: c.tx)),
+                Text('اسأل عن تمرين أو أكل أو لخّص تقدمك من بياناتك', style: TextStyle(color: c.mu, fontSize: 12.5))
+              ])),
+              TextButton(onPressed: () => Navigator.push(c, MaterialPageRoute(builder: (_) => const AssistantPage())), child: const Text('افتح'))
+            ])),
         for (final x in [...learnData, ...learnMore])
           Container(
               margin: const EdgeInsets.only(bottom: 10),
@@ -108,6 +143,18 @@ class LearnPage extends StatelessWidget {
                   child: ExpansionTile(
                       title: Text(x[0], style: TextStyle(fontWeight: FontWeight.w700, color: c.tx)),
                       childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+                      expandedCrossAxisAlignment: CrossAxisAlignment.start,
+                      children: [Text(x[1], style: TextStyle(color: c.tx, height: 1.7))]))),
+        h2(c, 'مكتبة المصطلحات الرياضية'),
+        for (final x in glossary)
+          Container(
+              margin: const EdgeInsets.only(bottom: 8),
+              decoration: BoxDecoration(color: c.c1, borderRadius: BorderRadius.circular(14), border: Border.all(color: c.ln)),
+              child: Theme(
+                  data: Theme.of(c).copyWith(dividerColor: Colors.transparent),
+                  child: ExpansionTile(
+                      title: Text(x[0], style: TextStyle(fontWeight: FontWeight.w700, color: c.tx, fontSize: 14.5)),
+                      childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
                       expandedCrossAxisAlignment: CrossAxisAlignment.start,
                       children: [Text(x[1], style: TextStyle(color: c.tx, height: 1.7))])))
       ]);

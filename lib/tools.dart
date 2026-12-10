@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'data.dart';
+import 'foodsearch.dart' show toNum;
 import 'store.dart';
 import 'ui.dart';
 
@@ -46,7 +47,7 @@ class _TS extends State<ToolsPage> {
   double lg(double x) => math.log(x) / math.ln10;
 
   void calc() {
-    final x = double.tryParse(a.text), y = double.tryParse(b.text), z = double.tryParse(d.text), w = double.tryParse(e.text);
+    final x = toNum(a.text), y = toNum(b.text), z = toNum(d.text), w = toNum(e.text);
     String r = '';
     if (tool == 0) {
       final reps = int.tryParse(b.text);
@@ -118,20 +119,20 @@ class _TS extends State<ToolsPage> {
       }
       r += '\n\nتقدير عام، ومش بديل لرأي الطبيب لو عندك مشكلة في القلب.';
     } else {
-      if (x == null || x <= 0) {
-        setState(() => out = 'اكتب وزنك');
+      if (x == null || x < 30 || x > 300) {
+        setState(() => out = 'اكتب وزنك (من 30 إلى 300 كجم)');
         return;
       }
       double lo, hi;
       if (goal == 'build') {
         lo = 1.6;
-        hi = 2.2;
+        hi = 2.0;
       } else if (goal == 'cut') {
-        lo = 2.0;
-        hi = 2.4;
+        lo = 1.6;
+        hi = 2.0;
       } else {
-        lo = 1.4;
-        hi = 1.8;
+        lo = 1.2;
+        hi = 1.6;
       }
       pMid = ((lo + hi) / 2 * x).roundToDouble();
       wMl = (x * 35 + 600).roundToDouble();
@@ -161,7 +162,7 @@ class _TS extends State<ToolsPage> {
       form = Column(children: [
         field(c, a, 'وزنك كجم', nm: true),
         gap(8),
-        drop(c, goal, {'build': 'تضخيم', 'cut': 'تنشيف', 'keep': 'ثبات'}, (v) => setState(() => goal = v))
+        drop(c, goal, {'build': 'بناء عضل', 'cut': 'تقليل دهون تدريجي', 'keep': 'ثبات'}, (v) => setState(() => goal = v))
       ]);
     }
     return Scaffold(

@@ -1,9 +1,13 @@
+import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
+import 'charts.dart';
 import 'data.dart';
+import 'foodsearch.dart' show toNum;
+import 'strength.dart';
 import 'store.dart';
 import 'tools.dart';
 import 'ui.dart';
@@ -61,6 +65,106 @@ class _PS extends State<ProgPage> {
   final pt = TextEditingController(), pb = TextEditingController(text: '20');
   String plateMsg = '';
   String? sel;
+  String per = 'شهر', met = 'e', msel = 'waist';
+  static const _pd = {'أسبوع': 7, 'شهر': 30, '3 أشهر': 90, '6 أشهر': 180, 'سنة': 365};
+  static const _mn = {'e': 'تقدير 1RM', 'w': 'أعلى وزن', 'r': 'أعلى تكرارات', 'v': 'الحجم'};
+  static const _mu = {'e': 'كجم', 'w': 'كجم', 'r': 'تكرار', 'v': 'كجم'};
+  static const _ms = {'waist': 'وسط', 'chest': 'صدر', 'arm': 'ذراع', 'thigh': 'فخذ'};
+
+  DateTime get _end {
+    final n = DateTime.now();
+    return DateTime(n.year, n.month, n.day).add(const Duration(days: 1));
+  }
+
+  Widget _periodBar(BuildContext c) => SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(children: [for (final k in _pd.keys) Padding(padding: const EdgeInsets.only(left: 6), child: pill(c, k, k == per, () => setState(() => per = k)))]));
+
+  String _delta(double a, double b) => b == 0 ? (a == 0 ? '—' : 'جديد') : '${a >= b ? '+' : ''}${((a - b) / b * 100).round()}%';
+
+  Widget _stat(BuildContext c, String l, String cur, String prev, String d) => Expanded(
+      child: Container(
+          margin: const EdgeInsets.symmetric(horizontal: 3),
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(color: c.c2, borderRadius: BorderRadius.circular(14)),
+          child: Column(children: [
+            Text(cur, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: c.tx)),
+            Text(l, style: TextStyle(fontSize: 11.5, color: c.mu)),
+            Text('قبلها: $prev ($d)', style: TextStyle(fontSize: 10.5, color: c.mu), textAlign: TextAlign.center)
+          ])));
+
+  // نظرة عامة على الفترة + مقارنة بالفترة السابقة المماثلة
+  Widget _overview(BuildContext c) {
+    final n = _pd[per]!, end = _end, from = DateTime(end.year, end.month, end.day - n);
+    final cur = winStat(from, end), prev = winStat(DateTime(end.year, end.month, end.day - 2 * n), from);
+    final chart = per == 'أسبوع' ? dailyVolume(from, end) : sessionsPerWeek(from, end);
+    return card(
+        c,
+        Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('نظرة عامة', style: TextStyle(fontWeight: FontWeight.w700, color: c.tx)),
+          gap(8),
+          _periodBar(c),
+          gap(10),
+          Row(children: [
+            _stat(c, 'أيام التمرين', '${cur.sessions}', '${prev.sessions}', _delta(cur.sessions.toDouble(), prev.sessions.toDouble())),
+            _stat(c, 'المجموعات', '${cur.sets}', '${prev.sets}', _delta(cur.sets.toDouble(), prev.sets.toDouble())),
+            _stat(c, 'الحجم (كجم)', '${cur.volume.round()}', '${prev.volume.round()}', _delta(cur.volume, prev.volume)),
+          ]),
+          gap(12),
+          Text(per == 'أسبوع' ? 'الحجم اليومي' : 'أيام التمرين في كل أسبوع (الانتظام)', style: TextStyle(color: c.mu, fontSize: 12.5)),
+          InteractiveChart(chart, bars: true, unit: per == 'أسبوع' ? 'كجم' : 'يوم', height: 160),
+        ]));
+  }
+
+  Widget _strengthCard(BuildContext c, List<String> exs) {
+    final n = _pd[per]!, end = _end, from = DateTime(end.year, end.month, end.day - n);
+    List<CPoint> cur = [], prv = [];
+    if (sel != null) {
+      cur = exSeries(sel!, met, from, end);
+      prv = exSeries(sel!, met, DateTime(end.year, end.month, end.day - 2 * n), from);
+    }
+    final a = seriesAgg(cur, met), b = seriesAgg(prv, met);
+    final lbl = met == 'v' ? 'إجمالي' : 'أعلى';
+    return card(
+        c,
+        Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('تطور القوة', style: TextStyle(fontWeight: FontWeight.w700, color: c.tx)),
+          gap(8),
+          if (exs.isEmpty)
+            emptyState(c, Icons.show_chart, 'مفيش تمارين مسجلة', 'سجّل أول مجموعة وهيظهر تطورك هنا')
+          else ...[
+            row2(drop(c, sel!, {for (final e in exs) e: e}, (v) => setState(() => sel = v)), drop(c, met, _mn, (v) => setState(() => met = v))),
+            gap(8),
+            InteractiveChart(cur, unit: _mu[met]!),
+            if (a != null)
+              Text(
+                  b == null
+                      ? '$lbl ${_mn[met]} في الفترة: ${fmtV(a)} ${_mu[met]} (مفيش بيانات في الفترة السابقة للمقارنة)'
+                      : '$lbl ${_mn[met]}: ${fmtV(a)} ${_mu[met]} • الفترة السابقة: ${fmtV(b)} (${_delta(a, b)})',
+                  style: TextStyle(color: c.mu, fontSize: 13))
+          ]
+        ]));
+  }
+
+  Widget _bodyChart(BuildContext c) {
+    final n = _pd[per]!, end = _end;
+    final pts = dated(store.db['body'] as List, 'kg', DateTime(end.year, end.month, end.day - n), end);
+    final diff = pts.length >= 2 ? pts.last.v - pts.first.v : null;
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      InteractiveChart(pts, unit: 'كجم'),
+      if (diff != null) Text('التغير خلال الفترة: ${diff >= 0 ? '+' : ''}${diff.toStringAsFixed(1)} كجم (مجرد متابعة، مش حكم على الوزن)', style: TextStyle(color: c.mu, fontSize: 12.5))
+    ]);
+  }
+
+  Widget _measChart(BuildContext c) {
+    final n = _pd[per]!, end = _end;
+    final pts = dated(store.db['meas'] as List, msel, DateTime(end.year, end.month, end.day - n), end);
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      gap(10),
+      drop(c, msel, _ms, (v) => setState(() => msel = v)),
+      InteractiveChart(pts, unit: 'سم', height: 150),
+    ]);
+  }
 
   void plates() {
     final t = double.tryParse(pt.text), b = double.tryParse(pb.text) ?? 20;
@@ -141,6 +245,7 @@ class _PS extends State<ProgPage> {
       hdr(c, 'التقدم', trailing: IconButton(onPressed: () => Navigator.push(c, MaterialPageRoute(builder: (_) => const HistoryPage())), icon: Icon(Icons.history, color: c.mu))),
       row2(statBox(c, '${ses(W)}', 'تمارين هذا الأسبوع (الماضي ${ses(P)})'), statBox(c, '${vol(W)}', 'حجم التمرين كجم (الماضي ${vol(P)})')),
       gap(12),
+      _overview(c),
       card(c, Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text('الالتزام آخر 28 يوم', style: TextStyle(fontWeight: FontWeight.w700, color: c.tx)),
         gap(10),
@@ -162,15 +267,7 @@ class _PS extends State<ProgPage> {
               ])),
         if (mcl.isNotEmpty) Text('مدى شائع للتضخيم: حوالي 10–20 مجموعة أسبوعيًا للعضلة (تقدير عام).', style: TextStyle(color: c.mu, fontSize: 12))
       ])),
-      card(c, Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('تطور القوة', style: TextStyle(fontWeight: FontWeight.w700, color: c.tx)),
-        gap(8),
-        if (exs.isEmpty) Text('سجّل تمارينك وهتظهر هنا.', style: TextStyle(color: c.mu)) else drop(c, sel!, {for (final e in exs) e: e}, (v) => setState(() => sel = v)),
-        LineChart([for (final k in keys) by[k]!]),
-        if (sx.isNotEmpty)
-          Text('أعلى وزن: ${sx.map((s) => num0(s['w'])).reduce((p, q) => p > q ? p : q).toStringAsFixed(1)} كجم • أقصى وزن تقديري لمرة: ${sx.map((s) => num0(s['w']) * (1 + num0(s['r']) / 30)).reduce((p, q) => p > q ? p : q).round()} كجم',
-              style: TextStyle(color: c.mu, fontSize: 13))
-      ])),
+      _strengthCard(c, exs),
       card(c, Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text('أرقامك القياسية', style: TextStyle(fontWeight: FontWeight.w700, color: c.tx)),
         if (prs.isEmpty) Text('سجّل تمارينك وهتظهر هنا.', style: TextStyle(color: c.mu)),
@@ -188,8 +285,11 @@ class _PS extends State<ProgPage> {
           SizedBox(
               width: 70,
               child: btn(c, 'حفظ', () {
-                final v = double.tryParse(bw.text);
-                if (v == null) return;
+                final v = toNum(bw.text);
+                if (v == null || v < 20 || v > 400) {
+                  ScaffoldMessenger.of(c).showSnackBar(const SnackBar(content: Text('الوزن لازم يكون بين 20 و 400 كجم')));
+                  return;
+                }
                 final l = store.db['body'] as List;
                 l.removeWhere((x) => x['date'] == today());
                 l.add({'date': today(), 'kg': v});
@@ -197,7 +297,7 @@ class _PS extends State<ProgPage> {
                 store.touch();
               }))
         ]),
-        LineChart([for (final x in body) num0(x['kg'])])
+        _bodyChart(c)
       ])),
       card(c, Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text('قياسات الجسم (سم)', style: TextStyle(fontWeight: FontWeight.w700, color: c.tx)),
@@ -208,14 +308,19 @@ class _PS extends State<ProgPage> {
         row2(field(c, ms[2], 'ذراع', nm: true), field(c, ms[3], 'فخذ', nm: true)),
         gap(8),
         btn(c, 'حفظ القياسات', () {
-          final v = [for (final m in ms) double.tryParse(m.text)];
+          final v = [for (final m in ms) toNum(m.text)];
           if (v.every((x) => x == null)) return;
+          if (v.any((x) => x != null && (x < 10 || x > 300))) {
+            ScaffoldMessenger.of(c).showSnackBar(const SnackBar(content: Text('القياسات لازم تكون بين 10 و 300 سم')));
+            return;
+          }
           meas.add({'date': today(), 'chest': v[0], 'waist': v[1], 'arm': v[2], 'thigh': v[3]});
           for (final m in ms) {
             m.clear();
           }
           store.touch();
-        })
+        }),
+        _measChart(c)
       ])),
       card(c, Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text('صور التقدم', style: TextStyle(fontWeight: FontWeight.w700, color: c.tx)),
@@ -225,8 +330,8 @@ class _PS extends State<ProgPage> {
         row2(btn(c, 'كاميرا', () => addPhoto(ImageSource.camera), i: Icons.photo_camera), btn(c, 'المعرض', () => addPhoto(ImageSource.gallery), ghost: true, i: Icons.photo_library)),
         if (photos.length > 1) ...[
           h2(c, 'قبل وبعد'),
-          row2(ClipRRect(borderRadius: BorderRadius.circular(10), child: AspectRatio(aspectRatio: .75, child: Image.file(File(photos.first['path'] as String), fit: BoxFit.cover))),
-              ClipRRect(borderRadius: BorderRadius.circular(10), child: AspectRatio(aspectRatio: .75, child: Image.file(File(photos.last['path'] as String), fit: BoxFit.cover)))),
+          row2(ClipRRect(borderRadius: BorderRadius.circular(10), child: AspectRatio(aspectRatio: .75, child: Image.file(File(photos.first['path'] as String), fit: BoxFit.cover, cacheWidth: 600))),
+              ClipRRect(borderRadius: BorderRadius.circular(10), child: AspectRatio(aspectRatio: .75, child: Image.file(File(photos.last['path'] as String), fit: BoxFit.cover, cacheWidth: 600)))),
           Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [Text('${photos.first['date']}', style: TextStyle(color: c.mu, fontSize: 12)), Text('${photos.last['date']}', style: TextStyle(color: c.mu, fontSize: 12))])
         ],
         for (final k in (byMonth.keys.toList()..sort()).reversed) ...[
@@ -237,7 +342,7 @@ class _PS extends State<ProgPage> {
                   onTap: () => showDialog(
                       context: c,
                       builder: (_) => AlertDialog(
-                          content: Column(mainAxisSize: MainAxisSize.min, children: [Image.file(File(p['path'] as String)), Text('${p['date']} ${p['note'] ?? ''}')]),
+                          content: Column(mainAxisSize: MainAxisSize.min, children: [Image.file(File(p['path'] as String), cacheWidth: 900), Text('${p['date']} ${p['note'] ?? ''}')]),
                           actions: [
                             TextButton(
                                 onPressed: () {
@@ -251,7 +356,7 @@ class _PS extends State<ProgPage> {
                                 child: const Text('حذف')),
                             TextButton(onPressed: () => Navigator.pop(c), child: const Text('إغلاق'))
                           ])),
-                  child: ClipRRect(borderRadius: BorderRadius.circular(10), child: Image.file(File(p['path'] as String), fit: BoxFit.cover)))
+                  child: ClipRRect(borderRadius: BorderRadius.circular(10), child: Image.file(File(p['path'] as String), fit: BoxFit.cover, cacheWidth: 300)))
           ])
         ]
       ])),
@@ -266,6 +371,7 @@ class _PS extends State<ProgPage> {
       ])),
       card(c, Row(children: [
         Expanded(child: btn(c, 'نسخ البيانات', () async {
+          await store.flush(); // تأكد أن آخر التعديلات اتكتبت قبل النسخ
           await Clipboard.setData(ClipboardData(text: store.sp.getString('gymlog.v4') ?? ''));
           if (c.mounted) ScaffoldMessenger.of(c).showSnackBar(const SnackBar(content: Text('اتنسخت البيانات')));
         }, ghost: true, i: Icons.copy)),
@@ -282,12 +388,22 @@ class _PS extends State<ProgPage> {
         builder: (_) => AlertDialog(title: const Text('الصق النسخة الاحتياطية'), content: TextField(controller: t), actions: [
               TextButton(
                   onPressed: () async {
+                    final msg = ScaffoldMessenger.of(c);
                     try {
-                      await store.sp.setString('gymlog.v4', t.text);
+                      final txt = t.text.trim();
+                      final o = jsonDecode(txt);
+                      if (o is! Map || o['sets'] is! List || o['food'] is! List) throw const FormatException('shape');
+                      // نسخة احتياطية من البيانات الحالية قبل الاستبدال
+                      final cur = store.sp.getString('gymlog.v4');
+                      if (cur != null) await store.sp.setString('gymlog.v4.prev', cur);
+                      await store.sp.setString('gymlog.v4', txt);
                       await store.init();
                       store.touch();
                       if (c.mounted) Navigator.pop(c);
-                    } catch (_) {}
+                      msg.showSnackBar(const SnackBar(content: Text('اتسترجعت البيانات (نسخة قبلها محفوظة تلقائيًا)')));
+                    } catch (_) {
+                      msg.showSnackBar(const SnackBar(content: Text('النص مش نسخة احتياطية صالحة، ومفيش حاجة اتغيرت')));
+                    }
                   },
                   child: const Text('استرجاع'))
             ]));

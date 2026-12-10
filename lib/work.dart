@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'anat.dart';
 import 'data.dart';
+import 'muscle.dart';
 import 'store.dart';
 import 'ui.dart';
 import 'wx.dart';
@@ -287,6 +288,8 @@ class _WS extends State<WorkPage> {
         (lvf == '0' || e.lv.toString() == lvf) &&
         (eqf == 'all' || (eqf == 'home' ? homeEq.contains(e.eq) : e.eq == eqf))).toList();
     return [
+      btn(c, 'خريطة العضلات التفاعلية', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const MusclePage())), ghost: true, i: Icons.accessibility_new),
+      gap(8),
       field(c, q, 'ابحث بالعربي أو الإنجليزي...', on: (_) => setState(() {})),
       gap(8),
       SingleChildScrollView(

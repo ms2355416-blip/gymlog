@@ -5,9 +5,11 @@ import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'data.dart';
-import 'foodimg.dart';
 import 'store.dart';
 import 'ui.dart';
+import 'foodsearch.dart';
+import 'scan.dart';
+import 'sources.dart';
 
 const meals = ['فطار', 'غداء', 'عشاء', 'سناك'];
 const suppList = ['واي بروتين', 'كرياتين', 'أوميغا 3', 'فيتامين د', 'مالتي فيتامين', 'BCAA'];
@@ -61,6 +63,12 @@ Widget macroBox(BuildContext c, Map f, double g) {
     const SizedBox(height: 6),
     Text('ألياف: ${fmt(fv(f, 'fi', g))} جم • سكريات: ${fmt(fv(f, 'su', g))} جم',
         style: TextStyle(fontSize: 13, color: c.mu))
+,
+    if (['sat', 'trans', 'na', 'salt'].any((k) => f[k] is num)) ...[
+      const SizedBox(height: 4),
+      Text('مشبعة: ${fmt(fv(f, 'sat', g))} جم • متحولة: ${fmt(fv(f, 'trans', g))} جم • صوديوم: ${fmt(fv(f, 'na', g))} مجم • ملح: ${fmt(fv(f, 'salt', g))} جم',
+          textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: c.mu))
+    ]
   ]);
 }
 
@@ -70,25 +78,65 @@ void showFood(BuildContext c, Map<String, dynamic> f) {
       isScrollControlled: true,
       backgroundColor: c.bg,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
-      builder: (_) => FoodSheet(f));
+      builder: (_) => FoodSheet(f, host: c));
 }
 
 class FoodSheet extends StatefulWidget {
   final Map<String, dynamic> f;
-  const FoodSheet(this.f, {super.key});
+  final BuildContext? host;
+  const FoodSheet(this.f, {this.host, super.key});
   @override
   State<FoodSheet> createState() => _FS();
 }
 
+const _nutNames = {'k': 'سعرات', 'p': 'بروتين', 'c': 'كارب', 'f': 'دهون', 'fi': 'ألياف', 'su': 'سكريات'};
+
 class _FS extends State<FoodSheet> {
   late final TextEditingController ctl = TextEditingController(text: '${widget.f['g0'] ?? 100}');
-  String meal = mealNow();
-  double get g => double.tryParse(ctl.text) ?? 0;
+  String meal = mealNow(), err = '';
+  String get base => '${widget.f['ul'] ?? 'جم'}';
+  late String unit = base;
+  bool done = false; // يمنع التسجيل المزدوج بالضغط المتكرر
+
+  // وحدات إضافية اختيارية: اسم الوحدة -> عدد الجرامات (تأتي من مصدر البيانات فقط، لا تُخمَّن)
+  Map<String, double> get units {
+    final u = widget.f['units'];
+    if (u is! Map) return {};
+    return {for (final e in u.entries) if (e.value is num && (e.value as num) > 0) '${e.key}': (e.value as num).toDouble()};
+  }
+
+  double get qty => toNum(ctl.text) ?? 0;
+  double get g => qty * (unit == base ? 1 : (units[unit] ?? 1));
+
+  bool _valid() {
+    final x = g;
+    if (x <= 0 || x > 10000) {
+      setState(() => err = 'اكتب كمية صحيحة (أكبر من صفر وحتى 10000 جم)');
+      return false;
+    }
+    setState(() => err = '');
+    return true;
+  }
+
+  void _step(double d) {
+    final v = (qty + d).clamp(0, 10000).toDouble();
+    ctl.text = v == v.roundToDouble() ? v.toStringAsFixed(0) : v.toStringAsFixed(1);
+    setState(() => err = '');
+  }
+
+  @override
+  void dispose() {
+    ctl.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext c) {
     final f = widget.f;
     final isFav = (store.db['fav'] as List).any((x) => x['n'] == f['n']);
+    final have = _nutNames.keys.where((k) => f[k] is num).length;
+    final missing = _nutNames.entries.where((e) => f[e.key] is! num).map((e) => e.value).join('، ');
+    final step = unit == base ? 10.0 : 1.0;
     return Padding(
         padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + MediaQuery.of(c).viewInsets.bottom),
         child: SingleChildScrollView(
@@ -97,13 +145,43 @@ class _FS extends State<FoodSheet> {
             Expanded(child: Text('${f['n']}', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800, color: c.tx))),
             IconButton(onPressed: () => Navigator.pop(c), icon: Icon(Icons.close, color: c.mu))
           ]),
-          Text('${f['cat'] ?? 'مضاف'} • القيم لكل 100 جم (تقريبية)', style: TextStyle(color: c.mu, fontSize: 13)),
+          Text('المصدر: ${f['src'] ?? f['cat'] ?? 'مضاف يدويًا'} • القيم لكل 100 $base (تقريبية)', style: TextStyle(color: c.mu, fontSize: 13)),
+          Text('اكتمال البيانات: $have من ${_nutNames.length}${missing.isEmpty ? '' : ' • غير متوفر: $missing'}', style: TextStyle(color: c.mu, fontSize: 12)),
           gap(10),
           macroBox(c, f, 100),
-          h2(c, 'الكمية بالجرام'),
-          field(c, ctl, 'جرام', nm: true, on: (_) => setState(() {})),
+          if ('${f['img'] ?? ''}'.isNotEmpty)
+            Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Center(child: ClipRRect(borderRadius: BorderRadius.circular(12), child: Image.network('${f['img']}', height: 90, fit: BoxFit.contain, cacheHeight: 180, errorBuilder: (_, __, ___) => const SizedBox.shrink())))),
+          if ('${f['qty'] ?? ''}'.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 6), child: Text('حجم العبوة: ${f['qty']}', style: TextStyle(color: c.mu, fontSize: 12.5))),
+          if (f['derived'] is List && (f['derived'] as List).isNotEmpty) Text('بعض القيم محسوبة من قيم أخرى (kJ إلى kcal أو ملح إلى صوديوم).', style: TextStyle(color: c.mu, fontSize: 12)),
+          h2(c, 'الكمية'),
+          Row(children: [
+            IconButton(onPressed: () => _step(-step), icon: Icon(Icons.remove_circle_outline, color: c.mu)),
+            Expanded(child: field(c, ctl, unit == base ? (base == 'مل' ? 'ملليلتر' : 'جرام') : 'عدد $unit', nm: true, on: (_) => setState(() => err = ''))),
+            IconButton(onPressed: () => _step(step), icon: const Icon(Icons.add_circle_outline, color: kAc)),
+          ]),
+          if (units.isNotEmpty) ...[
+            gap(6),
+            drop(c, unit, {base: base == 'مل' ? 'ملليلتر' : 'جرام', for (final k in units.keys) k: '$k (${units[k]!.round()} $base)'}, (v) {
+              setState(() {
+                unit = v;
+                ctl.text = v == base ? '100' : '1';
+              });
+            })
+          ] else ...[
+            gap(6),
+            chipsWrap([
+              for (final q in const [50, 100, 150, 200, 250])
+                pill(c, '$q $base', qty == q.toDouble(), () {
+                  ctl.text = '$q';
+                  setState(() => err = '');
+                })
+            ])
+          ],
+          if (err.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 6), child: Text(err, style: const TextStyle(color: kBad, fontSize: 12.5))),
           gap(10),
-          Text('للكمية المختارة:', style: TextStyle(fontWeight: FontWeight.w700, color: c.tx)),
+          Text('للكمية المختارة (${g.round()} $base):', style: TextStyle(fontWeight: FontWeight.w700, color: c.tx)),
           gap(6),
           macroBox(c, f, g),
           gap(12),
@@ -112,6 +190,8 @@ class _FS extends State<FoodSheet> {
             const SizedBox(width: 8),
             Expanded(
                 child: btn(c, 'أضف لوجباتي', () {
+              if (done || !_valid()) return;
+              done = true;
               store.foods.add({'id': DateTime.now().millisecondsSinceEpoch, 'date': today(), 'meal': meal, 'n': f['n'], 'g': g, ...calcM(f, g)});
               store.touch();
               Navigator.pop(c);
@@ -129,30 +209,58 @@ class _FS extends State<FoodSheet> {
             const SizedBox(width: 8),
             Expanded(
                 child: btn(c, 'للوصفة', () {
+              if (done || !_valid()) return;
+              done = true;
               (store.db['draft'] as List).add({'n': f['n'], 'g': g, ...calcM(f, g)});
               store.touch();
               Navigator.pop(c);
               store.go(2, n: 2);
             }, ghost: true, i: Icons.add))
-          ])
+          ]),
+          if (f['gtin'] != null) ...[
+            gap(8),
+            btn(c, 'بلّغ عن بيانات خاطئة / صحّح', () async {
+              final r = await editProduct(c, gtin: '${f['gtin']}', init: f, correction: true);
+              if (r == null || !mounted) return;
+              Navigator.pop(c);
+              final h = widget.host;
+              if (h != null && h.mounted) showFood(h, r);
+            }, ghost: true, i: Icons.flag_outlined)
+          ]
         ])));
   }
 }
 
 const fdcKey = String.fromEnvironment('FDC_KEY');
 
-Future<dynamic> cachedGet(String key, String url, {bool Function(dynamic)? ok}) async {
-  final k = 'cache:$key';
+Future<dynamic> cachedGet(String key, String url, {bool Function(dynamic)? ok, Duration ttl = const Duration(days: 14)}) async {
+  final k = 'cache:$key', tk = 'cache:$key:t';
   final s = store.sp.getString(k);
-  if (s != null) {
+  final at = store.sp.getInt(tk) ?? 0;
+  final fresh = DateTime.now().millisecondsSinceEpoch - at < ttl.inMilliseconds;
+  if (s != null && fresh) {
     try {
       return jsonDecode(s);
     } catch (_) {}
   }
-  final r = await http.get(Uri.parse(url), headers: ua);
-  final d = jsonDecode(r.body);
-  if (ok == null || ok(d)) store.sp.setString(k, r.body);
-  return d;
+  try {
+    final r = await http.get(Uri.parse(url), headers: ua).timeout(const Duration(seconds: 12));
+    if (r.statusCode != 200) throw Exception('HTTP ${r.statusCode}');
+    final d = jsonDecode(r.body);
+    if (ok == null || ok(d)) {
+      store.sp.setString(k, r.body);
+      store.sp.setInt(tk, DateTime.now().millisecondsSinceEpoch);
+    }
+    return d;
+  } catch (e) {
+    // بلا إنترنت أو فشل الطلب: استخدم النسخة المخزنة القديمة إن وُجدت بدل الفشل
+    if (s != null) {
+      try {
+        return jsonDecode(s);
+      } catch (_) {}
+    }
+    rethrow;
+  }
 }
 
 Map<String, dynamic>? usdaMap(dynamic f) {
@@ -176,148 +284,6 @@ Map<String, dynamic>? usdaMap(dynamic f) {
   };
 }
 
-class ScanPage extends StatefulWidget {
-  final BuildContext parent;
-  const ScanPage(this.parent, {super.key});
-  @override
-  State<ScanPage> createState() => _SP();
-}
-
-class _SP extends State<ScanPage> with SingleTickerProviderStateMixin {
-  final man = TextEditingController();
-  final ctl = MobileScannerController(facing: CameraFacing.back, detectionSpeed: DetectionSpeed.noDuplicates);
-  late final AnimationController anim = AnimationController(vsync: this, duration: const Duration(milliseconds: 1800))..repeat(reverse: true);
-  bool busy = false, torch = false;
-  String msg = 'وجّه الكاميرا للباركود داخل الإطار';
-
-  @override
-  void dispose() {
-    anim.dispose();
-    ctl.dispose();
-    man.dispose();
-    super.dispose();
-  }
-
-  Future<void> find(String code) async {
-    if (busy || code.isEmpty) return;
-    HapticFeedback.mediumImpact();
-    setState(() {
-      busy = true;
-      msg = 'جاري البحث عن $code...';
-    });
-    try {
-      final d = await cachedGet('off:$code', 'https://world.openfoodfacts.org/api/v3/product/${Uri.encodeComponent(code)}.json?fields=product_name,brands,nutriments',
-          ok: (x) => x is Map && x['product'] != null);
-      final f = d is Map ? offMap(d['product']) : null;
-      if (f == null) {
-        setState(() {
-          busy = false;
-          msg = 'المنتج غير موجود في Open Food Facts. جرّب الإضافة اليدوية.';
-        });
-        return;
-      }
-      if (!mounted) return;
-      Navigator.pop(context);
-      if (widget.parent.mounted) showFood(widget.parent, f);
-    } catch (_) {
-      setState(() {
-        busy = false;
-        msg = 'تعذّر الاتصال بالإنترنت';
-      });
-    }
-  }
-
-  @override
-  Widget build(BuildContext c) => Scaffold(
-      backgroundColor: Colors.black,
-      body: Stack(fit: StackFit.expand, children: [
-        MobileScanner(
-            controller: ctl,
-            onDetect: (cap) {
-              if (cap.barcodes.isNotEmpty) {
-                final v = cap.barcodes.first.rawValue;
-                if (v != null) find(v);
-              }
-            }),
-        AnimatedBuilder(animation: anim, builder: (_, __) => CustomPaint(size: Size.infinite, painter: _Ov(anim.value))),
-        SafeArea(
-            child: Column(children: [
-          Padding(
-              padding: const EdgeInsets.all(8),
-              child: Row(children: [
-                IconButton(onPressed: () => Navigator.pop(c), icon: const Icon(Icons.arrow_forward, color: Colors.white)),
-                const Expanded(child: Text('مسح الباركود', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700))),
-                IconButton(
-                    onPressed: () async {
-                      await ctl.toggleTorch();
-                      setState(() => torch = !torch);
-                    },
-                    icon: Icon(torch ? Icons.flash_on : Icons.flash_off, color: torch ? kAc : Colors.white)),
-                IconButton(
-                    onPressed: () async {
-                      final x = await ImagePicker().pickImage(source: ImageSource.gallery);
-                      if (x == null) return;
-                      final cap = await ctl.analyzeImage(x.path);
-                      if (cap != null && cap.barcodes.isNotEmpty && cap.barcodes.first.rawValue != null) {
-                        find(cap.barcodes.first.rawValue!);
-                      } else if (mounted) {
-                        setState(() => msg = 'ماقدرتش أقرا باركود من الصورة دي');
-                      }
-                    },
-                    icon: const Icon(Icons.photo_library, color: Colors.white)),
-                IconButton(onPressed: () => ctl.switchCamera(), icon: const Icon(Icons.cameraswitch, color: Colors.white))
-              ])),
-          const Spacer(),
-          Container(
-              margin: const EdgeInsets.all(14),
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(color: const Color(0xE6161B22), borderRadius: BorderRadius.circular(18)),
-              child: Column(mainAxisSize: MainAxisSize.min, children: [
-                if (busy) const Padding(padding: EdgeInsets.only(bottom: 8), child: LinearProgressIndicator(color: kAc)),
-                Text(msg, style: const TextStyle(color: Colors.white70), textAlign: TextAlign.center),
-                gap(10),
-                Row(children: [
-                  Expanded(child: field(c, man, 'أو اكتب رقم الباركود', nm: true)),
-                  const SizedBox(width: 8),
-                  SizedBox(width: 90, child: btn(c, 'بحث', () => find(man.text.trim())))
-                ])
-              ]))
-        ]))
-      ]));
-}
-
-class _Ov extends CustomPainter {
-  final double t;
-  _Ov(this.t);
-  @override
-  void paint(Canvas cv, Size s) {
-    final w = s.width * .78, h = w * .62;
-    final rect = Rect.fromCenter(center: Offset(s.width / 2, s.height * .4), width: w, height: h);
-    final rr = RRect.fromRectAndRadius(rect, const Radius.circular(18));
-    final dim = Path.combine(PathOperation.difference, Path()..addRect(Offset.zero & s), Path()..addRRect(rr));
-    cv.drawPath(dim, Paint()..color = const Color(0x99000000));
-    final cp = Paint()
-      ..color = kAc
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 4
-      ..strokeCap = StrokeCap.round;
-    const L = 28.0;
-    for (final sx in [0, 1]) {
-      for (final sy in [0, 1]) {
-        final x = sx == 0 ? rect.left : rect.right, y = sy == 0 ? rect.top : rect.bottom;
-        final dx = sx == 0 ? L : -L, dy = sy == 0 ? L : -L;
-        cv.drawLine(Offset(x, y), Offset(x + dx, y), cp);
-        cv.drawLine(Offset(x, y), Offset(x, y + dy), cp);
-      }
-    }
-    final ly = rect.top + 10 + (rect.height - 20) * t;
-    cv.drawLine(Offset(rect.left + 12, ly), Offset(rect.right - 12, ly), Paint()..color = const Color(0xCCFF4D6D)..strokeWidth = 2.5);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter o) => true;
-}
-
 class NutPage extends StatefulWidget {
   const NutPage({super.key});
   @override
@@ -328,11 +294,11 @@ class _NS extends State<NutPage> {
   final fq = TextEditingController(), sn = TextEditingController(), rn = TextEditingController();
   final gw = TextEditingController(), gh = TextEditingController(), ga = TextEditingController();
   final mn = TextEditingController(), mk = TextEditingController(), mp = TextEditingController(), mc = TextEditingController(), mf = TextEditingController();
-  String fcat = 'الكل', sex = '5', act = '1.55', goal = '300', msg = '', mealSel = mealNow();
+  String fcat = 'الكل', sex = '5', act = '1.55', goal = '0', msg = '', mealSel = mealNow();
   List<Map<String, dynamic>> off = [];
   bool loading = false, showOff = false;
 
-  Future<void> offSearch({bool usda = false}) async {
+  Future<void> offSearch({bool usda = false, bool fs = false}) async {
     final q = fq.text.trim();
     if (q.isEmpty) return;
     setState(() {
@@ -340,7 +306,9 @@ class _NS extends State<NutPage> {
       showOff = true;
     });
     try {
-      if (usda) {
+      if (fs) {
+        off = await proxySearch(q);
+      } else if (usda) {
         final d = await cachedGet('usda:$q', 'https://api.nal.usda.gov/fdc/v1/foods/search?query=${Uri.encodeComponent(q)}&pageSize=15&dataType=Foundation,SR%20Legacy&api_key=$fdcKey',
             ok: (x) => x is Map && x['foods'] is List);
         off = [for (final f in (d['foods'] as List? ?? [])) if (usdaMap(f) != null) usdaMap(f)!];
@@ -356,14 +324,28 @@ class _NS extends State<NutPage> {
   }
 
   void calcGoals() {
-    final w = double.tryParse(gw.text), h = double.tryParse(gh.text), a = double.tryParse(ga.text);
-    if (w == null || h == null || a == null) return;
+    final w = toNum(gw.text), h = toNum(gh.text), a = toNum(ga.text);
+    if (w == null || h == null || a == null || w < 30 || w > 300 || h < 120 || h > 230 || a < 10 || a > 100) {
+      setState(() => msg = 'راجع القيم: الوزن 30-300 كجم، الطول 120-230 سم، السن 10-100');
+      return;
+    }
+    var gl = double.parse(goal);
+    final note = StringBuffer();
+    if (a < 18 && gl < 0) {
+      gl = 0; // مرحلة نمو: لا نقص سعرات
+      note.write('تحت 18 سنة: تم تثبيت الهدف على الثبات لأن جسمك لسه بينمو. ');
+    }
     final t = (10 * w + 6.25 * h - 5 * a + double.parse(sex)) * double.parse(act);
-    final k = ((t + double.parse(goal)) / 50).round() * 50;
-    final p = (w * 1.8).round(), f = (k * .25 / 9).round();
+    var k = ((t + gl) / 50).round() * 50;
+    final floor = double.parse(sex) > 0 ? 1500 : 1200;
+    if (k < floor) {
+      k = floor;
+      note.write('رفعنا الهدف للحد الأدنى الآمن ($floor). ');
+    }
+    final p = (w * 1.6).round(), f = (k * .25 / 9).round();
     store.db['goals'] = {'kcal': k, 'p': p, 'f': f, 'c': ((k - p * 4 - f * 9) / 4).round().clamp(0, 9999), 'w': (w * 35 / 250).round() * 250};
     store.touch();
-    setState(() => msg = 'سعراتك $k • بروتين $p جم • دهون $f جم (اتحفظوا)');
+    setState(() => msg = '${note}تقدير تقريبي مش احتياج دقيق: سعرات $k • بروتين $p جم • دهون $f جم (اتحفظوا). عدّلها حسب حالتك، ولو عندك حالة صحية استشر مختص.');
   }
 
   @override
@@ -373,6 +355,54 @@ class _NS extends State<NutPage> {
       segCtl(c, ['اليوم', 'الأطعمة', 'وصفاتي'], store.nseg, (i) => store.go(2, n: i)),
       if (store.nseg == 0) ..._today(c) else if (store.nseg == 1) ..._foods(c) else ..._rec(c)
     ]);
+  }
+
+  void _saveMeal(BuildContext c, String m, List items) {
+    final sv = store.db['savedMeals'] as List;
+    sv.add({
+      'id': DateTime.now().millisecondsSinceEpoch,
+      'name': '$m ${sv.length + 1}',
+      'items': [for (final x in items) {'n': x['n'], 'g': x['g'], 'k': x['k'], 'p': x['p'], 'c': x['c'], 'f': x['f']}]
+    });
+    store.touch();
+    ScaffoldMessenger.of(c).showSnackBar(const SnackBar(content: Text('اتحفظت في «وجباتي المحفوظة»')));
+  }
+
+  // إضافة وجبة محفوظة بنقرة واحدة، مع منع التسجيل المكرر بالخطأ خلال 5 ثوانٍ
+  int _lastSavedAdd = 0;
+  Widget _savedMeals(BuildContext c) {
+    final sv = store.db['savedMeals'] as List;
+    if (sv.isEmpty) return const SizedBox.shrink();
+    return card(c, Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text('وجباتي المحفوظة', style: TextStyle(fontWeight: FontWeight.w700, color: c.tx)),
+      for (final m in sv.toList())
+        Row(children: [
+          Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: 6), child: Text('${m['name']} • ${(m['items'] as List).fold(0.0, (a, x) => a + num0(x['k'])).round()} kcal', style: TextStyle(color: c.tx)))),
+          TextButton(
+              onPressed: () {
+                final now = DateTime.now().millisecondsSinceEpoch;
+                if (now - _lastSavedAdd < 5000) {
+                  ScaffoldMessenger.of(c).showSnackBar(const SnackBar(content: Text('اتضافت لسه — استنى ثواني قبل ما تكررها')));
+                  return;
+                }
+                _lastSavedAdd = now;
+                var k = 0;
+                for (final x in (m['items'] as List)) {
+                  store.foods.add({'id': now + k, 'date': today(), 'meal': mealNow(), 'n': x['n'], 'g': x['g'], 'k': x['k'], 'p': x['p'], 'c': x['c'], 'f': x['f']});
+                  k++;
+                }
+                store.touch();
+                ScaffoldMessenger.of(c).showSnackBar(SnackBar(content: Text('اتضافت ${m['name']}')));
+              },
+              child: const Text('أضف')),
+          IconButton(
+              onPressed: () {
+                sv.remove(m);
+                store.touch();
+              },
+              icon: Icon(Icons.delete_outline, color: c.mu))
+        ])
+    ]));
   }
 
   List<Widget> _today(BuildContext c) {
@@ -401,22 +431,34 @@ class _NS extends State<NutPage> {
           return;
         }
         var k = 0;
+        final have = store.foods.where((x) => x['date'] == today()).map((x) => x['from']).toSet();
         for (final x in Y) {
+          if (have.contains(x['id'])) continue; // اتنسخ قبل كده
           final m = Map<String, dynamic>.from(x as Map);
+          m['from'] = x['id'];
           m['id'] = DateTime.now().millisecondsSinceEpoch + k;
           m['date'] = today();
           store.foods.add(m);
           k++;
         }
+        if (k == 0) {
+          ScaffoldMessenger.of(c).showSnackBar(const SnackBar(content: Text('أكل امبارح منسوخ بالفعل النهاردة')));
+          return;
+        }
         store.touch();
-        ScaffoldMessenger.of(c).showSnackBar(SnackBar(content: Text('اتنسخ ${Y.length} صنف')));
+        ScaffoldMessenger.of(c).showSnackBar(SnackBar(content: Text('اتنسخ $k صنف')));
       }, ghost: true, i: Icons.content_copy),
       gap(12),
+      _savedMeals(c),
       for (final m in meals)
         card(c, Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Text(m, style: TextStyle(fontWeight: FontWeight.w700, color: c.tx)),
-            Text('${F.where((x) => x['meal'] == m).fold(0.0, (a, x) => a + num0(x['k'])).round()} kcal', style: TextStyle(color: c.mu))
+            Row(children: [
+              Text('${F.where((x) => x['meal'] == m).fold(0.0, (a, x) => a + num0(x['k'])).round()} kcal', style: TextStyle(color: c.mu)),
+              if (F.any((x) => x['meal'] == m))
+                IconButton(visualDensity: VisualDensity.compact, tooltip: 'احفظ كوجبة', onPressed: () => _saveMeal(c, m, F.where((x) => x['meal'] == m).toList()), icon: Icon(Icons.bookmark_add_outlined, color: c.mu))
+            ])
           ]),
           if (F.where((x) => x['meal'] == m).isEmpty) Text('لسه مفيش', style: TextStyle(color: c.mu, fontSize: 13)),
           for (final x in F.where((x) => x['meal'] == m))
@@ -487,7 +529,7 @@ class _NS extends State<NutPage> {
         row2(field(c, ga, 'السن', nm: true), drop(c, sex, {'5': 'ذكر', '-161': 'أنثى'}, (v) => setState(() => sex = v))),
         gap(8),
         row2(drop(c, act, {'1.2': 'قليل الحركة', '1.375': 'تمرين 1-3 أيام', '1.55': 'تمرين 3-5 أيام', '1.725': 'تمرين 6-7 أيام'}, (v) => setState(() => act = v)),
-            drop(c, goal, {'-400': 'تنشيف', '0': 'ثبات', '300': 'تضخيم'}, (v) => setState(() => goal = v))),
+            drop(c, goal, {'0': 'ثبات', '-250': 'نقص بسيط (-250)', '250': 'زيادة بسيطة (+250)'}, (v) => setState(() => goal = v))),
         gap(8),
         btn(c, 'احسب واحفظ', calcGoals),
         if (msg.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 8), child: Text(msg, style: TextStyle(color: c.mu, fontSize: 13)))
@@ -521,11 +563,34 @@ class _NS extends State<NutPage> {
             ])));
   }
 
+  // آخر الأطعمة المسجلة (بدون تكرار) مع إعادة حساب القيم لكل 100 جم من الكمية المسجلة
+  List<Map<String, dynamic>> _recentFoods() {
+    final seen = <String>{};
+    final out = <Map<String, dynamic>>[];
+    for (final x in store.foods.reversed) {
+      final n = '${x['n']}', gg = num0(x['g']);
+      if (gg <= 0 || !seen.add(n)) continue;
+      final local = FOODS.where((f) => f['n'] == n);
+      if (local.isNotEmpty) {
+        out.add({...local.first, 'g0': gg.round()});
+      } else {
+        out.add({'n': n, 'cat': 'سجلّك', 'src': 'من تسجيلاتك السابقة', 'k': num0(x['k']) * 100 / gg, 'p': num0(x['p']) * 100 / gg, 'c': num0(x['c']) * 100 / gg, 'f': num0(x['f']) * 100 / gg, 'g0': gg.round()});
+      }
+      if (out.length >= 8) break;
+    }
+    return out;
+  }
+
   List<Widget> _foods(BuildContext c) {
     final q = fq.text.trim();
-    final L = FOODS.where((f) => (q.isEmpty || (f['n'] as String).contains(q)) && (fcat == 'الكل' || f['cat'] == fcat)).toList();
+    final L = searchFoods(q, cat: fcat);
+    final recent = _recentFoods();
     return [
-      field(c, fq, 'ابحث عن طعام (تفاح، فراخ، عيش...)', on: (_) => setState(() => showOff = false)),
+      field(c, fq, 'ابحث بالعربي أو English (تفاح، chicken، عيش...)', on: (_) => setState(() => showOff = false)),
+      if (q.isEmpty && !showOff && recent.isNotEmpty) ...[
+        h2(c, 'آخر ما سجّلته'),
+        chipsWrap([for (final r in recent) pill(c, '${r['n']}', false, () => showFood(c, r))]),
+      ],
       gap(8),
       SingleChildScrollView(
           scrollDirection: Axis.horizontal,
@@ -533,10 +598,12 @@ class _NS extends State<NutPage> {
       gap(8),
       if (showOff && loading) const Padding(padding: EdgeInsets.all(20), child: Center(child: CircularProgressIndicator())),
       if (showOff && !loading && off.isEmpty) Text('مفيش نتائج أو تعذّر الاتصال', style: TextStyle(color: c.mu)),
+      if (!showOff && q.isNotEmpty) Padding(padding: const EdgeInsets.only(bottom: 6), child: Text(L.isEmpty ? 'مفيش نتيجة محلية — جرّب البحث أونلاين بالزر تحت' : '${L.length} نتيجة محلية', style: TextStyle(color: c.mu, fontSize: 12.5))),
       for (final f in (showOff ? off : L))
-        itemRow(c, '${f['n']}', '${f['cat']} • لكل 100 جم', ['${fmt((f['k'] as num?)?.toDouble(), '—')} kcal', 'ب ${fmt((f['p'] as num?)?.toDouble(), '—')}'], () => showFood(c, f), i: Icons.restaurant, lead: showOff ? null : FoodThumb(f, bg: c.c2, fg: c.ac)),
+        itemRow(c, '${f['n']}', '${f['cat']} • لكل 100 جم', ['${fmt((f['k'] as num?)?.toDouble(), '—')} kcal', 'ب ${fmt((f['p'] as num?)?.toDouble(), '—')}'], () => showFood(c, f), i: Icons.restaurant),
       gap(6),
       btn(c, 'ابحث في Open Food Facts', () => offSearch(), ghost: true, i: Icons.search),
+      if (proxyUrl.isNotEmpty) ...[gap(8), btn(c, 'ابحث في FatSecret (بالاسم)', () => offSearch(fs: true), ghost: true, i: Icons.public)],
       if (fdcKey.isNotEmpty) ...[gap(8), btn(c, 'ابحث في USDA (اكتب بالإنجليزي)', () => offSearch(usda: true), ghost: true, i: Icons.public)]
     ];
   }
