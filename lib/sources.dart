@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'foodsearch.dart' show normAr;
 import 'store.dart';
-import 'nut.dart' show cachedGet, ua;
+import 'nut.dart' show cachedGet, ua, fdcKey;
 
 /// عنوان الـ Proxy الاختياري (يُمرَّر وقت البناء: --dart-define=PROXY_URL=https://...).
 /// لا توجد أي مفاتيح داخل التطبيق؛ مفاتيح FatSecret تعيش على السيرفر فقط.
@@ -186,9 +186,77 @@ Future<List<Map<String, dynamic>>> proxySearch(String q) async {
   ];
 }
 
-final List<FoodSource> barcodeSources = [LocalSource(), OffSource(), ProxySource()];
+// ---------- USDA Branded Foods (بحث بالباركود عبر GTIN، نفس مفتاح FDC_KEY المجاني) ----------
+// القيم في نتائج البحث لكل 100 جم. بنقبل المنتج فقط لو gtinUpc مطابق للباركود المطلوب.
+class UsdaBrandedSource implements FoodSource {
+  @override
+  String get name => 'USDA (منتجات تجارية)';
+  @override
+  Future<Lookup> lookup(String gtin) async {
+    if (fdcKey.isEmpty) return const Lookup('skip');
+    try {
+      final d = await cachedGet('usdab:$gtin', 'https://api.nal.usda.gov/fdc/v1/foods/search?query=$gtin&dataType=Branded&pageSize=5&api_key=$fdcKey', ok: (x) => x is Map);
+      final l = (d is Map && d['foods'] is List) ? d['foods'] as List : [];
+      String z(String s) => s.replaceFirst(RegExp(r'^0+'), '');
+      for (final x in l) {
+        if (x is! Map || z('${x['gtinUpc'] ?? ''}') != z(gtin)) continue;
+        final nu = <String, double>{};
+        for (final n in (x['foodNutrients'] is List ? x['foodNutrients'] as List : [])) {
+          if (n is Map && _num(n['value']) != null) nu['${n['nutrientNumber']}'] = _num(n['value'])!;
+        }
+        final brand = '${x['brandOwner'] ?? x['brandName'] ?? ''}'.trim();
+        final nm = '${x['description'] ?? ''}'.trim();
+        final f = <String, dynamic>{
+          'n': nm.isEmpty ? '' : (brand.isEmpty ? nm : '$nm — $brand'),
+          'cat': 'USDA', 'src': 'USDA FoodData Central (Branded)', 'gtin': gtin,
+          'k': nu['208'], 'p': nu['203'], 'c': nu['205'], 'f': nu['204'], 'fi': nu['291'], 'su': nu['269'],
+          'units': <String, double>{}, 'derived': <String>[], 'nonutr': ![nu['208'], nu['203'], nu['205'], nu['204']].any((v) => v != null),
+        };
+        return Lookup(f['nonutr'] == true ? 'partial' : 'found', f, name);
+      }
+      return const Lookup('notfound');
+    } catch (e) {
+      return '$e'.contains('HTTP 404') ? const Lookup('notfound') : const Lookup('error');
+    }
+  }
+}
 
-/// يمر على المصادر بالترتيب: محلي ← Open Food Facts ← Proxy.
+// ---------- Edamam Food Database (باركود UPC/EAN) ----------
+// المفاتيح تتمرر وقت البناء: --dart-define=EDAMAM_ID=... --dart-define=EDAMAM_KEY=...
+// تنبيه: أي مفتاح داخل التطبيق ممكن يُستخرج منه. استخدم الخطة المجانية فقط.
+const edamamId = String.fromEnvironment('EDAMAM_ID');
+const edamamKey = String.fromEnvironment('EDAMAM_KEY');
+
+class EdamamSource implements FoodSource {
+  @override
+  String get name => 'Edamam';
+  @override
+  Future<Lookup> lookup(String gtin) async {
+    if (edamamId.isEmpty || edamamKey.isEmpty) return const Lookup('skip');
+    try {
+      final d = await cachedGet('edm:$gtin', 'https://api.edamam.com/api/food-database/v2/parser?app_id=$edamamId&app_key=$edamamKey&upc=$gtin', ok: (x) => x is Map);
+      final h = (d is Map && d['hints'] is List) ? d['hints'] as List : [];
+      if (h.isEmpty || h.first is! Map || (h.first as Map)['food'] is! Map) return const Lookup('notfound');
+      final fd = (h.first as Map)['food'] as Map;
+      final nu = fd['nutrients'] is Map ? fd['nutrients'] as Map : {};
+      final brand = '${fd['brand'] ?? ''}'.trim(), nm = '${fd['label'] ?? ''}'.trim();
+      final f = <String, dynamic>{
+        'n': nm.isEmpty ? '' : (brand.isEmpty ? nm : '$nm — $brand'),
+        'cat': 'Edamam', 'src': 'Edamam Food Database', 'gtin': gtin,
+        'k': _num(nu['ENERC_KCAL']), 'p': _num(nu['PROCNT']), 'c': _num(nu['CHOCDF']), 'f': _num(nu['FAT']), 'fi': _num(nu['FIBTG']),
+        'img': '${fd['image'] ?? ''}', 'units': <String, double>{}, 'derived': <String>[],
+        'nonutr': ![nu['ENERC_KCAL'], nu['PROCNT'], nu['CHOCDF'], nu['FAT']].any((v) => v != null),
+      };
+      return Lookup(f['nonutr'] == true ? 'partial' : 'found', f, name);
+    } catch (e) {
+      return '$e'.contains('HTTP 404') ? const Lookup('notfound') : const Lookup('error');
+    }
+  }
+}
+
+final List<FoodSource> barcodeSources = [LocalSource(), OffSource(), UsdaBrandedSource(), EdamamSource(), ProxySource()];
+
+/// يمر على المصادر بالترتيب: محلي ← Open Food Facts ← USDA ← Edamam ← FatSecret. المصدر اللي مفتاحه مش موجود بيتجاوز.
 /// يعيد أول نتيجة "found"؛ وإلا partial إن وُجد؛ وإلا error لو فشل أي مصدر بسبب الشبكة؛ وإلا notfound.
 Future<Lookup> resolveBarcode(String gtin, {void Function(String)? onStep}) async {
   Lookup? partial;

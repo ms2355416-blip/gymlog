@@ -5,6 +5,9 @@ import 'data2.dart';
 import 'assistant.dart';
 import 'glossary.dart';
 import 'home.dart';
+import 'notify.dart';
+import 'sync.dart';
+import 'program.dart' show migrateRoutines;
 import 'nut.dart';
 import 'prog.dart';
 import 'store.dart';
@@ -40,17 +43,24 @@ class _AppS extends State<App> with WidgetsBindingObserver {
   // احفظ فورًا عند خروج التطبيق للخلفية حتى لا تضيع آخر تعديلات
   @override
   void didChangeAppLifecycleState(AppLifecycleState s) {
-    if (s != AppLifecycleState.resumed) store.flush();
+    if (s != AppLifecycleState.resumed) {
+      store.flush();
+    } else {
+      notifReschedule();
+      syncMaybe();
+    }
   }
 
   Future<void> _boot() async {
     await Future.wait([store.init(), Future.delayed(const Duration(milliseconds: 900))]);
+    migrateRoutines();
+    notifReschedule();
   }
 
   ThemeData _th(Brightness b) {
     final dk = b == Brightness.dark;
     final mu = dk ? const Color(0xFF8B95A5) : const Color(0xFF6A7482);
-    final sel = dk ? kAc : const Color(0xFF1B8FC4);
+    final sel = dk ? kAc : const Color(0xFF1D6FE0);
     final bg = dk ? const Color(0xFF0D1117) : const Color(0xFFF2F4F7);
     return ThemeData(
         brightness: b,

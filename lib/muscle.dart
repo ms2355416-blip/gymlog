@@ -8,6 +8,24 @@ import 'work.dart' show showEx;
 
 const _red = Color(0xFFE5484D);
 
+
+// معلومات تشريحية مختصرة (عامة). الاسم الإنجليزي والوظيفة والحركات والعضلات المساعدة والفرق عن القريبة.
+const Map<String, Map<String, String>> _info = {
+  'chest': {'en': 'Pectoralis Major', 'fn': 'تقريب الذراع للداخل ورفعه للأمام ودورانه للداخل.', 'mv': 'ضغط أفقي، فلاي، ضغط مائل.', 'sy': 'الكتف الأمامي، الترايسبس.', 'df': 'الجزء العلوي (الترقوي) يشارك أكتر في الضغط المائل، والسفلي في الضغط السفلي والديبس.'},
+  'back': {'en': 'Latissimus Dorsi + Trapezius + Rhomboids', 'fn': 'سحب الذراع لتحت ولورا، وتقريب لوحي الكتف.', 'mv': 'سحب علوي، عقلة، تجديف.', 'sy': 'البايسبس، الكتف الخلفي.', 'df': 'العضلة الظهرية العريضة (Lats) للسحب الرأسي، والمعينية والترابيس الأوسط للتجديف وتقريب اللوحين.'},
+  'lowerback': {'en': 'Erector Spinae', 'fn': 'فرد العمود الفقري وتثبيته.', 'mv': 'ديدلفت، هايبر إكستنشن، جود مورنينج.', 'sy': 'الأرداف، الفخذ الخلفي.', 'df': 'وظيفتها تثبيت وثني للخلف، وليست عضلة تضخيم أساسية في معظم البرامج.'},
+  'shoulders': {'en': 'Deltoid (Anterior / Lateral / Posterior)', 'fn': 'رفع الذراع للأمام (أمامي)، وللجنب (جانبي)، ولورا (خلفي).', 'mv': 'ضغط أكتاف، رفرفة جانبي، رفرفة خلفية.', 'sy': 'الترايسبس، الترابيس العلوي.', 'df': 'الأمامي بيشتغل كتير في الضغط، فالجانبي والخلفي بيحتاجوا عزل أكتر.'},
+  'biceps': {'en': 'Biceps Brachii', 'fn': 'ثني الكوع وتدوير الساعد لفوق (supination).', 'mv': 'كيرل، سحب بقبضة عكسية.', 'sy': 'العضلة العضدية (Brachialis) والعضدية الكعبرية.', 'df': 'الهامر كيرل بيركز أكتر على العضدية والساعد من البايسبس.'},
+  'triceps': {'en': 'Triceps Brachii', 'fn': 'فرد الكوع. الرأس الطويل بيشارك كمان في مد الكتف.', 'mv': 'بوش داون، فرنش برس، ديبس، ضغط ضيق.', 'sy': 'الصدر والكتف الأمامي في الضغط.', 'df': 'التمارين فوق الرأس بتشد الرأس الطويل أكتر.'},
+  'forearms': {'en': 'Wrist Flexors & Extensors', 'fn': 'ثني ومد الرسغ وقوة القبضة.', 'mv': 'كيرل رسغ، كيرل عكسي، حمل ثقيل.', 'sy': 'البايسبس (العضدية الكعبرية).', 'df': 'الباسطات (ظهر الساعد) بتحتاج تمارين مستقلة عن القابضات.'},
+  'abs': {'en': 'Rectus Abdominis + Obliques + Transversus', 'fn': 'ثني الجذع، ومقاومة الدوران والتقوس، وتثبيت البطن.', 'mv': 'كرانش، رفع أرجل، بلانك، روسيان تويست.', 'sy': 'عضلات الحوض والفخذ الأمامي (رفع الأرجل).', 'df': 'المستقيمة للثني، والمائلة للدوران والانحناء الجانبي، والعرضية للتثبيت.'},
+  'glutes': {'en': 'Gluteus Maximus / Medius / Minimus', 'fn': 'مد الورك، وإبعاد الرجل، ودورانها للخارج.', 'mv': 'هيب ثراست، سكوات، ديدلفت، جلوت بريدج.', 'sy': 'الفخذ الخلفي، الفخذ الأمامي.', 'df': 'الكبرى للقوة والمد، والوسطى والصغرى لثبات الحوض والإبعاد.'},
+  'quads': {'en': 'Quadriceps (Rectus Femoris + 3 Vasti)', 'fn': 'فرد الركبة. المستقيمة الفخذية بتشارك كمان في ثني الورك.', 'mv': 'سكوات، ليج برس، ليج إكستنشن، لانجز.', 'sy': 'الأرداف، الفخذ الخلفي.', 'df': 'ليج إكستنشن بيركز على المستقيمة أكتر من سكوات عميق.'},
+  'hams': {'en': 'Hamstrings (Biceps Femoris, Semitendinosus, Semimembranosus)', 'fn': 'ثني الركبة ومد الورك.', 'mv': 'رومانيان ديدلفت، ليج كيرل.', 'sy': 'الأرداف، السمانة.', 'df': 'الديدلفت للورك (مد)، وليج كيرل للركبة (ثني)، ومحتاجين الاتنين.'},
+  'calves': {'en': 'Gastrocnemius + Soleus', 'fn': 'ثني القدم لتحت (رفع الكعب).', 'mv': 'رفع سمانة واقف وجالس.', 'sy': '—', 'df': 'الغاستروكنيميوس بتشتغل أكتر والركبة مفرودة (واقف)، والسولياس أكتر والركبة مثنية (جالس).'},
+  'neck': {'en': 'Sternocleidomastoid + Neck Extensors', 'fn': 'ثني ودوران وفرد الرقبة.', 'mv': 'تمارين رقبة خفيفة وتحكم.', 'sy': 'الترابيس العلوي.', 'df': 'منطقة حساسة: أي تمرين ليها بوزن خفيف جدًا وتحكم كامل.'},
+};
+
 class _Part {
   final String key; // مفتاح العضلة (chest, back...) أو '' لجزء غير قابل للاختيار
   final Path path;
@@ -52,8 +70,24 @@ class MusclePage extends StatefulWidget {
 }
 
 class _MS extends State<MusclePage> {
-  bool back = false;
+  bool back = false, heat = true;
   String? sel;
+
+  // عدد المجموعات لكل عضلة (أساسية) في آخر 7 أيام، مقيّس 0..1
+  Map<String, double> _heat() {
+    final from = iso(DateTime.now().subtract(const Duration(days: 6)));
+    final cnt = <String, int>{};
+    for (final x in store.sets) {
+      if ('${x['date']}'.compareTo(from) < 0) continue;
+      final e = BY['${x['ex']}'];
+      if (e != null) cnt[e.pri] = (cnt[e.pri] ?? 0) + 1;
+    }
+    var mx = 0;
+    for (final v in cnt.values) {
+      if (v > mx) mx = v;
+    }
+    return {for (final e in cnt.entries) e.key: e.value / (mx < 6 ? 6 : mx)};
+  }
 
   void _tap(Offset o, Size s) {
     final k = s.width / 200;
@@ -69,6 +103,11 @@ class _MS extends State<MusclePage> {
   @override
   Widget build(BuildContext c) {
     final parts = _parts(back);
+    final hm = heat ? _heat() : <String, double>{};
+    final keys = <String>[];
+    for (final p in parts) {
+      if (p.key.isNotEmpty && !keys.contains(p.key)) keys.add(p.key);
+    }
     final w = (MediaQuery.of(c).size.width * .62).clamp(200.0, 300.0).toDouble();
     final size = Size(w, w * 1.9);
     return Scaffold(
@@ -84,7 +123,14 @@ class _MS extends State<MusclePage> {
                   onTapUp: (d) => _tap(d.localPosition, size),
                   child: CustomPaint(
                       size: size,
-                      painter: _BodyPainter(parts, sel, size.width / 200, c.c2, c.ln)))),
+                      painter: _BodyPainter(parts, sel, size.width / 200, c.c2, c.ln, hm)))),
+          gap(6),
+          Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            pill(c, heat ? 'خريطة التدريب (آخر 7 أيام): شغّالة' : 'خريطة التدريب: مقفولة', heat, () => setState(() => heat = !heat))
+          ]),
+          if (heat) Padding(padding: const EdgeInsets.only(top: 4), child: Center(child: Text('الأزرق الأغمق = مجموعات أكتر آخر 7 أيام (حسب العضلة الأساسية للتمرين)', style: TextStyle(color: c.mu, fontSize: 11.5)))),
+          gap(8),
+          chipsWrap([for (final k in keys) pill(c, gName[k] ?? k, sel == k, () => setState(() => sel = k))]),
           gap(8),
           Center(child: Text(sel == null ? 'اضغط على أي عضلة' : gName[sel] ?? '', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: sel == null ? c.mu : _red))),
           gap(10),
@@ -117,7 +163,45 @@ class _MS extends State<MusclePage> {
       ]);
     }
 
+    final inf = _info[m];
+    String? last;
+    var wk = 0;
+    final from7 = iso(DateTime.now().subtract(const Duration(days: 6)));
+    for (final x in store.sets) {
+      final e = BY['${x['ex']}'];
+      if (e == null || e.pri != m) continue;
+      final d = '${x['date']}';
+      if (last == null || d.compareTo(last) > 0) last = d;
+      if (d.compareTo(from7) >= 0) wk++;
+    }
+    String ago(String d) {
+      final dd = DateTime.parse(d), n = DateTime.now();
+      final k = DateTime(n.year, n.month, n.day).difference(DateTime(dd.year, dd.month, dd.day)).inDays;
+      return k <= 0 ? 'النهاردة' : k == 1 ? 'امبارح' : 'من $k يوم';
+    }
+
     return [
+      if (inf != null)
+        card(
+            c,
+            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(inf['en']!, style: TextStyle(fontWeight: FontWeight.w800, color: c.tx)),
+              gap(6),
+              Text('الوظيفة: ${inf['fn']}', style: TextStyle(color: c.tx, height: 1.6, fontSize: 13.5)),
+              Text('الحركات: ${inf['mv']}', style: TextStyle(color: c.mu, height: 1.6, fontSize: 13)),
+              Text('عضلات مساعدة: ${inf['sy']}', style: TextStyle(color: c.mu, height: 1.6, fontSize: 13)),
+              gap(4),
+              Text('الفرق بين المتقاربة: ${inf['df']}', style: TextStyle(color: c.ac, height: 1.6, fontSize: 12.5)),
+              gap(4),
+              Text('معلومة تشريحية عامة مبسطة، والرسم تخطيطي مش دقيق تشريحيًا.', style: TextStyle(color: c.mu, fontSize: 11))
+            ])),
+      card(
+          c,
+          Row(children: [
+            Expanded(child: statBox(c, last == null ? '—' : ago(last), 'آخر تدريب')),
+            const SizedBox(width: 8),
+            Expanded(child: statBox(c, '$wk', 'مجموعات آخر 7 أيام'))
+          ])),
       h2(c, 'حجم التمرين الأسبوعي (آخر 8 أسابيع)'),
       card(
           c,
@@ -151,14 +235,16 @@ class _BodyPainter extends CustomPainter {
   final String? sel;
   final double k;
   final Color base, line;
-  _BodyPainter(this.parts, this.sel, this.k, this.base, this.line);
+  final Map<String, double> heat;
+  _BodyPainter(this.parts, this.sel, this.k, this.base, this.line, this.heat);
   @override
   void paint(Canvas cv, Size s) {
     cv.save();
     cv.scale(k);
     for (final p in parts) {
       final on = p.key.isNotEmpty && p.key == sel;
-      cv.drawPath(p.path, Paint()..color = on ? _red : base);
+      final h = heat[p.key] ?? 0.0;
+      cv.drawPath(p.path, Paint()..color = on ? _red : (h > 0 ? Color.lerp(base, kAc, .3 + .7 * h)! : base));
       cv.drawPath(
           p.path,
           Paint()
@@ -166,9 +252,19 @@ class _BodyPainter extends CustomPainter {
             ..strokeWidth = on ? 2 : 1
             ..color = on ? _red : line);
     }
+    // اسم العضلة المختارة فوقها
+    if (sel != null) {
+      for (final p in parts) {
+        if (p.key != sel) continue;
+        final r = p.path.getBounds();
+        final tp = TextPainter(text: TextSpan(text: gName[sel] ?? '', style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w800)), textDirection: TextDirection.rtl)..layout();
+        tp.paint(cv, Offset(r.center.dx - tp.width / 2, r.center.dy - tp.height / 2));
+        break;
+      }
+    }
     cv.restore();
   }
 
   @override
-  bool shouldRepaint(covariant _BodyPainter o) => o.sel != sel || o.parts.length != parts.length || o.base != base;
+  bool shouldRepaint(covariant _BodyPainter o) => true;
 }

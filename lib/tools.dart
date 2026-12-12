@@ -2,6 +2,8 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'data.dart';
 import 'foodsearch.dart' show toNum;
+import 'notify.dart';
+import 'sync.dart';
 import 'store.dart';
 import 'ui.dart';
 
@@ -314,6 +316,16 @@ void showSettings(BuildContext c) {
                         })
                     ]),
                     gap(16),
-                    Text('جيم لوج 1.3 — بياناتك محفوظة على موبايلك بس.', style: TextStyle(color: ctx.mu, fontSize: 12.5))
+                    btn(ctx, 'المزامنة السحابية', () {
+                      Navigator.pop(ctx);
+                      Navigator.push(c, MaterialPageRoute(builder: (_) => const SyncPage()));
+                    }, ghost: true, i: Icons.cloud_sync),
+                    gap(8),
+                    btn(ctx, 'التذكيرات والإشعارات', () {
+                      Navigator.pop(ctx);
+                      Navigator.push(c, MaterialPageRoute(builder: (_) => const NotifPage()));
+                    }, ghost: true, i: Icons.notifications_outlined),
+                    gap(12),
+                    Text('جيم لوج 1.5 — بياناتك محفوظة على موبايلك بس.', style: TextStyle(color: ctx.mu, fontSize: 12.5))
                   ])))));
 }

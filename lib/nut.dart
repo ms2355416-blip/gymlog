@@ -10,6 +10,7 @@ import 'ui.dart';
 import 'foodsearch.dart';
 import 'scan.dart';
 import 'sources.dart';
+import 'bulk.dart' show BulkAddPage;
 
 const meals = ['فطار', 'غداء', 'عشاء', 'سناك'];
 const suppList = ['واي بروتين', 'كرياتين', 'أوميغا 3', 'فيتامين د', 'مالتي فيتامين', 'BCAA'];
@@ -602,6 +603,8 @@ class _NS extends State<NutPage> {
       for (final f in (showOff ? off : L))
         itemRow(c, '${f['n']}', '${f['cat']} • لكل 100 جم', ['${fmt((f['k'] as num?)?.toDouble(), '—')} kcal', 'ب ${fmt((f['p'] as num?)?.toDouble(), '—')}'], () => showFood(c, f), i: Icons.restaurant),
       gap(6),
+      btn(c, 'إضافة أطعمة بالجملة (لصق نص)', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const BulkAddPage())), ghost: true, i: Icons.playlist_add),
+      gap(8),
       btn(c, 'ابحث في Open Food Facts', () => offSearch(), ghost: true, i: Icons.search),
       if (proxyUrl.isNotEmpty) ...[gap(8), btn(c, 'ابحث في FatSecret (بالاسم)', () => offSearch(fs: true), ghost: true, i: Icons.public)],
       if (fdcKey.isNotEmpty) ...[gap(8), btn(c, 'ابحث في USDA (اكتب بالإنجليزي)', () => offSearch(usda: true), ghost: true, i: Icons.public)]

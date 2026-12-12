@@ -12,18 +12,43 @@ import 'onboarding.dart';
 import 'scan.dart';
 import 'foodsearch.dart' show toNum;
 import 'strength.dart';
+import 'kcal.dart';
+import 'insights.dart';
+import 'bulk.dart';
+import 'program.dart';
+import 'history2.dart';
+import 'label.dart';
+import 'learn.dart';
 
 class Ring extends StatelessWidget {
   final double v, mx;
   final String l, u;
   final Color col;
-  const Ring(this.v, this.mx, this.l, this.u, {this.col = kAc, super.key});
+  final bool redOver;
+  final VoidCallback? onTap;
+  const Ring(this.v, this.mx, this.l, this.u, {this.col = kAc, this.redOver = false, this.onTap, super.key});
   @override
-  Widget build(BuildContext c) => Column(children: [
-        AnimRing(v: v, mx: mx, col: col, center: Text('${v.round()}', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17, color: c.tx))),
-        Text(l, style: TextStyle(fontWeight: FontWeight.w700, color: c.tx)),
-        Text('من ${mx.round()} $u', style: TextStyle(fontSize: 11, color: c.mu))
-      ]);
+  Widget build(BuildContext c) {
+    final over = redOver && mx > 0 && v > mx;
+    final cc = over ? kBad : col;
+    return GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Column(children: [
+          AnimRing(
+              v: v,
+              mx: mx,
+              col: cc,
+              center: TweenAnimationBuilder<double>(
+                  tween: Tween<double>(begin: 0, end: v),
+                  duration: const Duration(milliseconds: 700),
+                  curve: Curves.easeOutCubic,
+                  builder: (ctx, val, _) => Text('${val.round()}', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17, color: over ? kBad : c.tx)))),
+          Text(l, style: TextStyle(fontWeight: FontWeight.w700, color: over ? kBad : c.tx)),
+          Text('من ${mx.round()} $u', style: TextStyle(fontSize: 11, color: c.mu)),
+          if (onTap != null) Text('تفاصيل', style: TextStyle(fontSize: 10.5, color: c.ac))
+        ]));
+  }
 }
 
 class HomePage extends StatefulWidget {
@@ -227,6 +252,7 @@ class _HS extends State<HomePage> {
     final pool = EXS.where((e) => e.cat.isEmpty).toList();
     final ed = pool[(DateTime.now().millisecondsSinceEpoch ~/ 86400000) % pool.length];
     return ListView(padding: const EdgeInsets.all(14), children: [
+      resumeBanner(c),
       Row(children: [
         Container(
             width: 50,
@@ -295,12 +321,16 @@ class _HS extends State<HomePage> {
               border: Border.all(color: kAc.withOpacity(.25))),
           child: Column(children: [
             Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [
-              Ring(sm('k'), num0(g['kcal']), 'سعرات', 'kcal'),
-              Ring(sm('p'), num0(g['p']), 'بروتين', 'جم', col: kGood),
+              Ring(sm('k'), num0(g['kcal']), 'سعرات', 'kcal', redOver: true, onTap: () => showMacroDetails(c, 'k')),
+              Ring(sm('p'), num0(g['p']), 'بروتين', 'جم', col: kGood, onTap: () => showMacroDetails(c, 'p')),
               Ring(store.waterToday(), num0(g['w']), 'مياه', 'مل', col: const Color(0xFF4DA3FF))
             ]),
             gap(12),
-            Text(remK >= 0 ? 'متبقي ${remK.round()} سعرة النهاردة' : 'زودت ${(-remK).round()} سعرة عن هدفك', style: TextStyle(fontWeight: FontWeight.w700, color: remK >= 0 ? c.tx : kWarn)),
+            Text(remK >= 0 ? 'متبقي ${remK.round()} سعرة النهاردة' : 'زودت ${(-remK).round()} سعرة عن هدفك', style: TextStyle(fontWeight: FontWeight.w700, color: remK >= 0 ? c.tx : kBad)),
+            if (num0(g['p']) - sm('p') > 0) Text('ولسه محتاج ${(num0(g['p']) - sm('p')).round()} جم بروتين', style: TextStyle(fontSize: 12.5, color: c.mu)),
+            GestureDetector(
+                onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => const GoalCalcPage())),
+                child: Padding(padding: const EdgeInsets.only(top: 6), child: Text('احسب احتياجك من السعرات والبروتين ›', style: TextStyle(fontSize: 12.5, color: c.ac, fontWeight: FontWeight.w700)))),
             if (macroTot > 0) ...[
               gap(8),
               ClipRRect(
@@ -316,10 +346,25 @@ class _HS extends State<HomePage> {
               Text('بروتين ${(sm('p') * 4 * 100 / macroTot).round()}% • كارب ${(sm('c') * 4 * 100 / macroTot).round()}% • دهون ${(sm('f') * 9 * 100 / macroTot).round()}%', style: TextStyle(fontSize: 12, color: c.mu))
             ]
           ])),
+      row2(tile(c, Icons.menu_book, 'المعرفة والأمان', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const KnowledgePage()))),
+          tile(c, Icons.emoji_events, 'إنجازاتي', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const AchievementsPage())))),
+      gap(10),
+      row2(tile(c, Icons.fitness_center, 'برامج التمرين', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const ProgramsPage()))),
+          tile(c, Icons.history_toggle_off, 'سجل الجلسات', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const SessionsPage())))),
+      gap(10),
+      row2(tile(c, Icons.document_scanner, 'قراءة ملصق غذائي', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const LabelPage()))),
+          tile(c, Icons.local_fire_department, 'تفاصيل السعرات', () => showMacroDetails(c, 'k'))),
+      gap(10),
+      row2(tile(c, Icons.playlist_add, 'أطعمة بالجملة', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const BulkAddPage()))),
+          tile(c, Icons.local_fire_department, 'تفاصيل السعرات', () => showMacroDetails(c, 'k'))),
+      gap(10),
       row2(tile(c, Icons.qr_code_scanner, 'مسح باركود', () => Navigator.push(c, MaterialPageRoute(builder: (_) => ScanPage(c)))),
           tile(c, Icons.restaurant, 'أضف وجبة', () => store.go(2, n: 1))),
       gap(10),
       row2(tile(c, Icons.water_drop, '+ كوب مياه', () => store.water(250)), tile(c, Icons.list_alt, 'جدولي', () => store.go(1, w: 1))),
+      gap(10),
+      row2(tile(c, Icons.accessibility_new, 'تاريخ العضلات', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const MuscleHistoryPage()))),
+          tile(c, Icons.flag, 'احسب احتياجي', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const GoalCalcPage())))),
       gap(10),
       row2(tile(c, Icons.history, 'سجل التمارين', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const HistoryPage()))),
           tile(c, Icons.calculate, 'أدوات وحاسبات', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const ToolsPage())))),
@@ -339,6 +384,8 @@ class _HS extends State<HomePage> {
           tile(c, Icons.play_arrow, 'ابدأ تمرين', () => store.go(1))),
       gap(12),
       dashExtra(c, foods: F, goals: g),
+      weeklyReportCard(c),
+      heatmapCard(c),
       Row(children: [
         Expanded(child: statBox(c, '${todaySets.length}', 'مجموعات النهاردة')),
         const SizedBox(width: 8),

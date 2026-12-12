@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'data.dart';
 import 'foodsearch.dart';
+import 'bulk.dart' show BulkAddPage;
+import 'kcal.dart';
+import 'nut.dart' show calcM, mealNow, showFood;
 import 'store.dart';
 import 'strength.dart';
 import 'ui.dart';
@@ -25,7 +28,8 @@ class _Msg {
 String _s(String w) => (w.length > 3 && w.startsWith('ال')) ? w.substring(2) : w;
 
 const _stop = {
-  'كام', 'سعرات', 'سعره', 'حراريه', 'بروتين', 'كارب', 'دهون', 'في', 'فيه', 'ايه', 'هل', 'بديل', 'بدائل', 'بدل', 'اكل', 'طعام', 'قيم', 'غذائيه', 'معلومات', 'عن', 'من', 'ال', '100', 'جرام', 'جم', 'حصه', 'لو', 'عايز', 'عاوز', 'اكتر', 'احسن', 'وجبه', 'انا', 'ممكن', 'هو', 'هي', 'ده', 'دي', 'ايش', 'اقل', 'اعلي', 'لكل', 'غذايه', 'اشرح', 'لي', 'سمحت'
+  'كام', 'سعرات', 'سعره', 'حراريه', 'بروتين', 'كارب', 'دهون', 'في', 'فيه', 'ايه', 'هل', 'بديل', 'بدائل', 'بدل', 'اكل', 'طعام', 'قيم', 'غذائيه', 'معلومات', 'عن', 'من', 'ال', '100', 'جرام', 'جم', 'حصه', 'لو', 'عايز', 'عاوز', 'اكتر', 'احسن', 'وجبه', 'انا', 'ممكن', 'هو', 'هي', 'ده', 'دي', 'ايش', 'اقل', 'اعلي', 'لكل', 'غذايه', 'اشرح', 'لي', 'سمحت',
+  'كيلو', 'الي', 'اللي', 'قد', 'ازاي', 'احسب', 'احسبلي', 'قارن', 'مقارنه', 'بين', 'ولا', 'vs', 'مقابل', 'فرق', 'الفرق', 'سجل', 'اضف', 'ضيف', 'كمان', 'تقريبا', 'كربوهيدرات', 'كربو', 'الياف', 'ياف', 'ليف', 'كالوري', 'كاليري', 'سعر', 'نسبه', 'كميه', 'مقدار', 'جرامات', 'غرام', 'كجم', 'احسن', 'افضل', 'اخف', 'ايهما', 'و'
 };
 
 const _painW = ['الم', 'وجع', 'اصابه', 'مصاب', 'دوخه', 'دوار', 'اغماء', 'ضيق نفس', 'خفقان', 'تنميل', 'كسر', 'شد عضلي', 'تمزق', 'التهاب'];
@@ -42,10 +46,70 @@ class AssistantPage extends StatefulWidget {
 class _AP extends State<AssistantPage> {
   final inp = TextEditingController(), sc = ScrollController();
   final msgs = <_Msg>[
-    _Msg(false, 'أهلًا! أنا Gym Assistant. بجاوب من بياناتك المسجلة في التطبيق: التمارين والأكل والوزن.\n\nأنا مساعد داخل التطبيق، مش طبيب ولا أخصائي تغذية. جرّب أي سؤال من الاقتراحات تحت.')
+    _Msg(false, 'أهلًا! أنا Gym Assistant. بجاوب من بياناتك المسجلة وقاعدة الأكل والتمارين: اسألني «كام بروتين في العيش البلدي» أو «قارن بين الأرز والمكرونة» أو «باقي كام سعرة؟». مش فارق عندي أ/ا ولا ة/ه.\n\nأنا مساعد داخل التطبيق، مش طبيب ولا أخصائي تغذية. جرّب أي سؤال من الاقتراحات تحت.')
   ];
 
-  static const _sugs = ['لخّص تقدمي', 'أكلي النهاردة', 'اشرح بنش برس بار', 'بدائل الأرز', 'مصادر بروتين اقتصادية', 'بديل سكوات بدون جهاز'];
+  static const _sugs = ['باقي كام سعرة وبروتين؟', 'كام بروتين في العيش البلدي', 'لخّص تقدمي', 'قارن بين الأرز والمكرونة', 'اشرح بنش برس بار', 'بدائل الأرز', 'مصادر بروتين اقتصادية', 'بديل سكوات بدون جهاز'];
+
+  // أسئلة محفوظة: كلها مجرّبة على قدرات المساعد الحالية
+  static const _bank = <String, List<String>>{
+    'بروتين وماكروز': [
+      'كام بروتين في العيش البلدي', 'كام بروتين في 200 جرام فراخ', 'كام بروتين في البيض المسلوق', 'كام بروتين في الزبادي اليوناني',
+      'كام بروتين في العدس المطبوخ', 'كام بروتين في التونة المعلبة بالماء', 'كام بروتين في الفول المدمس', 'كام بروتين في جبنة قريش',
+      'كام كارب في المكرونة', 'كام كارب في الأرز الأبيض المطبوخ', 'كام دهون في البيض', 'كام ألياف في الشوفان',
+    ],
+    'سعرات': [
+      'كام سعرة في الموز', 'سعرات الأرز الأبيض', 'سعرات البطاطس المسلوقة', 'سعرات التمر', 'كام سعرة في 150 جرام صدر فراخ مطبوخ',
+      'سعرات الكشري', 'سعرات الطعمية', 'سعرات اللوز', 'كام سعرة في العسل', 'كام سعرة في الشوفان',
+    ],
+    'مقارنات وبدائل': [
+      'قارن بين الأرز والمكرونة', 'قارن بين الفراخ والتونة', 'فول ولا طعمية', 'قارن بين الشوفان والأرز', 'قارن بين الموز والتفاح',
+      'بدائل الأرز', 'بدائل البطاطس', 'بدائل المكرونة', 'مصادر بروتين اقتصادية', 'أعلى مصادر البروتين',
+    ],
+    'يومي': [
+      'باقي كام سعرة وبروتين؟', 'إيه أكمّل بيه بروتيني النهاردة', 'أكلي النهاردة', 'احسب احتياجي من السعرات', 'إزاي أضيف أكل كتير مرة واحدة؟',
+    ],
+    'تمارين': [
+      'اشرح بنش برس بار', 'اشرح سكوات بار', 'اشرح ديدلفت', 'اشرح سحب علوي', 'اشرح بلانك', 'بديل سكوات بدون جهاز', 'بديل بنش برس بدون جهاز',
+      'بديل سحب علوي في البيت', 'تمارين دمبل', 'تمارين كابل', 'تمارين بار حديد', 'تمارين عقلة',
+    ],
+    'تقدمي': ['لخّص تقدمي', 'ملخص أسبوعي', 'حالتي'],
+    'أمان': ['عندي ألم في ركبتي', 'عندي دوخة وأنا بتمرن'],
+  };
+
+  void _openBank() {
+    final q = TextEditingController();
+    showModalBottomSheet(
+        context: context,
+        isScrollControlled: true,
+        backgroundColor: context.bg,
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
+        builder: (ctx) => StatefulBuilder(builder: (ctx2, setS) {
+              final f = normAr(q.text);
+              return DraggableScrollableSheet(
+                  expand: false,
+                  initialChildSize: .85,
+                  maxChildSize: .95,
+                  builder: (_, sc) => ListView(controller: sc, padding: EdgeInsets.fromLTRB(14, 14, 14, 24 + MediaQuery.of(ctx2).viewInsets.bottom), children: [
+                        Text('أسئلة محفوظة', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: ctx2.tx)),
+                        gap(8),
+                        field(ctx2, q, 'ابحث في الأسئلة…', on: (_) => setS(() {})),
+                        gap(8),
+                        for (final e in _bank.entries)
+                          if (e.value.any((x) => f.isEmpty || normAr(x).contains(f))) ...[
+                            h2(ctx2, e.key),
+                            chipsWrap([
+                              for (final x in e.value.where((x) => f.isEmpty || normAr(x).contains(f)))
+                                pill(ctx2, x, false, () {
+                                  Navigator.pop(ctx2);
+                                  send(x);
+                                })
+                            ])
+                          ]
+                      ]));
+            }));
+  }
+
 
   @override
   void dispose() {
@@ -113,13 +177,127 @@ class _AP extends State<AssistantPage> {
   }
 
   Map<String, dynamic>? _findFood(String n) {
-    final rest = n.split(' ').map(_s).where((w) => w.isNotEmpty && !_stop.contains(w)).join(' ');
+    final rest = n.split(' ').map(_s).where((w) => w.isNotEmpty && !_stop.contains(w) && !RegExp(r'^\d').hasMatch(w) && w != 'g' && w != 'gm' && w != 'kg').join(' ');
     if (rest.length < 2) return null;
     final r = searchFoods(rest, limit: 1);
     return r.isEmpty ? null : r.first;
   }
 
   String _f1(num v) => v == v.roundToDouble() ? v.toStringAsFixed(0) : v.toStringAsFixed(1);
+
+  // أي عنصر غذائي المستخدم بيسأل عنه؟ (null = مش محدد أو أكتر من واحد)
+  String? _macroOf(String n) {
+    final hit = <String>{};
+    if (_has(n, ['بروتين', 'بروتينات'])) hit.add('p');
+    if (_has(n, ['سعرات', 'سعره', 'كالوري', 'كاليري', 'حراريه', 'حرارية', 'طاقه'])) hit.add('k');
+    if (_has(n, ['كارب', 'كاربس', 'كربوهيدرات', 'كربو', 'نشويات'])) hit.add('c');
+    if (_has(n, ['دهون', 'دهن', 'دسم'])) hit.add('f');
+    if (_has(n, ['الياف', 'ليف'])) hit.add('fi');
+    return hit.length == 1 ? hit.first : null;
+  }
+
+  // الكمية بالجرام من نص السؤال (200 جم، ٢٥٠ جرام، 1 كيلو)
+  double? _grams(String raw) {
+    var t = raw.toLowerCase();
+    const ind = '٠١٢٣٤٥٦٧٨٩';
+    for (var i = 0; i < 10; i++) {
+      t = t.replaceAll(ind[i], '$i');
+    }
+    t = t.replaceAll('٫', '.');
+    final m = RegExp(r'(\d+(?:\.\d+)?)\s*(كيلو|كجم|kg|جم|جرام|غرام|g|gm|مل|ml)?').firstMatch(t);
+    if (m == null) return null;
+    final v = double.tryParse(m.group(1)!);
+    if (v == null || v <= 0) return null;
+    final u = m.group(2);
+    if (u == null) return v >= 10 && v <= 5000 ? v : null;
+    final g = (u == 'كيلو' || u == 'كجم' || u == 'kg') ? v * 1000 : v;
+    return g > 0 && g <= 10000 ? g : null;
+  }
+
+  static const _mName = {'k': 'سعرات', 'p': 'بروتين', 'c': 'كارب', 'f': 'دهون', 'fi': 'ألياف'};
+
+  String _foodAnswer(String raw, String n, Map<String, dynamic> food, List<_Act> acts) {
+    final m = _macroOf(n);
+    final g = _grams(raw);
+    final qty = g ?? 100.0;
+    double v(String k) => num0(food[k]) * qty / 100;
+    final b = StringBuffer();
+    final qtxt = '${_f1(qty)} ${food['ul'] ?? 'جم'}';
+    if (m != null) {
+      if (food[m] is! num) {
+        b.writeln('${food['n']}: ${_mName[m]} مش متسجلة في بياناته.');
+      } else {
+        b.writeln('${food['n']} — في $qtxt: ${_mName[m]} ${_f1(v(m))} ${m == 'k' ? 'سعرة' : 'جم'}.');
+      }
+      b.writeln('\nباقي القيم لنفس الكمية: ${_f1(v('k'))} kcal • بروتين ${_f1(v('p'))} • كارب ${_f1(v('c'))} • دهون ${_f1(v('f'))}');
+    } else {
+      b.writeln('${food['n']} (المصدر: ${food['src'] ?? food['cat']}) — $qtxt:');
+      b.writeln('• ${_f1(v('k'))} kcal • بروتين ${_f1(v('p'))} • كارب ${_f1(v('c'))} • دهون ${_f1(v('f'))}');
+    }
+    final have = ['k', 'p', 'c', 'f', 'fi', 'su'].where((k) => food[k] is num).length;
+    b.write('\n${g == null ? 'القيم لكل 100 جم — قولّي الكمية (مثال: 150 جم) وأحسبهالك. ' : ''}اكتمال البيانات: $have من 6. القيم تقريبية وبتختلف حسب الماركة وطريقة الطبخ.');
+    var done = false;
+    acts.add(_Act('سجّل ${_f1(qty)} جم في وجباتي', () {
+      if (done) return;
+      done = true;
+      store.foods.add({'id': DateTime.now().millisecondsSinceEpoch, 'date': today(), 'meal': mealNow(), 'n': food['n'], 'g': qty, ...calcM(food, qty)});
+      store.touch();
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('اتسجّل ${food['n']} (${_f1(qty)} جم) في ${mealNow()}')));
+    }));
+    acts.add(_Act('تفاصيل وتعديل الكمية', () => showFood(context, {...food, 'g0': qty.round()})));
+    acts.add(_Act('بدائلها', () => send('بدائل ${food['n']}')));
+    return b.toString();
+  }
+
+  // مقارنة أكلتين: "قارن بين الأرز والمكرونة" / "فول ولا طعمية"
+  String? _compare(String raw, String n, List<_Act> acts) {
+    if (!_has(n, ['قارن', 'مقارنه', 'الفرق', 'فرق', 'ولا', 'vs', 'مقابل', 'احسن', 'افضل', 'اخف', 'ايهما'])) return null;
+    final t = n.replaceAllMapped(RegExp(r'(^|\s)و(ال)'), (m) => '${m[1]} و ${m[2]}');
+    final parts = t.split(RegExp(r'\s(?:ولا|و|vs|مقابل|او)\s'));
+    if (parts.length != 2) return null;
+    final a = _findFood(parts[0]), b = _findFood(parts[1]);
+    if (a == null || b == null || a['n'] == b['n']) return null;
+    final g = _grams(raw) ?? 100.0;
+    double v(Map x, String k) => num0(x[k]) * g / 100;
+    final s = StringBuffer('مقارنة لكل ${_f1(g)} جم:\n');
+    for (final x in [a, b]) {
+      s.writeln('\n• ${x['n']}\n   ${_f1(v(x, 'k'))} kcal • بروتين ${_f1(v(x, 'p'))} • كارب ${_f1(v(x, 'c'))} • دهون ${_f1(v(x, 'f'))}');
+    }
+    final hp = num0(a['p']) == num0(b['p']) ? null : (num0(a['p']) > num0(b['p']) ? a : b);
+    final lk = num0(a['k']) == num0(b['k']) ? null : (num0(a['k']) < num0(b['k']) ? a : b);
+    s.writeln();
+    if (hp != null) s.writeln('الأعلى بروتينًا: ${hp['n']}');
+    if (lk != null) s.writeln('الأقل سعرات: ${lk['n']}');
+    s.write('\n«الأحسن» بيعتمد على هدفك ونظامك. دي أرقام بس، مش حُكم صحي.');
+    acts.add(_Act('تفاصيل ${a['n']}', () => showFood(context, Map<String, dynamic>.from(a)..['g0'] = g.round())));
+    acts.add(_Act('تفاصيل ${b['n']}', () => showFood(context, Map<String, dynamic>.from(b)..['g0'] = g.round())));
+    return s.toString();
+  }
+
+  String _remaining(List<_Act> acts) {
+    final t = today();
+    double sm(String k) => store.foods.where((x) => x['date'] == t).fold(0.0, (a, x) => a + num0(x[k]));
+    final g = store.goals;
+    final rk = num0(g['kcal']) - sm('k'), rp = num0(g['p']) - sm('p');
+    final b = StringBuffer();
+    b.writeln(rk >= 0 ? 'باقي لك ${rk.round()} سعرة النهاردة.' : 'عدّيت هدف السعرات بـ${(-rk).round()} سعرة.');
+    b.writeln(rp > 0 ? 'وباقي ${rp.round()} جم بروتين.' : 'وبروتينك وصل لهدفه ✓');
+    final sug = suggestFill(remK: rk, remP: rp, n: 5);
+    if (sug.isNotEmpty) {
+      b.writeln('\nاقتراحات تكمّل بيها (كميات تقديرية):');
+      for (final s in sug) {
+        b.writeln('• ${s.f['n']} — ${s.g.round()} جم: ${s.k.round()} kcal، بروتين ${s.p.round()} جم');
+      }
+      for (final s in sug.take(3)) {
+        acts.add(_Act(s.f['n'] as String, () => showFood(context, {...s.f, 'g0': s.g.round()})));
+      }
+    } else if (rk <= 0) {
+      b.writeln('\nمفيش اقتراحات إضافة النهاردة لأنك وصلت أو عدّيت السعرات.');
+    }
+    b.write('\nالأهداف تقدير. تقدر تحسبها من «احسب احتياجي».');
+    acts.add(_Act('تفاصيل السعرات', () => showMacroDetails(context, 'k')));
+    return b.toString();
+  }
 
   String _foodLine(Map<String, dynamic> f) =>
       '• ${f['n']}: ${_f1(num0(f['k']))} kcal • بروتين ${_f1(num0(f['p']))} • كارب ${_f1(num0(f['c']))} • دهون ${_f1(num0(f['f']))} (لكل 100 جم)';
@@ -140,6 +318,17 @@ class _AP extends State<AssistantPage> {
       return 'ما أقدرش أقدم خطة غذائية علاجية أو نصائح لحالة طبية. الأفضل تتابع مع طبيبك أو أخصائي تغذية معتمد.\n\nلو حابب، أقدر أوضحلك القيم الغذائية لأي طعام من قاعدة التطبيق.';
     }
     if (_has(n, ['لخص', 'ملخص', 'تقدمي', 'تقدم', 'اسبوعي', 'احصائياتي', 'ادائي', 'حالتي'])) return _summary(acts);
+    if (_has(n, ['احتياجي', 'احتياجاتي', 'احسب احتياجي', 'محتاج كام سعره', 'كام سعره محتاج', 'احسب سعراتي', 'هدفي'])) {
+      acts.add(_Act('افتح حاسبة الاحتياج', () => Navigator.push(context, MaterialPageRoute(builder: (_) => const GoalCalcPage()))));
+      return 'أقدر أحسبلك سعراتك وبروتينك التقديرية من سنك وطولك ووزنك ونشاطك، وبعدها تطبّقهم على الحلقات في الرئيسية بضغطة. دي تقديرات عامة مش وصفة طبية.';
+    }
+    if (_has(n, ['بالجمله', 'اضيف اكل كتير', 'اضافه كتير', 'الصق اكل', 'اضيف اطعمه'])) {
+      acts.add(_Act('إضافة أطعمة بالجملة', () => Navigator.push(context, MaterialPageRoute(builder: (_) => const BulkAddPage()))));
+      return 'تقدر تلصق نص فيه أطعمة كتير (سطر لكل طعام) والتطبيق بياخد الاسم من الكلمات اللي قبل الأرقام، ويفهم السعرات والماكروز ويصنّف تلقائيًا. افتح الشاشة وهتلاقي شرح الرموز.';
+    }
+    if (_has(n, ['باقي', 'متبقي', 'فاضل', 'فاضلي', 'ناقصني', 'اكمل', 'كمل', 'يكمل', 'نكمل'])) return _remaining(acts);
+    final cmp = _compare(raw, n, acts);
+    if (cmp != null) return cmp;
     if (_has(n, ['اكلي', 'سعراتي', 'ماكروز', 'وجباتي', 'فسر']) && !_has(n, ['بديل', 'بدائل'])) return _today();
     if (_has(n, ['عالي البروتين', 'مصادر البروتين', 'مصادر بروتين', 'بروتين رخيص', 'اقتصادي', 'اقتصاديه', 'ارخص', 'رخيص', 'توفير'])) return _protein();
 
@@ -150,9 +339,10 @@ class _AP extends State<AssistantPage> {
 
     final food = _findFood(n);
     if (food != null && alt) return _foodAlts(n, food);
-    if (food != null) {
-      final have = ['k', 'p', 'c', 'f', 'fi', 'su'].where((k) => food[k] is num).length;
-      return '${food['n']} (المصدر: ${food['src'] ?? food['cat']}):\n${_foodLine(food)}\n\nاكتمال البيانات: $have من 6. القيم تقريبية وبتختلف حسب الماركة وطريقة الطبخ.';
+    if (food != null) return _foodAnswer(raw, n, food, acts);
+    if (_macroOf(n) != null && _has(n, ['كام', 'قد', 'ايه', 'كم'])) {
+      acts.add(_Act('أضيفه بنفسي', () => Navigator.push(context, MaterialPageRoute(builder: (_) => const BulkAddPage()))));
+      return 'مش لاقي الطعام ده في قاعدة التطبيق. جرّب تكتبه بشكل تاني (مثال: عيش بلدي، فراخ، أرز)، أو أضيفه بنفسك بقيمه من «إضافة أطعمة بالجملة» وبعدها أقدر أجاوبك عنه.';
     }
 
     // معدات
@@ -317,7 +507,7 @@ class _AP extends State<AssistantPage> {
 
   @override
   Widget build(BuildContext c) => Scaffold(
-      appBar: AppBar(title: const Text('Gym Assistant')),
+      appBar: AppBar(title: const Text('Gym Assistant'), actions: [IconButton(tooltip: 'أسئلة محفوظة', onPressed: _openBank, icon: const Icon(Icons.bookmarks_outlined))]),
       body: Column(children: [
         Container(
             width: double.infinity,
@@ -342,6 +532,7 @@ class _AP extends State<AssistantPage> {
         SizedBox(
             height: 44,
             child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.symmetric(horizontal: 10), children: [
+              Padding(padding: const EdgeInsets.only(left: 6), child: pill(c, 'كل الأسئلة ▾', true, _openBank)),
               for (final s in _sugs) Padding(padding: const EdgeInsets.only(left: 6), child: pill(c, s, false, () => send(s)))
             ])),
         Padding(

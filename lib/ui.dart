@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-const kAc = Color(0xFF5BC8F5), kInk = Color(0xFF08202B);
+const kAc = Color(0xFF3B8CFF), kInk = Color(0xFFFFFFFF);
 const kWarn = Color(0xFFFFB020), kGood = Color(0xFF3DD68C), kBad = Color(0xFFFF5D73);
 
 /// دمبل مرسوم بلون الشعار (أزرق فاتح)
@@ -39,7 +39,7 @@ extension Th on BuildContext {
   Color get tx => dk ? const Color(0xFFF0F3F6) : const Color(0xFF151A21);
   Color get mu => dk ? const Color(0xFF8B95A5) : const Color(0xFF6A7482);
   Color get ln => dk ? const Color(0xFF232B36) : const Color(0xFFE1E6ED);
-  Color get ac => dk ? kAc : const Color(0xFF1B8FC4);
+  Color get ac => dk ? kAc : const Color(0xFF1D6FE0);
 }
 
 Widget gap(double h) => SizedBox(height: h);
@@ -59,7 +59,14 @@ Widget h2(BuildContext c, String t) => Padding(
       Text(t, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: c.tx))
     ]));
 
-Widget card(BuildContext c, Widget ch) => Container(
+Widget card(BuildContext c, Widget ch) => TweenAnimationBuilder<double>(
+    tween: Tween<double>(begin: 0, end: 1),
+    duration: const Duration(milliseconds: 380),
+    curve: Curves.easeOutCubic,
+    builder: (ctx, v, child) => Opacity(opacity: v, child: Transform.translate(offset: Offset(0, 12 * (1 - v)), child: child)),
+    child: _cardBox(c, ch));
+
+Widget _cardBox(BuildContext c, Widget ch) => Container(
     width: double.infinity,
     margin: const EdgeInsets.only(bottom: 12),
     padding: const EdgeInsets.all(14),
@@ -211,8 +218,12 @@ Widget progBar(BuildContext c, String l, double v, double mx, String u, {Color c
       const SizedBox(height: 4),
       ClipRRect(
           borderRadius: BorderRadius.circular(4),
-          child: LinearProgressIndicator(
-              value: (v / (mx == 0 ? 1 : mx)).clamp(0.0, 1.0).toDouble(), minHeight: 8, backgroundColor: c.c2, color: col)),
+          child: TweenAnimationBuilder<double>(
+              tween: Tween<double>(begin: 0, end: (v / (mx == 0 ? 1 : mx)).clamp(0.0, 1.0).toDouble()),
+              duration: const Duration(milliseconds: 600),
+              curve: Curves.easeOutCubic,
+              builder: (ctx, val, _) => LinearProgressIndicator(
+                  value: val, minHeight: 8, backgroundColor: c.c2, color: (v > mx && mx > 0 && col != kGood) ? kBad : col))),
       const SizedBox(height: 10)
     ]);
 

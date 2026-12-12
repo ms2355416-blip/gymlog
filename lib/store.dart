@@ -1,9 +1,11 @@
 import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'data.dart';
 import 'data2.dart';
+import 'foodsearch.dart' show registerCustomFoods;
 
 String iso(DateTime d) => '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 String today() => iso(DateTime.now());
@@ -45,13 +47,14 @@ final List<String> foodCats = ['الكل', ...FOODS.map((f) => f['cat'] as Strin
 
 class Store extends ChangeNotifier {
   late SharedPreferences sp;
+  int changedAt = 0;
   Map<String, dynamic> db = {};
   int tab = 0, wseg = 0, nseg = 0;
   String curEx = '';
 
   Map<String, dynamic> _def() => {
         'sets': [], 'body': [], 'meas': [], 'food': [], 'fav': [], 'draft': [], 'photos': [],
-        'supp': {}, 'xs': [], 'water': {}, 'routines': [], 'sleep': {}, 'steps': {}, 'savedMeals': [], 'products': {}, 'reports': [], 'skips': {}, 'onboarded': false,
+        'supp': {}, 'xs': [], 'water': {}, 'routines': [], 'sleep': {}, 'steps': {}, 'savedMeals': [], 'products': {}, 'reports': [], 'skips': {}, 'customFoods': [], 'programs': [], 'sessions': [], 'live': null, 'onboarded': false,
         'goals': {'kcal': 2500, 'p': 150, 'c': 280, 'f': 70, 'w': 3000},
         'plan': null, 'favEx': [], 'weekGoal': 4, 'theme': 0
       };
@@ -77,15 +80,24 @@ class Store extends ChangeNotifier {
       }
     }
     db = d;
+    registerCustomFoods();
     // مستخدم قديم عنده بيانات: لا نعرض له الـ Onboarding
     if (d['onboarded'] != true && ((d['sets'] as List).isNotEmpty || (d['food'] as List).isNotEmpty)) d['onboarded'] = true;
   }
 
   // حفظ مؤجّل 300ms: يدمج التعديلات المتتالية ويمنع إبطاء الواجهة
   void touch() {
+    changedAt = DateTime.now().millisecondsSinceEpoch;
     _saveT?.cancel();
     _saveT = Timer(const Duration(milliseconds: 300), flush);
     notifyListeners();
+  }
+
+  // حفظ مؤجّل بدون إعادة بناء كل الشاشات (للكتابة السريعة أثناء التمرين)
+  void saveQuiet() {
+    changedAt = DateTime.now().millisecondsSinceEpoch;
+    _saveT?.cancel();
+    _saveT = Timer(const Duration(milliseconds: 400), flush);
   }
 
   Future<void> flush() async {
@@ -123,6 +135,7 @@ class Store extends ChangeNotifier {
     final t = today();
     final v = (num0(m[t]) + n).clamp(0, 100000).toInt();
     m[t] = v;
+    HapticFeedback.selectionClick();
     touch();
   }
 

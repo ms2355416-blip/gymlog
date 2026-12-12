@@ -199,3 +199,39 @@ List<Map<String, dynamic>> searchFoods(String query, {String cat = 'الكل', i
   if (qt.isNotEmpty) out.sort((a, b) => b.key.compareTo(a.key));
   return [for (final e in out.take(limit)) FOODS[e.value]];
 }
+
+/// تسجيل طعام جديد (مضاف بواسطة المستخدم) في قاعدة البحث أثناء التشغيل.
+/// يستبدل نفس الاسم إذا كان مضافًا من قبل بواسطة المستخدم، ولا يلمس الأطعمة المدمجة.
+void registerFood(Map<String, dynamic> f) {
+  final nm = normAr('${f['n']}');
+  final i = FOODS.indexWhere((x) => x['custom'] == true && normAr('${x['n']}') == nm);
+  final toks = nm.split(' ').where((w) => w.isNotEmpty).map(_stripAl).toList();
+  if (i >= 0) {
+    FOODS[i] = f;
+    _idx[i] = toks;
+  } else {
+    FOODS.add(f);
+    _idx.add(toks);
+  }
+  final cat = '${f['cat']}';
+  if (cat.isNotEmpty && !foodCats.contains(cat)) foodCats.add(cat);
+}
+
+/// يحذف طعامًا مضافًا من المستخدم من قاعدة البحث الحية.
+void unregisterFood(String name) {
+  final nm = normAr(name);
+  final i = FOODS.indexWhere((x) => x['custom'] == true && normAr('${x['n']}') == nm);
+  if (i >= 0) {
+    FOODS.removeAt(i);
+    _idx.removeAt(i);
+  }
+}
+
+/// تحميل الأطعمة المضافة من بيانات المستخدم المحفوظة (يُستدعى بعد تحميل المخزن).
+void registerCustomFoods() {
+  final l = store.db['customFoods'];
+  if (l is! List) return;
+  for (final x in l) {
+    if (x is Map && '${x['n']}'.isNotEmpty) registerFood(Map<String, dynamic>.from(x)..['custom'] = true);
+  }
+}

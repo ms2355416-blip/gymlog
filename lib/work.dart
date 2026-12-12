@@ -6,6 +6,7 @@ import 'muscle.dart';
 import 'store.dart';
 import 'ui.dart';
 import 'wx.dart';
+import 'program.dart' show ProgramsPage;
 
 bool isFav(Ex e) => (store.db['favEx'] as List).contains(e.n);
 
@@ -326,6 +327,8 @@ class _WS extends State<WorkPage> {
       for (final r in mine) Map<String, dynamic>.from(r as Map)
     ];
     return [
+      btn(c, 'برامج التمرين: ابدأ تمرين مباشر', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const ProgramsPage())), i: Icons.play_circle_fill),
+      gap(10),
       row2(tile(c, Icons.auto_awesome, 'جدول تلقائي ذكي', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const AutoPage()))),
           tile(c, Icons.add, 'جدول يدوي', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const EditorPage())))),
       gap(12),
