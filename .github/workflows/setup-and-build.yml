@@ -44,11 +44,22 @@ jobs:
           M=android/app/src/main/AndroidManifest.xml
           sed -i 's#android:label="gymlog"#android:label="جيم لوج"#' $M
           sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET"/>\n    <uses-permission android:name="android.permission.CAMERA"/>\n    <uses-feature android:name="android.hardware.camera" android:required="false"/>\n    <uses-feature android:name="android.hardware.camera.flash" android:required="false"/>\n    <application#' $M
+          # --- الإشعارات: صلاحيات + مستقبلات الجدولة ---
+          sed -i 's#<application#<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>\n    <uses-permission android:name="android.permission.VIBRATE"/>\n    <application#' $M
+          sed -i 's#</application>#    <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver"/>\n        <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver">\n            <intent-filter>\n                <action android:name="android.intent.action.BOOT_COMPLETED"/>\n                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>\n                <action android:name="android.intent.action.QUICKBOOT_POWERON"/>\n                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/>\n            </intent-filter>\n        </receiver>\n    </application>#' $M
           if [ -f android/app/build.gradle.kts ]; then
             sed -i '0,/^android {/s//android {\n    lint {\n        checkReleaseBuilds = false\n        abortOnError = false\n    }/' android/app/build.gradle.kts
+            sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 24/' android/app/build.gradle.kts
+            # --- الإشعارات: core library desugaring ---
+            sed -i '0,/compileOptions {/s//compileOptions {\n        isCoreLibraryDesugaringEnabled = true/' android/app/build.gradle.kts
+            printf '\ndependencies {\n    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")\n}\n' >> android/app/build.gradle.kts
           else
             sed -i '0,/^android {/s//android {\n    lint {\n        checkReleaseBuilds false\n        abortOnError false\n    }/' android/app/build.gradle
+            sed -i 's/minSdkVersion flutter.minSdkVersion/minSdkVersion 24/' android/app/build.gradle
+            sed -i '0,/compileOptions {/s//compileOptions {\n        coreLibraryDesugaringEnabled true/' android/app/build.gradle
+            printf "\ndependencies {\n    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'\n}\n" >> android/app/build.gradle
           fi
+          echo "--- manifest ---"; cat $M
       - run: flutter pub get
       - run: dart run flutter_launcher_icons
       - run: dart run flutter_native_splash:create
@@ -66,7 +77,7 @@ jobs:
         run: |
           set -o pipefail
           for i in 1 2; do
-            if flutter build apk --release --dart-define=FDC_KEY="${{ secrets.FDC_KEY }}" --dart-define=WORKOUTX_KEY="${{ secrets.WORKOUTX_KEY }}" 2>&1 | tee build.log; then break; fi
+            if flutter build apk --release --dart-define=FDC_KEY="${{ secrets.FDC_KEY }}" --dart-define=WORKOUTX_KEY="${{ secrets.WORKOUTX_KEY }}" --dart-define=EDAMAM_ID="${{ secrets.EDAMAM_ID }}" --dart-define=EDAMAM_KEY="${{ secrets.EDAMAM_KEY }}" 2>&1 | tee build.log; then break; fi
             echo "محاولة $i فشلت - إعادة المحاولة بعد 20 ثانية"; sleep 20
           done
           test -f build/app/outputs/flutter-apk/app-release.apk
