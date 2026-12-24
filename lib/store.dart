@@ -100,11 +100,14 @@ class Store extends ChangeNotifier {
     _saveT = Timer(const Duration(milliseconds: 400), flush);
   }
 
-  Future<void> flush() async {
+  /// true فقط لو الكتابة نجحت.
+  Future<bool> flush() async {
     _saveT?.cancel();
     try {
-      await sp.setString(_key, jsonEncode(db));
-    } catch (_) {}
+      return await sp.setString(_key, jsonEncode(db));
+    } catch (_) {
+      return false;
+    }
   }
 
   void go(int t, {int? w, int? n}) {

@@ -1,4 +1,11 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
+import 'ai/actions.dart';
+import 'ai/chat_db.dart';
+import 'ai/engine.dart';
+import 'ai/knowledge.dart';
+import 'ai/model_manager.dart';
+import 'ai/model_page.dart';
 import 'data.dart';
 import 'foodsearch.dart';
 import 'bulk.dart' show BulkAddPage;
@@ -10,7 +17,7 @@ import 'ui.dart';
 import 'work.dart' show showEx;
 
 /// Gym Assistant: مساعد محلي يعتمد على بياناتك المسجلة في التطبيق وقاعدة التمارين والأطعمة.
-/// لا يستخدم ذكاءً اصطناعيًا خارجيًا، ولا يخمّن أرقامًا غير موجودة.
+/// الأرقام من بيانات التطبيق فقط. النموذج المحلي (لو منزّل) للشرح والأسئلة العامة.
 
 class _Act {
   final String label;
@@ -112,30 +119,194 @@ class _AP extends State<AssistantPage> {
 
 
   @override
+  void initState() {
+    super.initState();
+    chatDb.recent().then((old) {
+      if (!mounted) return;
+      setState(() => msgs.insertAll(1, [for (final m in old) _Msg(m.$1, m.$2)]));
+      _down();
+    });
+  }
+
+  @override
   void dispose() {
+    llm.stop();
     inp.dispose();
     sc.dispose();
     super.dispose();
   }
 
+  bool _generating = false;
+
+  void _down() => WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (sc.hasClients) sc.animateTo(sc.position.maxScrollExtent, duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
+      });
+
+  void _say(String text, [List<_Act> acts = const []]) {
+    chatDb.add(false, text);
+    if (!mounted) return;
+    setState(() => msgs.add(_Msg(false, text, acts)));
+    _down();
+  }
+
   void send(String q) {
     final t = q.trim();
     if (t.isEmpty) return;
+    if (_generating) return;
     inp.clear();
+    chatDb.add(true, t);
+    setState(() => msgs.add(_Msg(true, t)));
     final acts = <_Act>[];
-    String r;
     try {
-      r = _answer(t, acts);
+      final n = normAr(t);
+      // فلاتر الأمان تسبق أي أمر أو نموذج.
+      final unsafe = _has(n, _painW) || _has(n, _extremeW) || _has(n, _suppW) || _has(n, _medW);
+      final cmd = unsafe ? null : parseCommand(t);
+      if (cmd != null) return _run(cmd);
+      if (!unsafe && modelManager.modelPath != null && looksLikeLog(t)) {
+        unawaited(_understand(t));
+        return;
+      }
+      final r = _answer(t, acts);
+      final unknown = r.startsWith('مش متأكد فهمت');
+      final explain = !unsafe && _findEx(n) != null && _has(n, ['اشرح', 'شرح', 'ازاي']);
+      // أسئلة الأرقام الغذائية لا تروح للنموذج أبدًا.
+      if (!unsafe && (explain || (unknown && _macroOf(n) == null)) && modelManager.modelPath != null) {
+        unawaited(_generate(t, explain ? r : null, r, acts));
+        return;
+      }
+      _say(r, acts);
     } catch (_) {
-      r = 'حصلت مشكلة وأنا بحلل سؤالك. جرّب تصيغه بشكل تاني.';
+      _say('حصلت مشكلة وأنا بحلل سؤالك. جرّب تصيغه بشكل تاني.');
     }
+  }
+
+  // القواعد ما فهمتش: النموذج يقترح JSON، والتطبيق يتحقق ويطلب تأكيد.
+  Future<void> _understand(String q) async {
+    final hold = _Msg(false, 'بفهم طلبك…');
     setState(() {
-      msgs.add(_Msg(true, t));
-      msgs.add(_Msg(false, r, acts));
+      _generating = true;
+      msgs.add(hold);
     });
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (sc.hasClients) sc.animateTo(sc.position.maxScrollExtent, duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
+    final out = StringBuffer();
+    try {
+      await for (final piece in llm.reply(modelManager.modelPath!, modelCommandPrompt(q), maxTokens: 100, temp: 0)) {
+        out.write(piece);
+        if (!mounted) return;
+      }
+    } catch (_) {
+      out.clear();
+    }
+    if (!mounted) return;
+    setState(() {
+      msgs.remove(hold);
+      _generating = false;
     });
+    final cmd = commandFromModel(out.toString(), q);
+    if (cmd != null) return _run(cmd);
+    final acts = <_Act>[];
+    _say(_answer(q, acts), acts);
+  }
+
+  Future<void> _generate(String q, String? facts, String fallback, List<_Act> acts) async {
+    var hold = _Msg(false, '…');
+    setState(() {
+      _generating = true;
+      msgs.add(hold);
+    });
+    facts ??= await knowledge.context(q);
+    final prompt = 'أنت مساعد تمرين داخل تطبيق. رد بالعربي المصري باختصار ووضوح. '
+        'ممنوع تذكر أرقام سعرات أو بروتين أو جرعات، وممنوع تقول إنك سجلت أي حاجة. لو مش متأكد قول إنك مش متأكد.\n'
+        '${facts == null ? '' : 'اعتمد على المعلومات دي فقط:\n$facts\n'}\nالسؤال: $q';
+    final out = StringBuffer();
+    try {
+      await for (final piece in llm.reply(modelManager.modelPath!, prompt)) {
+        out.write(piece);
+        if (!mounted) break;
+        setState(() {
+          final next = _Msg(false, out.toString());
+          msgs[msgs.indexOf(hold)] = next;
+          hold = next;
+        });
+        _down();
+      }
+    } catch (_) {
+      out.clear();
+    }
+    final text = out.toString().trim();
+    final done = _Msg(false, text.isEmpty ? fallback : '$text\n\n(رد من النموذج المحلي، وممكن يغلط)', acts);
+    chatDb.add(false, done.t);
+    if (!mounted) return;
+    setState(() {
+      msgs[msgs.indexOf(hold)] = done;
+      _generating = false;
+    });
+    _down();
+  }
+
+  void _run(Map<String, dynamic> c) {
+    final acts = <_Act>[];
+    switch (c['action']) {
+      case 'log_water':
+        final ml = c['ml'] as int;
+        _confirm('أسجّل $ml مل مياه النهاردة؟', () async {
+          final m = store.db['water'] as Map;
+          final k = today(), before = m[k];
+          store.water(ml);
+          if (await store.flush()) return 'اتسجل ✓ إجمالي مياه النهاردة ${store.waterToday().round()} مل.';
+          before == null ? m.remove(k) : m[k] = before;
+          store.touch();
+          return null;
+        });
+      case 'add_food':
+        final food = _findFood(normAr('${c['food']}'));
+        if (food == null) return _say('مش لاقي «${c['food']}» في قاعدة الأكل، فمش هسجل حاجة.');
+        final g = (c['grams'] as num).toDouble();
+        final v = calcM(food, g);
+        _confirm('أسجّل ${_f1(g)} جم ${food['n']}؟\n${v['k']!.round()} سعرة • ${v['p']!.round()} جم بروتين', () async {
+          final rec = {'id': DateTime.now().millisecondsSinceEpoch, 'date': today(), 'meal': mealNow(), 'n': food['n'], 'g': g, ...v};
+          return _addAll(store.foods, [rec], 'اتسجل ✓ ${food['n']}.');
+        });
+      case 'log_workout':
+        final ex = _findEx(normAr('${c['exercise']}'));
+        if (ex == null) return _say('مش لاقي تمرين «${c['exercise']}». اكتب اسمه كامل، مثلًا «بنش برس بار».');
+        final w = (c['weight_kg'] as num).toDouble(), r = c['reps'] as int, n = c['sets'] as int;
+        _confirm('أسجّل ${ex.n}: $n مجموعة × $r تكرار × ${_f1(w)} كجم؟', () async {
+          final now = DateTime.now().millisecondsSinceEpoch;
+          return _addAll(store.sets, [for (var i = 0; i < n; i++) {'id': now + i, 'date': today(), 'ex': ex.n, 'w': w, 'r': r}], 'اتسجل ✓ ${ex.n}.');
+        });
+      case 'get_weight_progress':
+        final end = DateTime.now().add(const Duration(days: 1));
+        final b = dated(store.db['body'] as List, 'kg', end.subtract(const Duration(days: 91)), end);
+        _say(b.length < 2
+            ? 'محتاج تسجيلين وزن على الأقل في آخر 90 يوم.'
+            : 'وزنك في آخر 90 يوم: من ${_f1(b.first.v)} إلى ${_f1(b.last.v)} كجم (${b.last.v >= b.first.v ? '+' : ''}${(b.last.v - b.first.v).toStringAsFixed(1)}).');
+      case 'get_daily_summary':
+        _say('${_today()}\n\nمياه: ${store.waterToday().round()} من ${num0(store.goals['w']).round()} مل.', acts);
+    }
+  }
+
+  Future<String?> _addAll(List list, List<Map<String, dynamic>> recs, String ok) async {
+    list.addAll(recs);
+    store.touch();
+    if (await store.flush()) return ok;
+    for (final r in recs) {
+      list.remove(r);
+    }
+    store.touch();
+    return null;
+  }
+
+  // لا تسجيل بدون ضغطة تأكيد، ولا رسالة نجاح قبل نجاح الحفظ.
+  void _confirm(String question, Future<String?> Function() save) {
+    var used = false;
+    _say(question, [
+      _Act('تأكيد التسجيل', () async {
+        if (used) return;
+        used = true;
+        _say(await save() ?? 'الحفظ فشل، ومفيش حاجة اتسجلت. جرّب تاني.');
+      })
+    ]);
   }
 
   // ---------- أدوات التحليل ----------
@@ -507,7 +678,7 @@ class _AP extends State<AssistantPage> {
 
   @override
   Widget build(BuildContext c) => Scaffold(
-      appBar: AppBar(title: const Text('Gym Assistant'), actions: [IconButton(tooltip: 'أسئلة محفوظة', onPressed: _openBank, icon: const Icon(Icons.bookmarks_outlined))]),
+      appBar: AppBar(title: const Text('Gym Assistant'), actions: [IconButton(tooltip: 'النموذج المحلي', onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ModelPage())), icon: const Icon(Icons.memory)), IconButton(tooltip: 'أسئلة محفوظة', onPressed: _openBank, icon: const Icon(Icons.bookmarks_outlined))]),
       body: Column(children: [
         Container(
             width: double.infinity,
@@ -540,7 +711,7 @@ class _AP extends State<AssistantPage> {
             child: Row(children: [
               Expanded(child: field(c, inp, 'اسأل عن تمرين أو أكل أو تقدمك...', on: null)),
               const SizedBox(width: 8),
-              IconButton.filled(onPressed: () => send(inp.text), icon: const Icon(Icons.send), style: IconButton.styleFrom(backgroundColor: kAc, foregroundColor: kInk))
+              IconButton.filled(onPressed: () => _generating ? llm.stop() : send(inp.text), icon: Icon(_generating ? Icons.stop : Icons.send), style: IconButton.styleFrom(backgroundColor: kAc, foregroundColor: kInk))
             ]))
       ]));
 }

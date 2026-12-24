@@ -5,3 +5,7 @@ android
 .flutter-plugins-dependencies
 .packages
 pubspec.lock
+
+*.p12
+*.jks
+key.properties

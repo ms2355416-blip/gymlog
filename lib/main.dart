@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 import 'data.dart';
 import 'data2.dart';
+import 'ai/engine.dart';
+import 'ai/model_manager.dart';
 import 'assistant.dart';
 import 'glossary.dart';
 import 'home.dart';
@@ -45,6 +48,8 @@ class _AppS extends State<App> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState s) {
     if (s != AppLifecycleState.resumed) {
       store.flush();
+      // حرر ذاكرة النموذج لما التطبيق يروح للخلفية
+      if (s == AppLifecycleState.paused) llm.unload();
     } else {
       notifReschedule();
       syncMaybe();
@@ -55,6 +60,15 @@ class _AppS extends State<App> with WidgetsBindingObserver {
     await Future.wait([store.init(), Future.delayed(const Duration(milliseconds: 900))]);
     migrateRoutines();
     notifReschedule();
+    // الشاشة تفضل مفتوحة أثناء تنزيل النموذج والتحقق منه فقط
+    var awake = false;
+    modelManager.addListener(() {
+      final need = modelManager.busy;
+      if (need == awake) return;
+      awake = need;
+      WakelockPlus.toggle(enable: need);
+    });
+    modelManager.refresh(); // فحص فقط، بدون انتظار وبدون تنزيل
   }
 
   ThemeData _th(Brightness b) {

@@ -1,3 +1,5 @@
+import 'ai/model_page.dart';
+import 'update.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'data.dart';
@@ -325,7 +327,17 @@ void showSettings(BuildContext c) {
                       Navigator.pop(ctx);
                       Navigator.push(c, MaterialPageRoute(builder: (_) => const NotifPage()));
                     }, ghost: true, i: Icons.notifications_outlined),
+                    gap(8),
+                    btn(ctx, 'نموذج الذكاء الاصطناعي', () {
+                      Navigator.pop(ctx);
+                      Navigator.push(c, MaterialPageRoute(builder: (_) => const ModelPage()));
+                    }, ghost: true, i: Icons.memory),
+                    gap(8),
+                    btn(ctx, 'تحديث التطبيق', () {
+                      Navigator.pop(ctx);
+                      Navigator.push(c, MaterialPageRoute(builder: (_) => const UpdatePage()));
+                    }, ghost: true, i: Icons.system_update),
                     gap(12),
-                    Text('جيم لوج 1.5 — بياناتك محفوظة على موبايلك بس.', style: TextStyle(color: ctx.mu, fontSize: 12.5))
+                    Text('جيم لوج 1.9 — بياناتك محفوظة على موبايلك بس.', style: TextStyle(color: ctx.mu, fontSize: 12.5))
                   ])))));
 }

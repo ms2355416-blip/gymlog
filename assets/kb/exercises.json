@@ -1,0 +1,4898 @@
+{
+ "patterns": {
+  "press": {
+   "title": "حركة ضغط",
+   "steps": [
+    "ثبّت ظهرك وقدميك واستقر على البنش أو الجهاز",
+    "انزل بالوزن ببطء حتى مستوى الصدر والكوع بزاوية 45–60°",
+    "ادفع لأعلى بقوة مع الزفير دون قفل الكوع"
+   ],
+   "mistakes": [
+    "رفع الأرداف عن البنش",
+    "نزول سريع أو ارتداد من الصدر",
+    "فتح الكوعين 90° على الجانبين"
+   ]
+  },
+  "ohp": {
+   "title": "ضغط فوق الرأس",
+   "steps": [
+    "قف بثبات وشد البطن والأرداف",
+    "ادفع الوزن لأعلى فوق الرأس حتى تقترب الذراعان من الفرد",
+    "انزل ببطء للكتف مع ثبات الجذع"
+   ],
+   "mistakes": [
+    "تقوّس أسفل الظهر",
+    "الدفع بالرجلين بدل الأكتاف"
+   ]
+  },
+  "pushup": {
+   "title": "ضغط أرضي",
+   "steps": [
+    "يداك أسفل الكتفين وجسمك خط مستقيم من الرأس للكعب",
+    "انزل حتى يقترب صدرك من الأرض والكوع 45°",
+    "ادفع الأرض بقوة حتى فرد الذراعين"
+   ],
+   "mistakes": [
+    "هبوط الورك أو رفعه",
+    "فتح الكوعين للجانب",
+    "نصف حركة"
+   ]
+  },
+  "squat": {
+   "title": "حركة سكوات",
+   "steps": [
+    "قدماك بعرض الكتفين وصدر مرفوع",
+    "انزل بالورك للخلف والركبتان في اتجاه القدمين حتى توازي الفخذ الأرض",
+    "ادفع الأرض بكامل القدم وقف مع شد الأرداف"
+   ],
+   "mistakes": [
+    "انهيار الركبتين للداخل",
+    "رفع الكعبين",
+    "تقوّس الظهر"
+   ]
+  },
+  "lunge": {
+   "title": "حركة لانجز",
+   "steps": [
+    "خطوة واسعة للأمام وجذع مستقيم",
+    "انزل حتى تثني الركبتين نحو 90° والركبة الخلفية قرب الأرض",
+    "ادفع بالكعب الأمامي للعودة"
+   ],
+   "mistakes": [
+    "خطوة ضيقة جدًا",
+    "ميل الجذع للأمام",
+    "انهيار الركبة للداخل"
+   ]
+  },
+  "hinge": {
+   "title": "حركة مفصلية (ورك)",
+   "steps": [
+    "قف والوزن قريب من الجسم وقدماك بعرض الورك",
+    "ادفع الورك للخلف بظهر مستقيم حتى تشعر بشد الفخذ الخلفي",
+    "انهض بدفع الورك للأمام وشد الأرداف"
+   ],
+   "mistakes": [
+    "تدوير الظهر",
+    "ثني الركبة كثيرًا",
+    "ابتعاد الوزن عن الجسم"
+   ]
+  },
+  "row": {
+   "title": "حركة تجديف",
+   "steps": [
+    "ميل للأمام من الورك بظهر مستقيم",
+    "اسحب الوزن نحو أسفل الصدر وأنت تضم لوحي الكتف",
+    "انزل ببطء حتى فرد الذراعين"
+   ],
+   "mistakes": [
+    "تأرجح الجذع بالزخم",
+    "السحب بالذراع فقط",
+    "تقوّس الظهر"
+   ]
+  },
+  "pull": {
+   "title": "حركة سحب",
+   "steps": [
+    "امسك بعرض أوسع من الكتفين وشد لوحي الكتف لأسفل",
+    "اسحب الكوعين لأسفل حتى يقترب الصدر من البار",
+    "ارجع ببطء حتى فرد الذراعين تقريبًا"
+   ],
+   "mistakes": [
+    "التأرجح بالجسم",
+    "سحب الرقبة للأمام",
+    "نصف حركة"
+   ]
+  },
+  "curl": {
+   "title": "ثني الكوع",
+   "steps": [
+    "ثبّت الكوعين بجانب جسمك",
+    "ارفع الوزن بثني الكوع مع زفير وعصر العضلة",
+    "انزل ببطء 2–3 ثوانٍ"
+   ],
+   "mistakes": [
+    "تأرجح الجذع",
+    "تحريك الكوع للأمام",
+    "نزول سريع"
+   ]
+  },
+  "tri": {
+   "title": "فرد الكوع",
+   "steps": [
+    "ثبّت الكوعين بجانبك",
+    "افرد الذراعين لأسفل بالكامل واعصر الترايسبس",
+    "ارجع ببطء حتى 90°"
+   ],
+   "mistakes": [
+    "تحريك الكتفين",
+    "الميل للأمام لدفع الوزن"
+   ]
+  },
+  "triover": {
+   "title": "ترايسبس فوق الرأس",
+   "steps": [
+    "ارفع الوزن فوق الرأس والكوعان قريبان من الأذنين",
+    "انزل الوزن خلف الرأس بثني الكوع فقط",
+    "افرد الذراعين لأعلى"
+   ],
+   "mistakes": [
+    "فتح الكوعين",
+    "تقوّس الظهر"
+   ]
+  },
+  "lat": {
+   "title": "رفرفة جانبية",
+   "steps": [
+    "قف بثبات والوزن بجانبك والكوع مثني قليلًا",
+    "ارفع الذراعين جانبًا حتى مستوى الكتف",
+    "انزل ببطء دون تأرجح"
+   ],
+   "mistakes": [
+    "الرفع أعلى من الكتف",
+    "استخدام الزخم",
+    "رفع الكتفين للأذن"
+   ]
+  },
+  "front": {
+   "title": "رفرفة أمامية",
+   "steps": [
+    "قف ممسكًا الوزن أمام الفخذ",
+    "ارفع الذراعين أمامًا حتى مستوى الكتف",
+    "انزل ببطء"
+   ],
+   "mistakes": [
+    "تأرجح الجذع",
+    "الرفع أعلى من الكتف"
+   ]
+  },
+  "fly": {
+   "title": "حركة فتح وضم",
+   "steps": [
+    "ذراعاك مفتوحتان بكوع مثني قليلًا",
+    "اجمع الذراعين فوق الصدر في قوس كأنك تحتضن شجرة",
+    "افتح ببطء حتى تشعر بشد الصدر"
+   ],
+   "mistakes": [
+    "فرد الكوع بالكامل",
+    "النزول لأسفل من اللازم",
+    "وزن ثقيل جدًا"
+   ]
+  },
+  "kick": {
+   "title": "كيك باك",
+   "steps": [
+    "ميل للأمام وثبّت الكوع بجانب الجسم",
+    "افرد الساعد للخلف حتى فرد الذراع كاملًا",
+    "ارجع ببطء"
+   ],
+   "mistakes": [
+    "تحريك العضد",
+    "تأرجح الجذع"
+   ]
+  },
+  "crunch": {
+   "title": "حركة كرانش",
+   "steps": [
+    "استلق وثنِ الركبتين وشد البطن",
+    "ارفع الكتفين عن الأرض بتقصير البطن مع زفير",
+    "انزل ببطء دون سحب الرقبة"
+   ],
+   "mistakes": [
+    "سحب الرأس بالأيدي",
+    "رفع الجذع كله",
+    "سرعة زائدة"
+   ]
+  },
+  "legraise": {
+   "title": "رفع الأرجل",
+   "steps": [
+    "استلق وثبّت أسفل الظهر على الأرض",
+    "ارفع الساقين مفرودتين حتى 90°",
+    "انزل ببطء دون لمس الأرض"
+   ],
+   "mistakes": [
+    "تقوّس أسفل الظهر",
+    "الاعتماد على الزخم"
+   ]
+  },
+  "plank": {
+   "title": "ثبات (بلانك)",
+   "steps": [
+    "ارتكز على الساعدين وأطراف القدم",
+    "اشدد البطن والأرداف وحافظ على خط مستقيم",
+    "تنفّس بانتظام واثبت 20–60 ثانية"
+   ],
+   "mistakes": [
+    "هبوط الورك",
+    "رفع الورك عاليًا",
+    "حبس النفس"
+   ]
+  },
+  "bridge": {
+   "title": "رفع الورك",
+   "steps": [
+    "استلق وثنِ الركبتين وقدماك على الأرض",
+    "ارفع الورك بعصر الأرداف حتى خط مستقيم من الكتف للركبة",
+    "انزل ببطء"
+   ],
+   "mistakes": [
+    "تقوّس أسفل الظهر",
+    "الدفع بالأصابع بدل الكعب"
+   ]
+  },
+  "legext": {
+   "title": "فرد الركبة",
+   "steps": [
+    "اجلس وظهرك على المسند",
+    "افرد الركبتين حتى النهاية واعصر الفخذ الأمامي",
+    "انزل ببطء"
+   ],
+   "mistakes": [
+    "رفع الأرداف عن المقعد",
+    "وزن زائد يسبب ارتدادًا"
+   ]
+  },
+  "legcurl": {
+   "title": "ثني الركبة",
+   "steps": [
+    "ثبّت الورك على الجهاز أو الأرض",
+    "اثنِ الركبتين وقرّب الكعبين من الأرداف",
+    "انزل ببطء"
+   ],
+   "mistakes": [
+    "رفع الورك",
+    "سرعة بدون تحكم"
+   ]
+  },
+  "calf": {
+   "title": "رفع السمانة",
+   "steps": [
+    "قف على أرض ثابتة أو حافة",
+    "ارتفع على أطراف الأصابع لأقصى مدى وتوقف ثانية",
+    "انزل ببطء لأقصى مدى"
+   ],
+   "mistakes": [
+    "حركة قصيرة",
+    "الارتداد السريع"
+   ]
+  },
+  "jack": {
+   "title": "جامبينج جاكس",
+   "steps": [
+    "قف وقدماك معًا وذراعاك بجانبك",
+    "اقفز وافتح الساقين وارفع الذراعين فوق الرأس",
+    "عد للوضع الأول بإيقاع ثابت"
+   ],
+   "mistakes": [
+    "هبوط قوي على الكعب",
+    "انحناء الظهر"
+   ]
+  },
+  "run": {
+   "title": "جري / رفع الركبة",
+   "steps": [
+    "قف بوضع مستقيم والذراعان بزاوية 90°",
+    "ارفع الركبة بالتبادل بإيقاع سريع",
+    "تنفّس بانتظام واهبط على مقدمة القدم"
+   ],
+   "mistakes": [
+    "هبوط ثقيل على الكعب",
+    "ميل الجذع للخلف"
+   ]
+  },
+  "climber": {
+   "title": "تسلق / بيربي",
+   "steps": [
+    "وضع الضغط: يداك أسفل الكتفين",
+    "اسحب الركبة نحو الصدر بالتبادل بسرعة",
+    "حافظ على ثبات الورك"
+   ],
+   "mistakes": [
+    "رفع الورك",
+    "ثني الذراعين"
+   ]
+  },
+  "fold": {
+   "title": "تمدد / انحناء",
+   "steps": [
+    "قف بثبات وقدماك بعرض الورك",
+    "انحنِ من الورك ببطء مع إرخاء الذراعين نحو الأرض",
+    "ابقَ 20–30 ثانية مع تنفس عميق ثم ارجع ببطء"
+   ],
+   "mistakes": [
+    "ثني الظهر بدل الورك",
+    "الحركة المفاجئة أو الارتداد"
+   ]
+  },
+  "reach": {
+   "title": "تمدد / وصول",
+   "steps": [
+    "قف أو اجلس بجذع مستقيم",
+    "ارفع الذراعين ببطء حتى أقصى مدى مريح",
+    "ابقَ ثانيتين مع تنفس منتظم ثم ارجع"
+   ],
+   "mistakes": [
+    "رفع الكتفين نحو الأذن",
+    "تقوّس أسفل الظهر"
+   ]
+  },
+  "balance": {
+   "title": "توازن",
+   "steps": [
+    "قف بثبات على رجل واحدة وثبّت نظرك على نقطة",
+    "ارفع الرجل الأخرى مع شد البطن",
+    "ابقَ 20–30 ثانية ثم بدّل الرجل"
+   ],
+   "mistakes": [
+    "الميل للجانب",
+    "حبس النفس"
+   ]
+  },
+  "neck": {
+   "title": "الرقبة",
+   "steps": [
+    "اجلس أو قف بظهر مستقيم",
+    "حرّك الرقبة بتحكم أو قاوم بيدك/المطاطة",
+    "ارجع ببطء دون ألم"
+   ],
+   "mistakes": [
+    "حركة سريعة أو عنيفة",
+    "استخدام مقاومة زائدة"
+   ]
+  },
+  "hyper": {
+   "title": "تمديد الظهر",
+   "steps": [
+    "استلقِ أو ثبّت جسمك على الجهاز وجسمك مستقيم",
+    "ارفع الصدر والرجلين بعصر أسفل الظهر والأرداف",
+    "انزل ببطء بتحكم"
+   ],
+   "mistakes": [
+    "الرفع بزخم",
+    "فرط التمديد للخلف",
+    "حبس النفس"
+   ]
+  },
+  "deadbug": {
+   "title": "ثبات الجذع (ديد باج)",
+   "steps": [
+    "استلقِ وارفع الذراعين والركبتين بزاوية 90°",
+    "مدّ ذراعًا ورجلًا من الجهتين المتقابلتين ببطء",
+    "ارجع وبدّل مع تثبيت أسفل الظهر على الأرض"
+   ],
+   "mistakes": [
+    "ارتفاع أسفل الظهر عن الأرض",
+    "سرعة زائدة"
+   ]
+  },
+  "carry": {
+   "title": "حمل ومشي",
+   "steps": [
+    "امسك الأوزان بجانب جسمك وكتفاك للخلف",
+    "امشِ بخطوات ثابتة مع شد البطن",
+    "حافظ على الجذع مستقيمًا طوال المسافة"
+   ],
+   "mistakes": [
+    "ميل الجذع للجانب",
+    "رفع الكتفين"
+   ]
+  },
+  "swing": {
+   "title": "سوينج (ورك)",
+   "steps": [
+    "قف بقدمين أعرض من الكتفين وأمسك الوزن بذراعين مفرودتين",
+    "ادفع الورك للأمام بقوة ليرتفع الوزن حتى الصدر",
+    "دع الوزن يرجع بين الرجلين مع دفع الورك للخلف"
+   ],
+   "mistakes": [
+    "رفع الوزن بالذراعين",
+    "تقوّس الظهر",
+    "سكوات بدل مفصلة الورك"
+   ]
+  },
+  "clean": {
+   "title": "حركة قوة شاملة",
+   "steps": [
+    "ابدأ بوضع قرفصاء خفيف والوزن قريب منك وظهرك مستقيم",
+    "انفجر بالورك والركبتين لرفع الوزن",
+    "استقبل الوزن واثبت ثم ارجع بتحكم"
+   ],
+   "mistakes": [
+    "سحب الوزن بالذراعين مبكرًا",
+    "ظهر مقوّس",
+    "وزن أثقل من المهارة"
+   ]
+  }
+ },
+ "exercises": [
+  {
+   "name": "بنش برس بار",
+   "en": "Barbell Bench Press",
+   "equipment": "bar",
+   "pattern": "press",
+   "primary": "chest",
+   "secondary": [
+    "triceps",
+    "shoulders"
+   ],
+   "level": 2
+  },
+  {
+   "name": "بنش برس دمبل",
+   "en": "Dumbbell Bench Press",
+   "equipment": "db",
+   "pattern": "press",
+   "primary": "chest",
+   "secondary": [
+    "triceps",
+    "shoulders"
+   ],
+   "level": 1
+  },
+  {
+   "name": "بنش مائل دمبل",
+   "en": "Incline Dumbbell Press",
+   "equipment": "db",
+   "pattern": "press",
+   "primary": "chest",
+   "secondary": [
+    "shoulders",
+    "triceps"
+   ],
+   "level": 1
+  },
+  {
+   "name": "بنش مائل بار",
+   "en": "Incline Barbell Press",
+   "equipment": "bar",
+   "pattern": "press",
+   "primary": "chest",
+   "secondary": [
+    "shoulders",
+    "triceps"
+   ],
+   "level": 2
+  },
+  {
+   "name": "ضغط صدر آلة",
+   "en": "Chest Press Machine",
+   "equipment": "chestm",
+   "pattern": "press",
+   "primary": "chest",
+   "secondary": [
+    "triceps",
+    "shoulders"
+   ],
+   "level": 1
+  },
+  {
+   "name": "ضغط سميث",
+   "en": "Smith Machine Bench Press",
+   "equipment": "smith",
+   "pattern": "press",
+   "primary": "chest",
+   "secondary": [
+    "triceps",
+    "shoulders"
+   ],
+   "level": 1
+  },
+  {
+   "name": "بنش سفلي بار",
+   "en": "Decline Barbell Press",
+   "equipment": "bar",
+   "pattern": "press",
+   "primary": "chest",
+   "secondary": [
+    "triceps"
+   ],
+   "level": 3
+  },
+  {
+   "name": "تجميع كابل",
+   "en": "Cable Fly",
+   "equipment": "cable",
+   "pattern": "fly",
+   "primary": "chest",
+   "secondary": [
+    "shoulders"
+   ],
+   "level": 2
+  },
+  {
+   "name": "فلاي دمبل",
+   "en": "Dumbbell Fly",
+   "equipment": "db",
+   "pattern": "fly",
+   "primary": "chest",
+   "secondary": [
+    "shoulders"
+   ],
+   "level": 2
+  },
+  {
+   "name": "بيك ديك",
+   "en": "Pec Deck",
+   "equipment": "pec",
+   "pattern": "fly",
+   "primary": "chest",
+   "secondary": [
+    "shoulders"
+   ],
+   "level": 1
+  },
+  {
+   "name": "ضغط (Push-up)",
+   "en": "Push-up",
+   "equipment": "none",
+   "pattern": "pushup",
+   "primary": "chest",
+   "secondary": [
+    "triceps",
+    "shoulders"
+   ],
+   "level": 1
+  },
+  {
+   "name": "ضغط مائل (يدين مرتفعتين)",
+   "en": "Incline Push-up",
+   "equipment": "none",
+   "pattern": "pushup",
+   "primary": "chest",
+   "secondary": [
+    "triceps"
+   ],
+   "level": 1
+  },
+  {
+   "name": "ضغط بأرجل مرتفعة",
+   "en": "Decline Push-up",
+   "equipment": "none",
+   "pattern": "pushup",
+   "primary": "chest",
+   "secondary": [
+    "shoulders",
+    "triceps"
+   ],
+   "level": 2
+  },
+  {
+   "name": "ضغط أكتاف دمبل",
+   "en": "Dumbbell Shoulder Press",
+   "equipment": "db",
+   "pattern": "ohp",
+   "primary": "shoulders",
+   "secondary": [
+    "triceps"
+   ],
+   "level": 1
+  },
+  {
+   "name": "ضغط أكتاف بار",
+   "en": "Barbell Overhead Press",
+   "equipment": "bar",
+   "pattern": "ohp",
+   "primary": "shoulders",
+   "secondary": [
+    "triceps"
+   ],
+   "level": 2
+  },
+  {
+   "name": "أرنولد برس",
+   "en": "Arnold Press",
+   "equipment": "db",
+   "pattern": "ohp",
+   "primary": "shoulders",
+   "secondary": [
+    "triceps"
+   ],
+   "level": 2
+  },
+  {
+   "name": "ضغط أكتاف آلة",
+   "en": "Shoulder Press Machine",
+   "equipment": "shm",
+   "pattern": "ohp",
+   "primary": "shoulders",
+   "secondary": [
+    "triceps"
+   ],
+   "level": 1
+  },
+  {
+   "name": "رفرفة جانبي دمبل",
+   "en": "Dumbbell Lateral Raise",
+   "equipment": "db",
+   "pattern": "lat",
+   "primary": "shoulders",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "رفرفة جانبي كابل",
+   "en": "Cable Lateral Raise",
+   "equipment": "cable",
+   "pattern": "lat",
+   "primary": "shoulders",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "رفرفة أمامي",
+   "en": "Front Raise",
+   "equipment": "db",
+   "pattern": "front",
+   "primary": "shoulders",
+   "secondary": [
+    "chest"
+   ],
+   "level": 1
+  },
+  {
+   "name": "رفرفة خلفية",
+   "en": "Rear Delt Raise",
+   "equipment": "db",
+   "pattern": "lat",
+   "primary": "shoulders",
+   "secondary": [
+    "back"
+   ],
+   "level": 2
+  },
+  {
+   "name": "فيس بول",
+   "en": "Face Pull",
+   "equipment": "cable",
+   "pattern": "pull",
+   "primary": "shoulders",
+   "secondary": [
+    "back"
+   ],
+   "level": 2
+  },
+  {
+   "name": "بايك بوش أب",
+   "en": "Pike Push-up",
+   "equipment": "none",
+   "pattern": "ohp",
+   "primary": "shoulders",
+   "secondary": [
+    "triceps"
+   ],
+   "level": 2
+  },
+  {
+   "name": "ديدلفت",
+   "en": "Deadlift",
+   "equipment": "bar",
+   "pattern": "hinge",
+   "primary": "back",
+   "secondary": [
+    "hams",
+    "glutes",
+    "forearms"
+   ],
+   "level": 3
+  },
+  {
+   "name": "سحب علوي",
+   "en": "Lat Pulldown",
+   "equipment": "lat",
+   "pattern": "pull",
+   "primary": "back",
+   "secondary": [
+    "biceps"
+   ],
+   "level": 1
+  },
+  {
+   "name": "عقلة",
+   "en": "Pull-up",
+   "equipment": "pullbar",
+   "pattern": "pull",
+   "primary": "back",
+   "secondary": [
+    "biceps",
+    "forearms"
+   ],
+   "level": 3
+  },
+  {
+   "name": "عقلة بقبضة عكسية",
+   "en": "Chin-up",
+   "equipment": "pullbar",
+   "pattern": "pull",
+   "primary": "back",
+   "secondary": [
+    "biceps"
+   ],
+   "level": 3
+  },
+  {
+   "name": "تجديف بار",
+   "en": "Barbell Row",
+   "equipment": "bar",
+   "pattern": "row",
+   "primary": "back",
+   "secondary": [
+    "biceps",
+    "forearms"
+   ],
+   "level": 2
+  },
+  {
+   "name": "تجديف دمبل",
+   "en": "Dumbbell Row",
+   "equipment": "db",
+   "pattern": "row",
+   "primary": "back",
+   "secondary": [
+    "biceps"
+   ],
+   "level": 1
+  },
+  {
+   "name": "تجديف كابل جالس",
+   "en": "Seated Cable Row",
+   "equipment": "cable",
+   "pattern": "row",
+   "primary": "back",
+   "secondary": [
+    "biceps"
+   ],
+   "level": 1
+  },
+  {
+   "name": "تجديف آلة",
+   "en": "Row Machine",
+   "equipment": "rowm",
+   "pattern": "row",
+   "primary": "back",
+   "secondary": [
+    "biceps"
+   ],
+   "level": 1
+  },
+  {
+   "name": "تجديف مقلوب تحت طاولة",
+   "en": "Inverted Row",
+   "equipment": "none",
+   "pattern": "row",
+   "primary": "back",
+   "secondary": [
+    "biceps"
+   ],
+   "level": 2
+  },
+  {
+   "name": "سحب بذراع مستقيمة",
+   "en": "Straight-Arm Pulldown",
+   "equipment": "cable",
+   "pattern": "pull",
+   "primary": "back",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "باي بار",
+   "en": "Barbell Curl",
+   "equipment": "bar",
+   "pattern": "curl",
+   "primary": "biceps",
+   "secondary": [
+    "forearms"
+   ],
+   "level": 1
+  },
+  {
+   "name": "باي دمبل",
+   "en": "Dumbbell Curl",
+   "equipment": "db",
+   "pattern": "curl",
+   "primary": "biceps",
+   "secondary": [
+    "forearms"
+   ],
+   "level": 1
+  },
+  {
+   "name": "هامر كيرل",
+   "en": "Hammer Curl",
+   "equipment": "db",
+   "pattern": "curl",
+   "primary": "biceps",
+   "secondary": [
+    "forearms"
+   ],
+   "level": 1
+  },
+  {
+   "name": "سكوت بيتشر",
+   "en": "Preacher Curl",
+   "equipment": "ez",
+   "pattern": "curl",
+   "primary": "biceps",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "باي كابل",
+   "en": "Cable Curl",
+   "equipment": "cable",
+   "pattern": "curl",
+   "primary": "biceps",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "كيرل مائل",
+   "en": "Incline Dumbbell Curl",
+   "equipment": "db",
+   "pattern": "curl",
+   "primary": "biceps",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "كيرل تركيز",
+   "en": "Concentration Curl",
+   "equipment": "db",
+   "pattern": "curl",
+   "primary": "biceps",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "باي بمنشفة (مقاومة ذاتية)",
+   "en": "Towel Curl",
+   "equipment": "none",
+   "pattern": "curl",
+   "primary": "biceps",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "ترايسبس بوش داون",
+   "en": "Triceps Pushdown",
+   "equipment": "cable",
+   "pattern": "tri",
+   "primary": "triceps",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "بوش داون بالحبل",
+   "en": "Rope Pushdown",
+   "equipment": "cable",
+   "pattern": "tri",
+   "primary": "triceps",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "فرنش برس",
+   "en": "Skull Crusher",
+   "equipment": "ez",
+   "pattern": "triover",
+   "primary": "triceps",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "ترايسبس خلف الرأس دمبل",
+   "en": "Overhead Dumbbell Extension",
+   "equipment": "db",
+   "pattern": "triover",
+   "primary": "triceps",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "ترايسبس خلف الرأس كابل",
+   "en": "Overhead Cable Extension",
+   "equipment": "cable",
+   "pattern": "triover",
+   "primary": "triceps",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "كيك باك",
+   "en": "Dumbbell Kickback",
+   "equipment": "db",
+   "pattern": "kick",
+   "primary": "triceps",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "ضغط بار ضيق",
+   "en": "Close-Grip Bench Press",
+   "equipment": "bar",
+   "pattern": "press",
+   "primary": "triceps",
+   "secondary": [
+    "chest",
+    "shoulders"
+   ],
+   "level": 2
+  },
+  {
+   "name": "ديبس متوازي",
+   "en": "Parallel Bar Dips",
+   "equipment": "dip",
+   "pattern": "tri",
+   "primary": "triceps",
+   "secondary": [
+    "chest",
+    "shoulders"
+   ],
+   "level": 3
+  },
+  {
+   "name": "ديبس على كرسي",
+   "en": "Bench Dips",
+   "equipment": "none",
+   "pattern": "tri",
+   "primary": "triceps",
+   "secondary": [
+    "shoulders"
+   ],
+   "level": 1
+  },
+  {
+   "name": "ضغط دايموند",
+   "en": "Diamond Push-up",
+   "equipment": "none",
+   "pattern": "pushup",
+   "primary": "triceps",
+   "secondary": [
+    "chest"
+   ],
+   "level": 2
+  },
+  {
+   "name": "كيرل رسغ",
+   "en": "Wrist Curl",
+   "equipment": "db",
+   "pattern": "curl",
+   "primary": "forearms",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "كيرل عكسي",
+   "en": "Reverse Curl",
+   "equipment": "ez",
+   "pattern": "curl",
+   "primary": "forearms",
+   "secondary": [
+    "biceps"
+   ],
+   "level": 2
+  },
+  {
+   "name": "كرانش",
+   "en": "Crunch",
+   "equipment": "none",
+   "pattern": "crunch",
+   "primary": "abs",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "كرانش كابل",
+   "en": "Cable Crunch",
+   "equipment": "cable",
+   "pattern": "crunch",
+   "primary": "abs",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "رفع أرجل",
+   "en": "Lying Leg Raise",
+   "equipment": "none",
+   "pattern": "legraise",
+   "primary": "abs",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "رفع أرجل معلق",
+   "en": "Hanging Leg Raise",
+   "equipment": "pullbar",
+   "pattern": "legraise",
+   "primary": "abs",
+   "secondary": [
+    "forearms"
+   ],
+   "level": 3
+  },
+  {
+   "name": "بلانك",
+   "en": "Plank",
+   "equipment": "none",
+   "pattern": "plank",
+   "primary": "abs",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "بلانك جانبي",
+   "en": "Side Plank",
+   "equipment": "none",
+   "pattern": "plank",
+   "primary": "abs",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "ماونتن كلايمبرز",
+   "en": "Mountain Climbers",
+   "equipment": "none",
+   "pattern": "climber",
+   "primary": "abs",
+   "secondary": [
+    "shoulders"
+   ],
+   "level": 1
+  },
+  {
+   "name": "دراجة هوائية (كرانش)",
+   "en": "Bicycle Crunch",
+   "equipment": "none",
+   "pattern": "crunch",
+   "primary": "abs",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "ريفرس كرانش",
+   "en": "Reverse Crunch",
+   "equipment": "none",
+   "pattern": "crunch",
+   "primary": "abs",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "V-ups",
+   "en": "V-ups",
+   "equipment": "none",
+   "pattern": "legraise",
+   "primary": "abs",
+   "secondary": [],
+   "level": 3
+  },
+  {
+   "name": "عجلة البطن",
+   "en": "Ab Wheel Rollout",
+   "equipment": "wheel",
+   "pattern": "plank",
+   "primary": "abs",
+   "secondary": [
+    "shoulders"
+   ],
+   "level": 3
+  },
+  {
+   "name": "روسيان تويست",
+   "en": "Russian Twist",
+   "equipment": "none",
+   "pattern": "crunch",
+   "primary": "abs",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "هولو هولد",
+   "en": "Hollow Hold",
+   "equipment": "none",
+   "pattern": "plank",
+   "primary": "abs",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "سكوات بار",
+   "en": "Barbell Back Squat",
+   "equipment": "bar",
+   "pattern": "squat",
+   "primary": "quads",
+   "secondary": [
+    "glutes",
+    "hams"
+   ],
+   "level": 2
+  },
+  {
+   "name": "سكوات أمامي",
+   "en": "Barbell Front Squat",
+   "equipment": "bar",
+   "pattern": "squat",
+   "primary": "quads",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 3
+  },
+  {
+   "name": "سكوات سميث",
+   "en": "Smith Machine Squat",
+   "equipment": "smith",
+   "pattern": "squat",
+   "primary": "quads",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 1
+  },
+  {
+   "name": "ليج برس",
+   "en": "Leg Press",
+   "equipment": "legp",
+   "pattern": "squat",
+   "primary": "quads",
+   "secondary": [
+    "glutes",
+    "hams"
+   ],
+   "level": 1
+  },
+  {
+   "name": "هاك سكوات",
+   "en": "Hack Squat",
+   "equipment": "hack",
+   "pattern": "squat",
+   "primary": "quads",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 2
+  },
+  {
+   "name": "جوبلت سكوات",
+   "en": "Goblet Squat",
+   "equipment": "db",
+   "pattern": "squat",
+   "primary": "quads",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 1
+  },
+  {
+   "name": "سكوات بلغاري",
+   "en": "Bulgarian Split Squat",
+   "equipment": "db",
+   "pattern": "lunge",
+   "primary": "quads",
+   "secondary": [
+    "glutes",
+    "hams"
+   ],
+   "level": 3
+  },
+  {
+   "name": "لانجز دمبل",
+   "en": "Dumbbell Lunge",
+   "equipment": "db",
+   "pattern": "lunge",
+   "primary": "quads",
+   "secondary": [
+    "glutes",
+    "hams"
+   ],
+   "level": 2
+  },
+  {
+   "name": "لانجز وزن الجسم",
+   "en": "Bodyweight Lunge",
+   "equipment": "none",
+   "pattern": "lunge",
+   "primary": "quads",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 1
+  },
+  {
+   "name": "ستيب أب",
+   "en": "Step-up",
+   "equipment": "db",
+   "pattern": "lunge",
+   "primary": "quads",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 1
+  },
+  {
+   "name": "ليج اكستنشن",
+   "en": "Leg Extension",
+   "equipment": "legx",
+   "pattern": "legext",
+   "primary": "quads",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "سكوات وزن الجسم",
+   "en": "Bodyweight Squat",
+   "equipment": "none",
+   "pattern": "squat",
+   "primary": "quads",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 1
+  },
+  {
+   "name": "سكوات بالقفز",
+   "en": "Jump Squat",
+   "equipment": "none",
+   "pattern": "squat",
+   "primary": "quads",
+   "secondary": [
+    "glutes",
+    "calves"
+   ],
+   "level": 2
+  },
+  {
+   "name": "وول سيت",
+   "en": "Wall Sit",
+   "equipment": "none",
+   "pattern": "squat",
+   "primary": "quads",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 1
+  },
+  {
+   "name": "رومانيان ديدلفت",
+   "en": "Romanian Deadlift",
+   "equipment": "bar",
+   "pattern": "hinge",
+   "primary": "hams",
+   "secondary": [
+    "glutes",
+    "back"
+   ],
+   "level": 2
+  },
+  {
+   "name": "رومانيان دمبل",
+   "en": "Dumbbell Romanian Deadlift",
+   "equipment": "db",
+   "pattern": "hinge",
+   "primary": "hams",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 1
+  },
+  {
+   "name": "ليج كيرل راقد",
+   "en": "Lying Leg Curl",
+   "equipment": "legc",
+   "pattern": "legcurl",
+   "primary": "hams",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "ليج كيرل جالس",
+   "en": "Seated Leg Curl",
+   "equipment": "legc",
+   "pattern": "legcurl",
+   "primary": "hams",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "جود مورنينج",
+   "en": "Good Morning",
+   "equipment": "bar",
+   "pattern": "hinge",
+   "primary": "hams",
+   "secondary": [
+    "glutes",
+    "back"
+   ],
+   "level": 3
+  },
+  {
+   "name": "نوردك كيرل",
+   "en": "Nordic Hamstring Curl",
+   "equipment": "none",
+   "pattern": "legcurl",
+   "primary": "hams",
+   "secondary": [],
+   "level": 3
+  },
+  {
+   "name": "ديدلفت ساق مفرودة",
+   "en": "Stiff-Leg Dumbbell Deadlift",
+   "equipment": "db",
+   "pattern": "hinge",
+   "primary": "hams",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 2
+  },
+  {
+   "name": "هيب ثراست",
+   "en": "Hip Thrust",
+   "equipment": "bar",
+   "pattern": "bridge",
+   "primary": "glutes",
+   "secondary": [
+    "hams"
+   ],
+   "level": 2
+  },
+  {
+   "name": "جلوت بريدج",
+   "en": "Glute Bridge",
+   "equipment": "none",
+   "pattern": "bridge",
+   "primary": "glutes",
+   "secondary": [
+    "hams"
+   ],
+   "level": 1
+  },
+  {
+   "name": "جلوت بريدج بدمبل",
+   "en": "Dumbbell Glute Bridge",
+   "equipment": "db",
+   "pattern": "bridge",
+   "primary": "glutes",
+   "secondary": [
+    "hams"
+   ],
+   "level": 1
+  },
+  {
+   "name": "سومو ديدلفت",
+   "en": "Sumo Deadlift",
+   "equipment": "bar",
+   "pattern": "hinge",
+   "primary": "glutes",
+   "secondary": [
+    "quads",
+    "hams"
+   ],
+   "level": 2
+  },
+  {
+   "name": "رفع سمانة واقف",
+   "en": "Standing Calf Raise",
+   "equipment": "calfm",
+   "pattern": "calf",
+   "primary": "calves",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "رفع سمانة جالس",
+   "en": "Seated Calf Raise",
+   "equipment": "calfm",
+   "pattern": "calf",
+   "primary": "calves",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "رفع سمانة دمبل",
+   "en": "Dumbbell Calf Raise",
+   "equipment": "db",
+   "pattern": "calf",
+   "primary": "calves",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "رفع سمانة وزن الجسم",
+   "en": "Bodyweight Calf Raise",
+   "equipment": "none",
+   "pattern": "calf",
+   "primary": "calves",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "رفع سمانة ليج برس",
+   "en": "Leg Press Calf Raise",
+   "equipment": "legp",
+   "pattern": "calf",
+   "primary": "calves",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "جري في المكان",
+   "en": "Jogging in Place",
+   "equipment": "none",
+   "pattern": "run",
+   "primary": "full",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "جامبينج جاكس",
+   "en": "Jumping Jacks",
+   "equipment": "none",
+   "pattern": "jack",
+   "primary": "full",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "هاي نيز",
+   "en": "High Knees",
+   "equipment": "none",
+   "pattern": "run",
+   "primary": "full",
+   "secondary": [
+    "abs"
+   ],
+   "level": 1
+  },
+  {
+   "name": "بيربي",
+   "en": "Burpee",
+   "equipment": "none",
+   "pattern": "climber",
+   "primary": "full",
+   "secondary": [
+    "chest",
+    "quads"
+   ],
+   "level": 2
+  },
+  {
+   "name": "نط الحبل",
+   "en": "Jump Rope",
+   "equipment": "rope",
+   "pattern": "run",
+   "primary": "full",
+   "secondary": [
+    "calves"
+   ],
+   "level": 1
+  },
+  {
+   "name": "جري على السير",
+   "en": "Treadmill Run",
+   "equipment": "tread",
+   "pattern": "run",
+   "primary": "full",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "دراجة ثابتة",
+   "en": "Stationary Bike",
+   "equipment": "bike",
+   "pattern": "run",
+   "primary": "full",
+   "secondary": [
+    "quads"
+   ],
+   "level": 1
+  },
+  {
+   "name": "إليبتيكال",
+   "en": "Elliptical",
+   "equipment": "ellip",
+   "pattern": "run",
+   "primary": "full",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "سكوات زيرشر",
+   "en": "Zercher Squat",
+   "equipment": "bar",
+   "pattern": "squat",
+   "primary": "quads",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 3
+  },
+  {
+   "name": "سكوات على صندوق",
+   "en": "Box Squat",
+   "equipment": "bar",
+   "pattern": "squat",
+   "primary": "quads",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 2
+  },
+  {
+   "name": "سكوات بتوقف",
+   "en": "Pause Squat",
+   "equipment": "bar",
+   "pattern": "squat",
+   "primary": "quads",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 3
+  },
+  {
+   "name": "سكوات فوق الرأس",
+   "en": "Overhead Squat",
+   "equipment": "bar",
+   "pattern": "squat",
+   "primary": "quads",
+   "secondary": [
+    "shoulders",
+    "abs"
+   ],
+   "level": 3
+  },
+  {
+   "name": "سكوات بالدمبل",
+   "en": "Dumbbell Squat",
+   "equipment": "db",
+   "pattern": "squat",
+   "primary": "quads",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 1
+  },
+  {
+   "name": "سكوات سومو دمبل",
+   "en": "Dumbbell Sumo Squat",
+   "equipment": "db",
+   "pattern": "squat",
+   "primary": "quads",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 1
+  },
+  {
+   "name": "جوبلت سكوات كيتل بيل",
+   "en": "Kettlebell Goblet Squat",
+   "equipment": "kb",
+   "pattern": "squat",
+   "primary": "quads",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 1
+  },
+  {
+   "name": "سكوات لاندماين",
+   "en": "Landmine Squat",
+   "equipment": "bar",
+   "pattern": "squat",
+   "primary": "quads",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 2
+  },
+  {
+   "name": "سكوات بالحزام",
+   "en": "Belt Squat",
+   "equipment": "plate",
+   "pattern": "squat",
+   "primary": "quads",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 2
+  },
+  {
+   "name": "سيسي سكوات",
+   "en": "Sissy Squat",
+   "equipment": "none",
+   "pattern": "squat",
+   "primary": "quads",
+   "secondary": [],
+   "level": 3
+  },
+  {
+   "name": "بيستول سكوات",
+   "en": "Pistol Squat",
+   "equipment": "none",
+   "pattern": "squat",
+   "primary": "quads",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 3
+  },
+  {
+   "name": "كوساك سكوات",
+   "en": "Cossack Squat",
+   "equipment": "none",
+   "pattern": "squat",
+   "primary": "quads",
+   "secondary": [
+    "glutes",
+    "hams"
+   ],
+   "level": 2
+  },
+  {
+   "name": "سكوات إسباني",
+   "en": "Spanish Squat",
+   "equipment": "band",
+   "pattern": "squat",
+   "primary": "quads",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "سكوات سومو وزن الجسم",
+   "en": "Bodyweight Sumo Squat",
+   "equipment": "none",
+   "pattern": "squat",
+   "primary": "quads",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 1
+  },
+  {
+   "name": "سكوات برفع الكعبين",
+   "en": "Heel-Elevated Squat",
+   "equipment": "db",
+   "pattern": "squat",
+   "primary": "quads",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "ليج برس برجل واحدة",
+   "en": "Single-Leg Press",
+   "equipment": "legp",
+   "pattern": "squat",
+   "primary": "quads",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 2
+  },
+  {
+   "name": "هاك سكوات عكسي",
+   "en": "Reverse Hack Squat",
+   "equipment": "hack",
+   "pattern": "squat",
+   "primary": "quads",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 2
+  },
+  {
+   "name": "لانجز بالمشي",
+   "en": "Walking Lunge",
+   "equipment": "db",
+   "pattern": "lunge",
+   "primary": "quads",
+   "secondary": [
+    "glutes",
+    "hams"
+   ],
+   "level": 2
+  },
+  {
+   "name": "لانجز خلفي",
+   "en": "Reverse Lunge",
+   "equipment": "db",
+   "pattern": "lunge",
+   "primary": "quads",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 1
+  },
+  {
+   "name": "لانجز بالبار",
+   "en": "Barbell Lunge",
+   "equipment": "bar",
+   "pattern": "lunge",
+   "primary": "quads",
+   "secondary": [
+    "glutes",
+    "hams"
+   ],
+   "level": 2
+  },
+  {
+   "name": "لانجز جانبي",
+   "en": "Lateral Lunge",
+   "equipment": "none",
+   "pattern": "lunge",
+   "primary": "quads",
+   "secondary": [
+    "glutes",
+    "hams"
+   ],
+   "level": 1
+  },
+  {
+   "name": "كورتسي لانجز",
+   "en": "Curtsy Lunge",
+   "equipment": "none",
+   "pattern": "lunge",
+   "primary": "quads",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 1
+  },
+  {
+   "name": "لانجز خلفي من ارتفاع",
+   "en": "Deficit Reverse Lunge",
+   "equipment": "db",
+   "pattern": "lunge",
+   "primary": "quads",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 3
+  },
+  {
+   "name": "لانجز سميث",
+   "en": "Smith Machine Lunge",
+   "equipment": "smith",
+   "pattern": "lunge",
+   "primary": "quads",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 2
+  },
+  {
+   "name": "صعود الصندوق",
+   "en": "Box Step-up",
+   "equipment": "box",
+   "pattern": "lunge",
+   "primary": "quads",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 1
+  },
+  {
+   "name": "صعود جانبي",
+   "en": "Lateral Step-up",
+   "equipment": "box",
+   "pattern": "lunge",
+   "primary": "quads",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 2
+  },
+  {
+   "name": "فخذ أمامي برجل واحدة",
+   "en": "Single-Leg Extension",
+   "equipment": "legx",
+   "pattern": "legext",
+   "primary": "quads",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "ليج اكستنشن بتوقف",
+   "en": "Leg Extension with Pause",
+   "equipment": "legx",
+   "pattern": "legext",
+   "primary": "quads",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "فرد الركبة بالمطاطة",
+   "en": "Terminal Knee Extension",
+   "equipment": "band",
+   "pattern": "legext",
+   "primary": "quads",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "سكوات بالمطاطة",
+   "en": "Banded Squat",
+   "equipment": "band",
+   "pattern": "squat",
+   "primary": "quads",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 1
+  },
+  {
+   "name": "ريفرس نوردك",
+   "en": "Reverse Nordic Curl",
+   "equipment": "none",
+   "pattern": "legext",
+   "primary": "quads",
+   "secondary": [],
+   "level": 3
+  },
+  {
+   "name": "لانجز بالقفز",
+   "en": "Jump Lunge",
+   "equipment": "none",
+   "pattern": "lunge",
+   "primary": "quads",
+   "secondary": [
+    "glutes",
+    "calves"
+   ],
+   "level": 2
+  },
+  {
+   "name": "قفز بضم الركبتين",
+   "en": "Tuck Jump",
+   "equipment": "none",
+   "pattern": "squat",
+   "primary": "quads",
+   "secondary": [
+    "glutes",
+    "calves"
+   ],
+   "level": 3
+  },
+  {
+   "name": "لانجز خلفي بالانزلاق",
+   "en": "Slider Reverse Lunge",
+   "equipment": "none",
+   "pattern": "lunge",
+   "primary": "quads",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 2
+  },
+  {
+   "name": "صعود دمبل عالي",
+   "en": "Dumbbell Step-up High",
+   "equipment": "box",
+   "pattern": "lunge",
+   "primary": "quads",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 2
+  },
+  {
+   "name": "ديدلفت ساق مفرودة بار",
+   "en": "Stiff-Leg Barbell Deadlift",
+   "equipment": "bar",
+   "pattern": "hinge",
+   "primary": "hams",
+   "secondary": [
+    "glutes",
+    "lowerback"
+   ],
+   "level": 2
+  },
+  {
+   "name": "رومانيان برجل واحدة",
+   "en": "Single-Leg Romanian Deadlift",
+   "equipment": "db",
+   "pattern": "hinge",
+   "primary": "hams",
+   "secondary": [
+    "glutes",
+    "abs"
+   ],
+   "level": 2
+  },
+  {
+   "name": "رومانيان كيتل بيل",
+   "en": "Kettlebell Romanian Deadlift",
+   "equipment": "kb",
+   "pattern": "hinge",
+   "primary": "hams",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 1
+  },
+  {
+   "name": "بول ثرو كابل",
+   "en": "Cable Pull-Through",
+   "equipment": "cable",
+   "pattern": "hinge",
+   "primary": "hams",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 1
+  },
+  {
+   "name": "جود مورنينج بالمطاطة",
+   "en": "Banded Good Morning",
+   "equipment": "band",
+   "pattern": "hinge",
+   "primary": "hams",
+   "secondary": [
+    "lowerback"
+   ],
+   "level": 1
+  },
+  {
+   "name": "جود مورنينج جالس",
+   "en": "Seated Good Morning",
+   "equipment": "bar",
+   "pattern": "hinge",
+   "primary": "hams",
+   "secondary": [
+    "lowerback"
+   ],
+   "level": 3
+  },
+  {
+   "name": "رومانيان تراب بار",
+   "en": "Trap Bar Romanian Deadlift",
+   "equipment": "trap",
+   "pattern": "hinge",
+   "primary": "hams",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 2
+  },
+  {
+   "name": "رومانيان سميث",
+   "en": "Smith Machine Romanian Deadlift",
+   "equipment": "smith",
+   "pattern": "hinge",
+   "primary": "hams",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 2
+  },
+  {
+   "name": "ليج كيرل واقف",
+   "en": "Standing Leg Curl",
+   "equipment": "legc",
+   "pattern": "legcurl",
+   "primary": "hams",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "ليج كيرل راقد برجل واحدة",
+   "en": "Single-Leg Lying Curl",
+   "equipment": "legc",
+   "pattern": "legcurl",
+   "primary": "hams",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "ليج كيرل بالدمبل",
+   "en": "Dumbbell Leg Curl",
+   "equipment": "db",
+   "pattern": "legcurl",
+   "primary": "hams",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "ليج كيرل بالكرة",
+   "en": "Stability Ball Leg Curl",
+   "equipment": "ball",
+   "pattern": "legcurl",
+   "primary": "hams",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 2
+  },
+  {
+   "name": "ليج كيرل بالانزلاق",
+   "en": "Slider Leg Curl",
+   "equipment": "none",
+   "pattern": "legcurl",
+   "primary": "hams",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 2
+  },
+  {
+   "name": "ليج كيرل كابل",
+   "en": "Cable Leg Curl",
+   "equipment": "cable",
+   "pattern": "legcurl",
+   "primary": "hams",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "جلوت هام ريز",
+   "en": "Glute-Ham Raise",
+   "equipment": "hypr",
+   "pattern": "legcurl",
+   "primary": "hams",
+   "secondary": [
+    "glutes",
+    "lowerback"
+   ],
+   "level": 3
+  },
+  {
+   "name": "هامسترنج ووك آوت",
+   "en": "Hamstring Walkout",
+   "equipment": "none",
+   "pattern": "legcurl",
+   "primary": "hams",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 2
+  },
+  {
+   "name": "بريدج هامسترنج برجل واحدة",
+   "en": "Single-Leg Hamstring Bridge",
+   "equipment": "none",
+   "pattern": "bridge",
+   "primary": "hams",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 2
+  },
+  {
+   "name": "بريدج هامسترنج بقدمين مرفوعتين",
+   "en": "Elevated Hamstring Bridge",
+   "equipment": "box",
+   "pattern": "bridge",
+   "primary": "hams",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 2
+  },
+  {
+   "name": "رومانيان من ارتفاع",
+   "en": "Deficit Romanian Deadlift",
+   "equipment": "bar",
+   "pattern": "hinge",
+   "primary": "hams",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 3
+  },
+  {
+   "name": "بلوك بول",
+   "en": "Block Pull",
+   "equipment": "bar",
+   "pattern": "hinge",
+   "primary": "hams",
+   "secondary": [
+    "back",
+    "glutes"
+   ],
+   "level": 3
+  },
+  {
+   "name": "ريفرس هايبر",
+   "en": "Reverse Hyperextension",
+   "equipment": "hypr",
+   "pattern": "hyper",
+   "primary": "hams",
+   "secondary": [
+    "glutes",
+    "lowerback"
+   ],
+   "level": 2
+  },
+  {
+   "name": "انزلاق الهامسترنج",
+   "en": "Hamstring Slides",
+   "equipment": "none",
+   "pattern": "legcurl",
+   "primary": "hams",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "كيتل بيل سوينج",
+   "en": "Kettlebell Swing",
+   "equipment": "kb",
+   "pattern": "swing",
+   "primary": "hams",
+   "secondary": [
+    "glutes",
+    "lowerback"
+   ],
+   "level": 2
+  },
+  {
+   "name": "سوينج دمبل",
+   "en": "Dumbbell Swing",
+   "equipment": "db",
+   "pattern": "swing",
+   "primary": "hams",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 1
+  },
+  {
+   "name": "بول ثرو بالمطاطة",
+   "en": "Band Pull-Through",
+   "equipment": "band",
+   "pattern": "hinge",
+   "primary": "hams",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 1
+  },
+  {
+   "name": "رفع سمانة دونكي",
+   "en": "Donkey Calf Raise",
+   "equipment": "calfm",
+   "pattern": "calf",
+   "primary": "calves",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "رفع سمانة سميث",
+   "en": "Smith Machine Calf Raise",
+   "equipment": "smith",
+   "pattern": "calf",
+   "primary": "calves",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "رفع سمانة برجل واحدة",
+   "en": "Single-Leg Calf Raise",
+   "equipment": "none",
+   "pattern": "calf",
+   "primary": "calves",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "رفع سمانة بالبار",
+   "en": "Barbell Calf Raise",
+   "equipment": "bar",
+   "pattern": "calf",
+   "primary": "calves",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "رفع سمانة جالس دمبل",
+   "en": "Seated Dumbbell Calf Raise",
+   "equipment": "db",
+   "pattern": "calf",
+   "primary": "calves",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "سمانة دمبل برجل واحدة",
+   "en": "Single-Leg Dumbbell Calf Raise",
+   "equipment": "db",
+   "pattern": "calf",
+   "primary": "calves",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "رفع الظنبوب",
+   "en": "Tibialis Raise",
+   "equipment": "none",
+   "pattern": "calf",
+   "primary": "calves",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "قفز السمانة",
+   "en": "Calf Jumps",
+   "equipment": "none",
+   "pattern": "calf",
+   "primary": "calves",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "رفع سمانة على السلم",
+   "en": "Stair Calf Raise",
+   "equipment": "stair",
+   "pattern": "calf",
+   "primary": "calves",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "رفع سمانة بالمطاطة",
+   "en": "Banded Calf Raise",
+   "equipment": "band",
+   "pattern": "calf",
+   "primary": "calves",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "مشي الفلاحين على الأصابع",
+   "en": "Farmer Walk on Toes",
+   "equipment": "db",
+   "pattern": "carry",
+   "primary": "calves",
+   "secondary": [
+    "forearms"
+   ],
+   "level": 2
+  },
+  {
+   "name": "سمانة ليج برس برجل واحدة",
+   "en": "Single-Leg Press Calf Raise",
+   "equipment": "legp",
+   "pattern": "calf",
+   "primary": "calves",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "سمانة هاك",
+   "en": "Hack Machine Calf Raise",
+   "equipment": "hack",
+   "pattern": "calf",
+   "primary": "calves",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "قفز بوجو",
+   "en": "Pogo Jumps",
+   "equipment": "none",
+   "pattern": "calf",
+   "primary": "calves",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "سمانة على لوح مائل",
+   "en": "Slant Board Calf Raise",
+   "equipment": "none",
+   "pattern": "calf",
+   "primary": "calves",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "جلوت بريدج بالبار",
+   "en": "Barbell Glute Bridge",
+   "equipment": "bar",
+   "pattern": "bridge",
+   "primary": "glutes",
+   "secondary": [
+    "hams"
+   ],
+   "level": 2
+  },
+  {
+   "name": "جلوت بريدج برجل واحدة",
+   "en": "Single-Leg Glute Bridge",
+   "equipment": "none",
+   "pattern": "bridge",
+   "primary": "glutes",
+   "secondary": [
+    "hams"
+   ],
+   "level": 2
+  },
+  {
+   "name": "هيب ثراست برجل واحدة",
+   "en": "Single-Leg Hip Thrust",
+   "equipment": "none",
+   "pattern": "bridge",
+   "primary": "glutes",
+   "secondary": [
+    "hams"
+   ],
+   "level": 2
+  },
+  {
+   "name": "هيب ثراست بالمطاطة",
+   "en": "Banded Hip Thrust",
+   "equipment": "band",
+   "pattern": "bridge",
+   "primary": "glutes",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "هيب ثراست سميث",
+   "en": "Smith Machine Hip Thrust",
+   "equipment": "smith",
+   "pattern": "bridge",
+   "primary": "glutes",
+   "secondary": [
+    "hams"
+   ],
+   "level": 2
+  },
+  {
+   "name": "هيب ثراست دمبل",
+   "en": "Dumbbell Hip Thrust",
+   "equipment": "db",
+   "pattern": "bridge",
+   "primary": "glutes",
+   "secondary": [
+    "hams"
+   ],
+   "level": 1
+  },
+  {
+   "name": "فروج بامب",
+   "en": "Frog Pump",
+   "equipment": "none",
+   "pattern": "bridge",
+   "primary": "glutes",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "ركلة خلفية كابل",
+   "en": "Cable Glute Kickback",
+   "equipment": "cable",
+   "pattern": "legcurl",
+   "primary": "glutes",
+   "secondary": [
+    "hams"
+   ],
+   "level": 1
+  },
+  {
+   "name": "ركلة الحمار",
+   "en": "Donkey Kick",
+   "equipment": "none",
+   "pattern": "legcurl",
+   "primary": "glutes",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "فاير هيدرانت",
+   "en": "Fire Hydrant",
+   "equipment": "none",
+   "pattern": "legcurl",
+   "primary": "glutes",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "مشي جانبي بالمطاطة",
+   "en": "Banded Lateral Walk",
+   "equipment": "band",
+   "pattern": "lunge",
+   "primary": "glutes",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "كلامشيل بالمطاطة",
+   "en": "Banded Clamshell",
+   "equipment": "band",
+   "pattern": "bridge",
+   "primary": "glutes",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "إبعاد الفخذ كابل",
+   "en": "Cable Hip Abduction",
+   "equipment": "cable",
+   "pattern": "legcurl",
+   "primary": "glutes",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "كورتسي سكوات دمبل",
+   "en": "Dumbbell Curtsy Squat",
+   "equipment": "db",
+   "pattern": "lunge",
+   "primary": "glutes",
+   "secondary": [
+    "quads"
+   ],
+   "level": 2
+  },
+  {
+   "name": "سومو ديدلفت دمبل",
+   "en": "Dumbbell Sumo Deadlift",
+   "equipment": "db",
+   "pattern": "hinge",
+   "primary": "glutes",
+   "secondary": [
+    "quads",
+    "hams"
+   ],
+   "level": 1
+  },
+  {
+   "name": "سومو ديدلفت كيتل بيل",
+   "en": "Kettlebell Sumo Deadlift",
+   "equipment": "kb",
+   "pattern": "hinge",
+   "primary": "glutes",
+   "secondary": [
+    "quads"
+   ],
+   "level": 1
+  },
+  {
+   "name": "صعود صندوق عالي",
+   "en": "High Box Step-up",
+   "equipment": "box",
+   "pattern": "lunge",
+   "primary": "glutes",
+   "secondary": [
+    "quads"
+   ],
+   "level": 2
+  },
+  {
+   "name": "هيب اكستنشن 45",
+   "en": "45-Degree Hip Extension",
+   "equipment": "hypr",
+   "pattern": "hyper",
+   "primary": "glutes",
+   "secondary": [
+    "hams",
+    "lowerback"
+   ],
+   "level": 2
+  },
+  {
+   "name": "رفع الرجل جانبيًا",
+   "en": "Side-Lying Leg Raise",
+   "equipment": "none",
+   "pattern": "legcurl",
+   "primary": "glutes",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "سكوات برجل واحدة على صندوق",
+   "en": "Single-Leg Box Squat",
+   "equipment": "box",
+   "pattern": "squat",
+   "primary": "glutes",
+   "secondary": [
+    "quads"
+   ],
+   "level": 3
+  },
+  {
+   "name": "بول ثرو كابل للأرداف",
+   "en": "Cable Pull-Through for Glutes",
+   "equipment": "cable",
+   "pattern": "hinge",
+   "primary": "glutes",
+   "secondary": [
+    "hams"
+   ],
+   "level": 1
+  },
+  {
+   "name": "فرد الورك على أربع",
+   "en": "Quadruped Hip Extension",
+   "equipment": "none",
+   "pattern": "legcurl",
+   "primary": "glutes",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "بلغاري للأرداف",
+   "en": "Glute-Focus Bulgarian Split Squat",
+   "equipment": "db",
+   "pattern": "lunge",
+   "primary": "glutes",
+   "secondary": [
+    "quads"
+   ],
+   "level": 3
+  },
+  {
+   "name": "سيت أب مائل",
+   "en": "Decline Sit-up",
+   "equipment": "none",
+   "pattern": "crunch",
+   "primary": "abs",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "سيت أب",
+   "en": "Sit-up",
+   "equipment": "none",
+   "pattern": "crunch",
+   "primary": "abs",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "كرانش بوزن",
+   "en": "Weighted Crunch",
+   "equipment": "db",
+   "pattern": "crunch",
+   "primary": "abs",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "وود تشوب كابل",
+   "en": "Cable Woodchop",
+   "equipment": "cable",
+   "pattern": "crunch",
+   "primary": "abs",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "لاندماين تويست",
+   "en": "Landmine Twist",
+   "equipment": "bar",
+   "pattern": "crunch",
+   "primary": "abs",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "بالوف برس",
+   "en": "Pallof Press",
+   "equipment": "cable",
+   "pattern": "plank",
+   "primary": "abs",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "كرانش لمس الأصابع",
+   "en": "Toe Touch Crunch",
+   "equipment": "none",
+   "pattern": "crunch",
+   "primary": "abs",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "لمس الكعب",
+   "en": "Heel Touch",
+   "equipment": "none",
+   "pattern": "crunch",
+   "primary": "abs",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "كرانش جانبي",
+   "en": "Oblique Crunch",
+   "equipment": "none",
+   "pattern": "crunch",
+   "primary": "abs",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "ديد باج",
+   "en": "Dead Bug",
+   "equipment": "none",
+   "pattern": "deadbug",
+   "primary": "abs",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "بيرد دوج",
+   "en": "Bird Dog",
+   "equipment": "none",
+   "pattern": "hyper",
+   "primary": "abs",
+   "secondary": [
+    "lowerback"
+   ],
+   "level": 1
+  },
+  {
+   "name": "رفرفة الأرجل",
+   "en": "Flutter Kicks",
+   "equipment": "none",
+   "pattern": "legraise",
+   "primary": "abs",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "مقص الأرجل",
+   "en": "Scissor Kicks",
+   "equipment": "none",
+   "pattern": "legraise",
+   "primary": "abs",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "ثني الركبة نحو الصدر",
+   "en": "Lying Knee Tuck",
+   "equipment": "none",
+   "pattern": "legraise",
+   "primary": "abs",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "رفع الركبة معلق",
+   "en": "Hanging Knee Raise",
+   "equipment": "pullbar",
+   "pattern": "legraise",
+   "primary": "abs",
+   "secondary": [
+    "forearms"
+   ],
+   "level": 2
+  },
+  {
+   "name": "رفع أرجل كرسي الكابتن",
+   "en": "Captain's Chair Leg Raise",
+   "equipment": "dip",
+   "pattern": "legraise",
+   "primary": "abs",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "أصابع للبار",
+   "en": "Toes to Bar",
+   "equipment": "pullbar",
+   "pattern": "legraise",
+   "primary": "abs",
+   "secondary": [
+    "back",
+    "forearms"
+   ],
+   "level": 3
+  },
+  {
+   "name": "دراجون فلاج",
+   "en": "Dragon Flag",
+   "equipment": "none",
+   "pattern": "legraise",
+   "primary": "abs",
+   "secondary": [],
+   "level": 3
+  },
+  {
+   "name": "إل سيت",
+   "en": "L-Sit",
+   "equipment": "dip",
+   "pattern": "plank",
+   "primary": "abs",
+   "secondary": [
+    "triceps"
+   ],
+   "level": 3
+  },
+  {
+   "name": "عجلة البطن على الركبة",
+   "en": "Kneeling Ab Wheel",
+   "equipment": "wheel",
+   "pattern": "plank",
+   "primary": "abs",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "منشار الجسم",
+   "en": "Body Saw",
+   "equipment": "none",
+   "pattern": "plank",
+   "primary": "abs",
+   "secondary": [
+    "shoulders"
+   ],
+   "level": 3
+  },
+  {
+   "name": "بلانك لمس الكتف",
+   "en": "Plank Shoulder Taps",
+   "equipment": "none",
+   "pattern": "plank",
+   "primary": "abs",
+   "secondary": [
+    "shoulders"
+   ],
+   "level": 1
+  },
+  {
+   "name": "بلانك إلى ضغط",
+   "en": "Plank to Push-up",
+   "equipment": "none",
+   "pattern": "pushup",
+   "primary": "abs",
+   "secondary": [
+    "chest",
+    "triceps"
+   ],
+   "level": 2
+  },
+  {
+   "name": "بلانك طويل",
+   "en": "Long-Lever Plank",
+   "equipment": "none",
+   "pattern": "plank",
+   "primary": "abs",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "بلانك عكسي",
+   "en": "Reverse Plank",
+   "equipment": "none",
+   "pattern": "plank",
+   "primary": "abs",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 1
+  },
+  {
+   "name": "كوبنهاجن بلانك",
+   "en": "Copenhagen Plank",
+   "equipment": "none",
+   "pattern": "plank",
+   "primary": "abs",
+   "secondary": [],
+   "level": 3
+  },
+  {
+   "name": "وضع الدب",
+   "en": "Bear Crawl Hold",
+   "equipment": "none",
+   "pattern": "plank",
+   "primary": "abs",
+   "secondary": [
+    "shoulders"
+   ],
+   "level": 2
+  },
+  {
+   "name": "رمي الكرة الطبية",
+   "en": "Medicine Ball Sit-up Throw",
+   "equipment": "medball",
+   "pattern": "crunch",
+   "primary": "abs",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "كرانش على الكرة",
+   "en": "Stability Ball Crunch",
+   "equipment": "ball",
+   "pattern": "crunch",
+   "primary": "abs",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "رول آوت على الكرة",
+   "en": "Stability Ball Rollout",
+   "equipment": "ball",
+   "pattern": "plank",
+   "primary": "abs",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "جاك نايف",
+   "en": "Jackknife Sit-up",
+   "equipment": "none",
+   "pattern": "legraise",
+   "primary": "abs",
+   "secondary": [],
+   "level": 3
+  },
+  {
+   "name": "مساحات الزجاج",
+   "en": "Windshield Wipers",
+   "equipment": "none",
+   "pattern": "legraise",
+   "primary": "abs",
+   "secondary": [],
+   "level": 3
+  },
+  {
+   "name": "حمل الحقيبة",
+   "en": "Suitcase Carry",
+   "equipment": "kb",
+   "pattern": "carry",
+   "primary": "abs",
+   "secondary": [
+    "forearms"
+   ],
+   "level": 2
+  },
+  {
+   "name": "تشوب على ركبة",
+   "en": "Half-Kneeling Cable Chop",
+   "equipment": "cable",
+   "pattern": "crunch",
+   "primary": "abs",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "هولو روك",
+   "en": "Hollow Rock",
+   "equipment": "none",
+   "pattern": "crunch",
+   "primary": "abs",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "تمديد الظهر",
+   "en": "Back Extension",
+   "equipment": "hypr",
+   "pattern": "hyper",
+   "primary": "lowerback",
+   "secondary": [
+    "glutes",
+    "hams"
+   ],
+   "level": 1
+  },
+  {
+   "name": "سوبرمان",
+   "en": "Superman",
+   "equipment": "none",
+   "pattern": "hyper",
+   "primary": "lowerback",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 1
+  },
+  {
+   "name": "ريفرس هايبر ظهر",
+   "en": "Reverse Hyper",
+   "equipment": "hypr",
+   "pattern": "hyper",
+   "primary": "lowerback",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 2
+  },
+  {
+   "name": "جود مورنينج بار",
+   "en": "Barbell Good Morning",
+   "equipment": "bar",
+   "pattern": "hinge",
+   "primary": "lowerback",
+   "secondary": [
+    "hams",
+    "glutes"
+   ],
+   "level": 2
+  },
+  {
+   "name": "راك بول",
+   "en": "Rack Pull",
+   "equipment": "bar",
+   "pattern": "hinge",
+   "primary": "lowerback",
+   "secondary": [
+    "back",
+    "hams"
+   ],
+   "level": 3
+  },
+  {
+   "name": "ديدلفت تراب بار",
+   "en": "Trap Bar Deadlift",
+   "equipment": "trap",
+   "pattern": "hinge",
+   "primary": "lowerback",
+   "secondary": [
+    "quads",
+    "glutes"
+   ],
+   "level": 2
+  },
+  {
+   "name": "ديدلفت من ارتفاع",
+   "en": "Deficit Deadlift",
+   "equipment": "bar",
+   "pattern": "hinge",
+   "primary": "lowerback",
+   "secondary": [
+    "hams",
+    "glutes"
+   ],
+   "level": 3
+  },
+  {
+   "name": "جيفرسون كيرل",
+   "en": "Jefferson Curl",
+   "equipment": "bar",
+   "pattern": "hinge",
+   "primary": "lowerback",
+   "secondary": [
+    "hams"
+   ],
+   "level": 3
+  },
+  {
+   "name": "رفع Y-T-W",
+   "en": "Prone Y-T-W Raise",
+   "equipment": "none",
+   "pattern": "hyper",
+   "primary": "lowerback",
+   "secondary": [
+    "shoulders",
+    "back"
+   ],
+   "level": 1
+  },
+  {
+   "name": "سباح",
+   "en": "Swimmer",
+   "equipment": "none",
+   "pattern": "hyper",
+   "primary": "lowerback",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 1
+  },
+  {
+   "name": "تمديد الظهر بوزن",
+   "en": "Weighted Back Extension",
+   "equipment": "plate",
+   "pattern": "hyper",
+   "primary": "lowerback",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 2
+  },
+  {
+   "name": "ثبات الجسر",
+   "en": "Glute Bridge Hold",
+   "equipment": "none",
+   "pattern": "bridge",
+   "primary": "lowerback",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 1
+  },
+  {
+   "name": "تمديد الظهر على الركبة بالمطاطة",
+   "en": "Kneeling Banded Back Extension",
+   "equipment": "band",
+   "pattern": "hyper",
+   "primary": "lowerback",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "سوبرمان بتوقف",
+   "en": "Paused Superman",
+   "equipment": "none",
+   "pattern": "hyper",
+   "primary": "lowerback",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "قطة وبقرة",
+   "en": "Cat-Cow",
+   "equipment": "none",
+   "pattern": "reach",
+   "primary": "lowerback",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "وضع الطفل",
+   "en": "Child's Pose",
+   "equipment": "none",
+   "pattern": "fold",
+   "primary": "lowerback",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "ثني الرقبة للأمام",
+   "en": "Neck Flexion",
+   "equipment": "none",
+   "pattern": "neck",
+   "primary": "neck",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "فرد الرقبة للخلف",
+   "en": "Neck Extension",
+   "equipment": "none",
+   "pattern": "neck",
+   "primary": "neck",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "ثني الرقبة جانبيًا",
+   "en": "Neck Lateral Flexion",
+   "equipment": "none",
+   "pattern": "neck",
+   "primary": "neck",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "ثبات الرقبة المقاوم",
+   "en": "Isometric Neck Hold",
+   "equipment": "none",
+   "pattern": "neck",
+   "primary": "neck",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "فرد الرقبة بقرص",
+   "en": "Weighted Neck Extension",
+   "equipment": "plate",
+   "pattern": "neck",
+   "primary": "neck",
+   "secondary": [],
+   "level": 3
+  },
+  {
+   "name": "ثني الرقبة بالمطاطة",
+   "en": "Banded Neck Flexion",
+   "equipment": "band",
+   "pattern": "neck",
+   "primary": "neck",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "سحب الذقن",
+   "en": "Chin Tuck",
+   "equipment": "none",
+   "pattern": "neck",
+   "primary": "neck",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "دوران الرقبة",
+   "en": "Neck Rotation",
+   "equipment": "none",
+   "pattern": "neck",
+   "primary": "neck",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "رفع الأكتاف دمبل",
+   "en": "Dumbbell Shrug",
+   "equipment": "db",
+   "pattern": "neck",
+   "primary": "neck",
+   "secondary": [
+    "shoulders"
+   ],
+   "level": 1
+  },
+  {
+   "name": "رفع الأكتاف بار",
+   "en": "Barbell Shrug",
+   "equipment": "bar",
+   "pattern": "neck",
+   "primary": "neck",
+   "secondary": [
+    "shoulders"
+   ],
+   "level": 1
+  },
+  {
+   "name": "كلين آند برس",
+   "en": "Clean and Press",
+   "equipment": "bar",
+   "pattern": "clean",
+   "primary": "fullbody",
+   "secondary": [
+    "shoulders",
+    "quads"
+   ],
+   "level": 3
+  },
+  {
+   "name": "باور كلين",
+   "en": "Power Clean",
+   "equipment": "bar",
+   "pattern": "clean",
+   "primary": "fullbody",
+   "secondary": [
+    "back",
+    "quads"
+   ],
+   "level": 3
+  },
+  {
+   "name": "هانج كلين",
+   "en": "Hang Clean",
+   "equipment": "bar",
+   "pattern": "clean",
+   "primary": "fullbody",
+   "secondary": [
+    "back",
+    "quads"
+   ],
+   "level": 3
+  },
+  {
+   "name": "سناتش",
+   "en": "Snatch",
+   "equipment": "bar",
+   "pattern": "clean",
+   "primary": "fullbody",
+   "secondary": [
+    "shoulders",
+    "quads"
+   ],
+   "level": 3
+  },
+  {
+   "name": "سناتش دمبل",
+   "en": "Dumbbell Snatch",
+   "equipment": "db",
+   "pattern": "clean",
+   "primary": "fullbody",
+   "secondary": [
+    "shoulders",
+    "glutes"
+   ],
+   "level": 2
+  },
+  {
+   "name": "كيتل بيل كلين",
+   "en": "Kettlebell Clean",
+   "equipment": "kb",
+   "pattern": "clean",
+   "primary": "fullbody",
+   "secondary": [
+    "back",
+    "glutes"
+   ],
+   "level": 2
+  },
+  {
+   "name": "ثراستر",
+   "en": "Thruster",
+   "equipment": "bar",
+   "pattern": "clean",
+   "primary": "fullbody",
+   "secondary": [
+    "quads",
+    "shoulders"
+   ],
+   "level": 2
+  },
+  {
+   "name": "ثراستر دمبل",
+   "en": "Dumbbell Thruster",
+   "equipment": "db",
+   "pattern": "clean",
+   "primary": "fullbody",
+   "secondary": [
+    "quads",
+    "shoulders"
+   ],
+   "level": 1
+  },
+  {
+   "name": "مان ميكرز",
+   "en": "Man Makers",
+   "equipment": "db",
+   "pattern": "climber",
+   "primary": "fullbody",
+   "secondary": [
+    "chest",
+    "back"
+   ],
+   "level": 3
+  },
+  {
+   "name": "بيربي مع عقلة",
+   "en": "Burpee Pull-up",
+   "equipment": "pullbar",
+   "pattern": "climber",
+   "primary": "fullbody",
+   "secondary": [
+    "back"
+   ],
+   "level": 3
+  },
+  {
+   "name": "تركش جيت أب",
+   "en": "Turkish Get-up",
+   "equipment": "kb",
+   "pattern": "clean",
+   "primary": "fullbody",
+   "secondary": [
+    "shoulders",
+    "abs"
+   ],
+   "level": 3
+  },
+  {
+   "name": "سوينج أمريكي",
+   "en": "American Kettlebell Swing",
+   "equipment": "kb",
+   "pattern": "swing",
+   "primary": "fullbody",
+   "secondary": [
+    "shoulders",
+    "glutes"
+   ],
+   "level": 2
+  },
+  {
+   "name": "مشي الفلاحين",
+   "en": "Farmer's Walk",
+   "equipment": "db",
+   "pattern": "carry",
+   "primary": "fullbody",
+   "secondary": [
+    "forearms",
+    "abs"
+   ],
+   "level": 1
+  },
+  {
+   "name": "دفع الزلاجة",
+   "en": "Sled Push",
+   "equipment": "sled",
+   "pattern": "run",
+   "primary": "fullbody",
+   "secondary": [
+    "quads",
+    "glutes"
+   ],
+   "level": 2
+  },
+  {
+   "name": "سحب الزلاجة",
+   "en": "Sled Pull",
+   "equipment": "sled",
+   "pattern": "run",
+   "primary": "fullbody",
+   "secondary": [
+    "hams",
+    "back"
+   ],
+   "level": 2
+  },
+  {
+   "name": "حبال المعركة",
+   "en": "Battle Ropes",
+   "equipment": "battle",
+   "pattern": "jack",
+   "primary": "fullbody",
+   "secondary": [
+    "shoulders"
+   ],
+   "level": 2
+  },
+  {
+   "name": "ضرب الكرة الطبية",
+   "en": "Medicine Ball Slam",
+   "equipment": "medball",
+   "pattern": "clean",
+   "primary": "fullbody",
+   "secondary": [
+    "abs",
+    "shoulders"
+   ],
+   "level": 1
+  },
+  {
+   "name": "وول بول",
+   "en": "Wall Ball",
+   "equipment": "medball",
+   "pattern": "squat",
+   "primary": "fullbody",
+   "secondary": [
+    "shoulders"
+   ],
+   "level": 2
+  },
+  {
+   "name": "قفز الصندوق",
+   "en": "Box Jump",
+   "equipment": "box",
+   "pattern": "squat",
+   "primary": "fullbody",
+   "secondary": [
+    "quads",
+    "calves"
+   ],
+   "level": 2
+  },
+  {
+   "name": "زحف الدب",
+   "en": "Bear Crawl",
+   "equipment": "none",
+   "pattern": "climber",
+   "primary": "fullbody",
+   "secondary": [
+    "shoulders",
+    "abs"
+   ],
+   "level": 1
+  },
+  {
+   "name": "الدودة",
+   "en": "Inchworm",
+   "equipment": "none",
+   "pattern": "fold",
+   "primary": "fullbody",
+   "secondary": [
+    "shoulders",
+    "abs"
+   ],
+   "level": 1
+  },
+  {
+   "name": "سكوات مع ضغط",
+   "en": "Dumbbell Squat to Press",
+   "equipment": "db",
+   "pattern": "clean",
+   "primary": "fullbody",
+   "secondary": [
+    "shoulders"
+   ],
+   "level": 1
+  },
+  {
+   "name": "رينيجيد رو",
+   "en": "Renegade Row",
+   "equipment": "db",
+   "pattern": "row",
+   "primary": "fullbody",
+   "secondary": [
+    "abs",
+    "back"
+   ],
+   "level": 3
+  },
+  {
+   "name": "ديفل برس",
+   "en": "Devil Press",
+   "equipment": "db",
+   "pattern": "clean",
+   "primary": "fullbody",
+   "secondary": [
+    "shoulders"
+   ],
+   "level": 3
+  },
+  {
+   "name": "جهاز التجديف",
+   "en": "Rowing Machine",
+   "equipment": "rower",
+   "pattern": "run",
+   "primary": "full",
+   "secondary": [
+    "back",
+    "quads"
+   ],
+   "level": 1
+  },
+  {
+   "name": "جهاز السلم",
+   "en": "Stair Climber",
+   "equipment": "stair",
+   "pattern": "run",
+   "primary": "full",
+   "secondary": [
+    "quads",
+    "glutes"
+   ],
+   "level": 1
+  },
+  {
+   "name": "الجري في الخارج",
+   "en": "Outdoor Running",
+   "equipment": "none",
+   "pattern": "run",
+   "primary": "full",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "جري متقطع",
+   "en": "Sprint Intervals",
+   "equipment": "none",
+   "pattern": "run",
+   "primary": "full",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "جري تلال",
+   "en": "Hill Sprints",
+   "equipment": "none",
+   "pattern": "run",
+   "primary": "full",
+   "secondary": [],
+   "level": 3
+  },
+  {
+   "name": "المشي السريع",
+   "en": "Brisk Walking",
+   "equipment": "none",
+   "pattern": "run",
+   "primary": "full",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "مشي على سير مائل",
+   "en": "Incline Treadmill Walk",
+   "equipment": "tread",
+   "pattern": "run",
+   "primary": "full",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 1
+  },
+  {
+   "name": "دراجة متقطعة",
+   "en": "Cycling Intervals",
+   "equipment": "bike",
+   "pattern": "run",
+   "primary": "full",
+   "secondary": [
+    "quads"
+   ],
+   "level": 2
+  },
+  {
+   "name": "دراجة الهواء",
+   "en": "Air Bike",
+   "equipment": "bike",
+   "pattern": "run",
+   "primary": "full",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "قفز المتزلج",
+   "en": "Skater Jumps",
+   "equipment": "none",
+   "pattern": "jack",
+   "primary": "full",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 2
+  },
+  {
+   "name": "نط الحبل المزدوج",
+   "en": "Double Under Jump Rope",
+   "equipment": "rope",
+   "pattern": "run",
+   "primary": "full",
+   "secondary": [
+    "calves"
+   ],
+   "level": 3
+  },
+  {
+   "name": "ملاكمة ظلية",
+   "en": "Shadow Boxing",
+   "equipment": "none",
+   "pattern": "jack",
+   "primary": "full",
+   "secondary": [
+    "shoulders"
+   ],
+   "level": 1
+  },
+  {
+   "name": "ركلات للخلف",
+   "en": "Butt Kicks",
+   "equipment": "none",
+   "pattern": "run",
+   "primary": "full",
+   "secondary": [
+    "hams"
+   ],
+   "level": 1
+  },
+  {
+   "name": "حركة جانبية سريعة",
+   "en": "Lateral Shuffle",
+   "equipment": "none",
+   "pattern": "jack",
+   "primary": "full",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 1
+  },
+  {
+   "name": "قفز النجمة",
+   "en": "Star Jumps",
+   "equipment": "none",
+   "pattern": "jack",
+   "primary": "full",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "جاكس بلايو",
+   "en": "Plyo Jacks",
+   "equipment": "none",
+   "pattern": "jack",
+   "primary": "full",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "السباحة",
+   "en": "Swimming",
+   "equipment": "none",
+   "pattern": "run",
+   "primary": "full",
+   "secondary": [
+    "back",
+    "shoulders"
+   ],
+   "level": 1
+  },
+  {
+   "name": "رقص كارديو",
+   "en": "Dance Cardio",
+   "equipment": "none",
+   "pattern": "jack",
+   "primary": "full",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "تسلق سريع",
+   "en": "Fast Mountain Climbers",
+   "equipment": "none",
+   "pattern": "climber",
+   "primary": "full",
+   "secondary": [
+    "abs"
+   ],
+   "level": 2
+  },
+  {
+   "name": "موجات الحبال",
+   "en": "Battle Rope Waves",
+   "equipment": "battle",
+   "pattern": "jack",
+   "primary": "full",
+   "secondary": [
+    "shoulders"
+   ],
+   "level": 2
+  },
+  {
+   "name": "بيربي مع قفز صندوق",
+   "en": "Burpee Box Jump",
+   "equipment": "box",
+   "pattern": "climber",
+   "primary": "full",
+   "secondary": [
+    "quads"
+   ],
+   "level": 3
+  },
+  {
+   "name": "الجري على السلالم",
+   "en": "Stair Running",
+   "equipment": "none",
+   "pattern": "run",
+   "primary": "full",
+   "secondary": [
+    "quads",
+    "glutes"
+   ],
+   "level": 2
+  },
+  {
+   "name": "دوائر الذراعين",
+   "en": "Arm Circles",
+   "equipment": "none",
+   "pattern": "reach",
+   "primary": "shoulders",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "إزاحة الكتف بالمطاطة",
+   "en": "Band Shoulder Dislocates",
+   "equipment": "band",
+   "pattern": "reach",
+   "primary": "shoulders",
+   "secondary": [
+    "chest"
+   ],
+   "level": 1
+  },
+  {
+   "name": "انزلاق على الحائط",
+   "en": "Wall Slides",
+   "equipment": "none",
+   "pattern": "reach",
+   "primary": "shoulders",
+   "secondary": [
+    "back"
+   ],
+   "level": 1
+  },
+  {
+   "name": "إدخال الإبرة",
+   "en": "Thread the Needle",
+   "equipment": "none",
+   "pattern": "reach",
+   "primary": "back",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "دوران الصدر",
+   "en": "Thoracic Rotation",
+   "equipment": "none",
+   "pattern": "reach",
+   "primary": "back",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "أعظم تمدد",
+   "en": "World's Greatest Stretch",
+   "equipment": "none",
+   "pattern": "lunge",
+   "primary": "hams",
+   "secondary": [
+    "quads",
+    "glutes"
+   ],
+   "level": 1
+  },
+  {
+   "name": "تمدد ثنيات الورك",
+   "en": "Hip Flexor Stretch",
+   "equipment": "none",
+   "pattern": "lunge",
+   "primary": "quads",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "وضع الحمامة",
+   "en": "Pigeon Pose",
+   "equipment": "none",
+   "pattern": "fold",
+   "primary": "glutes",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "تمدد الورك 90/90",
+   "en": "90/90 Hip Stretch",
+   "equipment": "none",
+   "pattern": "fold",
+   "primary": "glutes",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "تمدد الفخذ الخلفي",
+   "en": "Hamstring Stretch",
+   "equipment": "none",
+   "pattern": "fold",
+   "primary": "hams",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "لمس أصابع القدم",
+   "en": "Standing Toe Touch",
+   "equipment": "none",
+   "pattern": "fold",
+   "primary": "hams",
+   "secondary": [
+    "lowerback"
+   ],
+   "level": 1
+  },
+  {
+   "name": "تمدد الفخذ الأمامي",
+   "en": "Standing Quad Stretch",
+   "equipment": "none",
+   "pattern": "balance",
+   "primary": "quads",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "تمدد السمانة على الحائط",
+   "en": "Wall Calf Stretch",
+   "equipment": "none",
+   "pattern": "lunge",
+   "primary": "calves",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "حركة مفصل الكاحل",
+   "en": "Ankle Mobility Drill",
+   "equipment": "none",
+   "pattern": "lunge",
+   "primary": "calves",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "تمدد الصدر على الباب",
+   "en": "Doorway Chest Stretch",
+   "equipment": "none",
+   "pattern": "reach",
+   "primary": "chest",
+   "secondary": [
+    "shoulders"
+   ],
+   "level": 1
+  },
+  {
+   "name": "تمدد الترايسبس",
+   "en": "Overhead Triceps Stretch",
+   "equipment": "none",
+   "pattern": "reach",
+   "primary": "triceps",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "تمدد الكتف بالعرض",
+   "en": "Cross-Body Shoulder Stretch",
+   "equipment": "none",
+   "pattern": "reach",
+   "primary": "shoulders",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "الكلب المقلوب",
+   "en": "Downward Dog",
+   "equipment": "none",
+   "pattern": "fold",
+   "primary": "hams",
+   "secondary": [
+    "shoulders",
+    "calves"
+   ],
+   "level": 1
+  },
+  {
+   "name": "تمدد الكوبرا",
+   "en": "Cobra Stretch",
+   "equipment": "none",
+   "pattern": "hyper",
+   "primary": "abs",
+   "secondary": [
+    "lowerback"
+   ],
+   "level": 1
+  },
+  {
+   "name": "التواء العمود وأنت مستلقٍ",
+   "en": "Lying Spinal Twist",
+   "equipment": "none",
+   "pattern": "reach",
+   "primary": "lowerback",
+   "secondary": [
+    "abs"
+   ],
+   "level": 1
+  },
+  {
+   "name": "فوم رولر للفخذ",
+   "en": "Foam Roll Quads",
+   "equipment": "foam",
+   "pattern": "fold",
+   "primary": "quads",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "فوم رولر للظهر",
+   "en": "Foam Roll Upper Back",
+   "equipment": "foam",
+   "pattern": "reach",
+   "primary": "back",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "ثبات سكوات عميق",
+   "en": "Deep Squat Hold",
+   "equipment": "none",
+   "pattern": "squat",
+   "primary": "glutes",
+   "secondary": [
+    "quads"
+   ],
+   "level": 1
+  },
+  {
+   "name": "الوقوف على رجل واحدة",
+   "en": "Single-Leg Stand",
+   "equipment": "none",
+   "pattern": "balance",
+   "primary": "glutes",
+   "secondary": [
+    "calves",
+    "abs"
+   ],
+   "level": 1
+  },
+  {
+   "name": "وقوف رجل واحدة بعيون مغمضة",
+   "en": "Single-Leg Stand Eyes Closed",
+   "equipment": "none",
+   "pattern": "balance",
+   "primary": "glutes",
+   "secondary": [
+    "abs"
+   ],
+   "level": 2
+  },
+  {
+   "name": "سكوات على البوصو",
+   "en": "Bosu Squat",
+   "equipment": "ball",
+   "pattern": "squat",
+   "primary": "quads",
+   "secondary": [
+    "glutes",
+    "abs"
+   ],
+   "level": 2
+  },
+  {
+   "name": "وصول بتوازن رجل واحدة",
+   "en": "Single-Leg Balance Reach",
+   "equipment": "none",
+   "pattern": "balance",
+   "primary": "glutes",
+   "secondary": [
+    "hams"
+   ],
+   "level": 1
+  },
+  {
+   "name": "وضع الشجرة",
+   "en": "Tree Pose",
+   "equipment": "none",
+   "pattern": "balance",
+   "primary": "glutes",
+   "secondary": [
+    "abs"
+   ],
+   "level": 1
+  },
+  {
+   "name": "بلانك على الكرة",
+   "en": "Stability Ball Plank",
+   "equipment": "ball",
+   "pattern": "plank",
+   "primary": "abs",
+   "secondary": [
+    "shoulders"
+   ],
+   "level": 2
+  },
+  {
+   "name": "سكوات الكرة على الحائط",
+   "en": "Stability Ball Wall Squat",
+   "equipment": "ball",
+   "pattern": "squat",
+   "primary": "quads",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 1
+  },
+  {
+   "name": "بايك بالكرة",
+   "en": "Stability Ball Pike",
+   "equipment": "ball",
+   "pattern": "plank",
+   "primary": "abs",
+   "secondary": [
+    "shoulders"
+   ],
+   "level": 3
+  },
+  {
+   "name": "بلانك بذراع واحدة",
+   "en": "Single-Arm Plank",
+   "equipment": "none",
+   "pattern": "plank",
+   "primary": "abs",
+   "secondary": [
+    "shoulders"
+   ],
+   "level": 3
+  },
+  {
+   "name": "بلانك جانبي مع خفض الورك",
+   "en": "Side Plank Hip Dip",
+   "equipment": "none",
+   "pattern": "plank",
+   "primary": "abs",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "ثبات بيرد دوج",
+   "en": "Bird Dog Hold",
+   "equipment": "none",
+   "pattern": "hyper",
+   "primary": "abs",
+   "secondary": [
+    "lowerback"
+   ],
+   "level": 1
+  },
+  {
+   "name": "المشي كعب لإصبع",
+   "en": "Heel-to-Toe Walk",
+   "equipment": "none",
+   "pattern": "balance",
+   "primary": "calves",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 1
+  },
+  {
+   "name": "توازن سمانة رجل واحدة",
+   "en": "Single-Leg Calf Balance",
+   "equipment": "none",
+   "pattern": "calf",
+   "primary": "calves",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "ديدلفت الحقيبة",
+   "en": "Suitcase Deadlift",
+   "equipment": "kb",
+   "pattern": "hinge",
+   "primary": "abs",
+   "secondary": [
+    "hams",
+    "forearms"
+   ],
+   "level": 2
+  },
+  {
+   "name": "مشي النادل",
+   "en": "Waiter Walk",
+   "equipment": "kb",
+   "pattern": "carry",
+   "primary": "shoulders",
+   "secondary": [
+    "abs"
+   ],
+   "level": 2
+  },
+  {
+   "name": "حمل فوق الرأس",
+   "en": "Overhead Carry",
+   "equipment": "kb",
+   "pattern": "carry",
+   "primary": "shoulders",
+   "secondary": [
+    "abs"
+   ],
+   "level": 2
+  },
+  {
+   "name": "مسيرة بريدج",
+   "en": "Glute Bridge March",
+   "equipment": "none",
+   "pattern": "bridge",
+   "primary": "glutes",
+   "secondary": [
+    "abs"
+   ],
+   "level": 2
+  },
+  {
+   "name": "ثبات بالوف",
+   "en": "Tall Kneeling Pallof Hold",
+   "equipment": "cable",
+   "pattern": "plank",
+   "primary": "abs",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "تشوب نصف ركوع",
+   "en": "Half-Kneeling Chop Hold",
+   "equipment": "cable",
+   "pattern": "crunch",
+   "primary": "abs",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "ضغط الرامي",
+   "en": "Archer Push-up",
+   "equipment": "none",
+   "pattern": "pushup",
+   "primary": "chest",
+   "secondary": [
+    "triceps",
+    "shoulders"
+   ],
+   "level": 3
+  },
+  {
+   "name": "ضغط بالتصفيق",
+   "en": "Clap Push-up",
+   "equipment": "none",
+   "pattern": "pushup",
+   "primary": "chest",
+   "secondary": [
+    "triceps"
+   ],
+   "level": 3
+  },
+  {
+   "name": "ضغط بسيودو بلانش",
+   "en": "Pseudo Planche Push-up",
+   "equipment": "none",
+   "pattern": "pushup",
+   "primary": "chest",
+   "secondary": [
+    "shoulders"
+   ],
+   "level": 3
+  },
+  {
+   "name": "ضغط واسع",
+   "en": "Wide Push-up",
+   "equipment": "none",
+   "pattern": "pushup",
+   "primary": "chest",
+   "secondary": [
+    "shoulders"
+   ],
+   "level": 1
+  },
+  {
+   "name": "ضغط ضيق",
+   "en": "Close-Grip Push-up",
+   "equipment": "none",
+   "pattern": "pushup",
+   "primary": "triceps",
+   "secondary": [
+    "chest"
+   ],
+   "level": 1
+  },
+  {
+   "name": "ضغط سبايدرمان",
+   "en": "Spiderman Push-up",
+   "equipment": "none",
+   "pattern": "pushup",
+   "primary": "chest",
+   "secondary": [
+    "abs"
+   ],
+   "level": 2
+  },
+  {
+   "name": "ضغط الوقوف على اليدين",
+   "en": "Handstand Push-up",
+   "equipment": "none",
+   "pattern": "ohp",
+   "primary": "shoulders",
+   "secondary": [
+    "triceps"
+   ],
+   "level": 3
+  },
+  {
+   "name": "ثبات الوقوف على اليدين",
+   "en": "Wall Handstand Hold",
+   "equipment": "none",
+   "pattern": "plank",
+   "primary": "shoulders",
+   "secondary": [
+    "triceps",
+    "abs"
+   ],
+   "level": 3
+  },
+  {
+   "name": "مسل أب",
+   "en": "Muscle-up",
+   "equipment": "pullbar",
+   "pattern": "pull",
+   "primary": "back",
+   "secondary": [
+    "biceps",
+    "triceps",
+    "chest"
+   ],
+   "level": 3
+  },
+  {
+   "name": "عقلة واسعة",
+   "en": "Wide Pull-up",
+   "equipment": "pullbar",
+   "pattern": "pull",
+   "primary": "back",
+   "secondary": [
+    "biceps"
+   ],
+   "level": 3
+  },
+  {
+   "name": "عقلة كوماندو",
+   "en": "Commando Pull-up",
+   "equipment": "pullbar",
+   "pattern": "pull",
+   "primary": "back",
+   "secondary": [
+    "biceps"
+   ],
+   "level": 3
+  },
+  {
+   "name": "عقلة الرامي",
+   "en": "Archer Pull-up",
+   "equipment": "pullbar",
+   "pattern": "pull",
+   "primary": "back",
+   "secondary": [
+    "biceps"
+   ],
+   "level": 3
+  },
+  {
+   "name": "عقلة نزول فقط",
+   "en": "Negative Pull-up",
+   "equipment": "pullbar",
+   "pattern": "pull",
+   "primary": "back",
+   "secondary": [
+    "biceps"
+   ],
+   "level": 2
+  },
+  {
+   "name": "عقلة أسترالية",
+   "en": "Australian Pull-up",
+   "equipment": "none",
+   "pattern": "row",
+   "primary": "back",
+   "secondary": [
+    "biceps"
+   ],
+   "level": 1
+  },
+  {
+   "name": "ديبس للصدر",
+   "en": "Chest Dips",
+   "equipment": "dip",
+   "pattern": "tri",
+   "primary": "chest",
+   "secondary": [
+    "triceps"
+   ],
+   "level": 3
+  },
+  {
+   "name": "ديبس على بار",
+   "en": "Straight Bar Dip",
+   "equipment": "dip",
+   "pattern": "tri",
+   "primary": "triceps",
+   "secondary": [
+    "chest"
+   ],
+   "level": 3
+  },
+  {
+   "name": "رفع فرونت ليفر",
+   "en": "Front Lever Raise",
+   "equipment": "pullbar",
+   "pattern": "legraise",
+   "primary": "back",
+   "secondary": [
+    "abs"
+   ],
+   "level": 3
+  },
+  {
+   "name": "بيستول بمساعدة",
+   "en": "Assisted Pistol Squat",
+   "equipment": "none",
+   "pattern": "squat",
+   "primary": "quads",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 2
+  },
+  {
+   "name": "شريمب سكوات",
+   "en": "Shrimp Squat",
+   "equipment": "none",
+   "pattern": "squat",
+   "primary": "quads",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 3
+  },
+  {
+   "name": "ضغط هندي",
+   "en": "Hindu Push-up",
+   "equipment": "none",
+   "pattern": "pushup",
+   "primary": "chest",
+   "secondary": [
+    "shoulders"
+   ],
+   "level": 2
+  },
+  {
+   "name": "بايك بوش أب مرتفع",
+   "en": "Elevated Pike Push-up",
+   "equipment": "none",
+   "pattern": "ohp",
+   "primary": "shoulders",
+   "secondary": [
+    "triceps"
+   ],
+   "level": 3
+  },
+  {
+   "name": "سكل كراشر وزن الجسم",
+   "en": "Bodyweight Skull Crusher",
+   "equipment": "none",
+   "pattern": "triover",
+   "primary": "triceps",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "كيرل بوزن الجسم",
+   "en": "Bodyweight Biceps Curl",
+   "equipment": "none",
+   "pattern": "curl",
+   "primary": "biceps",
+   "secondary": [
+    "back"
+   ],
+   "level": 2
+  },
+  {
+   "name": "عقلة إل سيت",
+   "en": "L-Sit Pull-up",
+   "equipment": "pullbar",
+   "pattern": "pull",
+   "primary": "back",
+   "secondary": [
+    "abs"
+   ],
+   "level": 3
+  },
+  {
+   "name": "ضغط الآلة الكاتبة",
+   "en": "Typewriter Push-up",
+   "equipment": "none",
+   "pattern": "pushup",
+   "primary": "chest",
+   "secondary": [
+    "triceps"
+   ],
+   "level": 3
+  },
+  {
+   "name": "سفند برس",
+   "en": "Svend Press",
+   "equipment": "plate",
+   "pattern": "press",
+   "primary": "chest",
+   "secondary": [
+    "shoulders"
+   ],
+   "level": 2
+  },
+  {
+   "name": "ضغط دمبل من الأرض",
+   "en": "Dumbbell Floor Press",
+   "equipment": "db",
+   "pattern": "press",
+   "primary": "chest",
+   "secondary": [
+    "triceps"
+   ],
+   "level": 1
+  },
+  {
+   "name": "رفرفة كابل من أسفل لأعلى",
+   "en": "Low to High Cable Fly",
+   "equipment": "cable",
+   "pattern": "fly",
+   "primary": "chest",
+   "secondary": [
+    "shoulders"
+   ],
+   "level": 2
+  },
+  {
+   "name": "ضغط صدر بالمطاطة",
+   "en": "Resistance Band Chest Press",
+   "equipment": "band",
+   "pattern": "press",
+   "primary": "chest",
+   "secondary": [
+    "triceps",
+    "shoulders"
+   ],
+   "level": 1
+  },
+  {
+   "name": "رفرفة كابل من أعلى لأسفل",
+   "en": "High to Low Cable Fly",
+   "equipment": "cable",
+   "pattern": "fly",
+   "primary": "chest",
+   "secondary": [
+    "shoulders"
+   ],
+   "level": 2
+  },
+  {
+   "name": "رفرفة كابل مائل",
+   "en": "Incline Cable Fly",
+   "equipment": "cable",
+   "pattern": "fly",
+   "primary": "chest",
+   "secondary": [
+    "shoulders"
+   ],
+   "level": 2
+  },
+  {
+   "name": "بنش برس قبضة عكسية",
+   "en": "Reverse Grip Bench Press",
+   "equipment": "bar",
+   "pattern": "press",
+   "primary": "chest",
+   "secondary": [
+    "triceps",
+    "shoulders"
+   ],
+   "level": 3
+  },
+  {
+   "name": "بنش مائل سميث",
+   "en": "Incline Smith Machine Press",
+   "equipment": "smith",
+   "pattern": "press",
+   "primary": "chest",
+   "secondary": [
+    "shoulders",
+    "triceps"
+   ],
+   "level": 2
+  },
+  {
+   "name": "بنش منحدر دمبل",
+   "en": "Decline Dumbbell Press",
+   "equipment": "db",
+   "pattern": "press",
+   "primary": "chest",
+   "secondary": [
+    "triceps"
+   ],
+   "level": 2
+  },
+  {
+   "name": "بنش دمبل بذراع واحدة",
+   "en": "Single Arm Dumbbell Bench Press",
+   "equipment": "db",
+   "pattern": "press",
+   "primary": "chest",
+   "secondary": [
+    "abs",
+    "triceps"
+   ],
+   "level": 3
+  },
+  {
+   "name": "بولوفر دمبل",
+   "en": "Dumbbell Pullover",
+   "equipment": "db",
+   "pattern": "fly",
+   "primary": "chest",
+   "secondary": [
+    "back"
+   ],
+   "level": 2
+  },
+  {
+   "name": "تجديف كابل بذراع واحدة",
+   "en": "Single Arm Cable Row",
+   "equipment": "cable",
+   "pattern": "row",
+   "primary": "back",
+   "secondary": [
+    "biceps"
+   ],
+   "level": 2
+  },
+  {
+   "name": "تجديف سيل",
+   "en": "Seal Row",
+   "equipment": "bar",
+   "pattern": "row",
+   "primary": "back",
+   "secondary": [
+    "biceps"
+   ],
+   "level": 3
+  },
+  {
+   "name": "تجديف ميدوز",
+   "en": "Meadows Row",
+   "equipment": "bar",
+   "pattern": "row",
+   "primary": "back",
+   "secondary": [
+    "biceps"
+   ],
+   "level": 3
+  },
+  {
+   "name": "فتح مطاطة للخلف",
+   "en": "Band Pull-Apart",
+   "equipment": "band",
+   "pattern": "row",
+   "primary": "shoulders",
+   "secondary": [
+    "back"
+   ],
+   "level": 1
+  },
+  {
+   "name": "عقلة قبضة ضيقة",
+   "en": "Close Grip Chin-up",
+   "equipment": "pullbar",
+   "pattern": "pull",
+   "primary": "back",
+   "secondary": [
+    "biceps"
+   ],
+   "level": 3
+  },
+  {
+   "name": "سحب علوي قبضة واسعة",
+   "en": "Wide Grip Lat Pulldown",
+   "equipment": "lat",
+   "pattern": "pull",
+   "primary": "back",
+   "secondary": [
+    "biceps"
+   ],
+   "level": 1
+  },
+  {
+   "name": "سحب علوي قبضة عكسية",
+   "en": "Reverse Grip Lat Pulldown",
+   "equipment": "lat",
+   "pattern": "pull",
+   "primary": "back",
+   "secondary": [
+    "biceps"
+   ],
+   "level": 2
+  },
+  {
+   "name": "تجديف تي بار",
+   "en": "T-Bar Row",
+   "equipment": "bar",
+   "pattern": "row",
+   "primary": "back",
+   "secondary": [
+    "biceps"
+   ],
+   "level": 2
+  },
+  {
+   "name": "تجديف دمبل بدعم الصدر",
+   "en": "Chest Supported Dumbbell Row",
+   "equipment": "db",
+   "pattern": "row",
+   "primary": "back",
+   "secondary": [
+    "biceps"
+   ],
+   "level": 2
+  },
+  {
+   "name": "تجديف بندلاي",
+   "en": "Pendlay Row",
+   "equipment": "bar",
+   "pattern": "row",
+   "primary": "back",
+   "secondary": [
+    "biceps"
+   ],
+   "level": 3
+  },
+  {
+   "name": "سحب علوي بذراع واحدة",
+   "en": "Single Arm Lat Pulldown",
+   "equipment": "cable",
+   "pattern": "pull",
+   "primary": "back",
+   "secondary": [
+    "biceps"
+   ],
+   "level": 2
+  },
+  {
+   "name": "تجديف كيتل بيل",
+   "en": "Kettlebell Row",
+   "equipment": "kb",
+   "pattern": "row",
+   "primary": "back",
+   "secondary": [
+    "biceps"
+   ],
+   "level": 2
+  },
+  {
+   "name": "لاندماين برس",
+   "en": "Landmine Press",
+   "equipment": "bar",
+   "pattern": "ohp",
+   "primary": "shoulders",
+   "secondary": [
+    "chest",
+    "triceps"
+   ],
+   "level": 2
+  },
+  {
+   "name": "رفع أمامي بقرص",
+   "en": "Plate Front Raise",
+   "equipment": "plate",
+   "pattern": "front",
+   "primary": "shoulders",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "رفرفة خلفي كابل",
+   "en": "Reverse Cable Fly",
+   "equipment": "cable",
+   "pattern": "fly",
+   "primary": "shoulders",
+   "secondary": [
+    "back"
+   ],
+   "level": 2
+  },
+  {
+   "name": "ضغط أكتاف دمبل جالس",
+   "en": "Seated Dumbbell Shoulder Press",
+   "equipment": "db",
+   "pattern": "ohp",
+   "primary": "shoulders",
+   "secondary": [
+    "triceps"
+   ],
+   "level": 1
+  },
+  {
+   "name": "رفع أمامي كابل",
+   "en": "Cable Front Raise",
+   "equipment": "cable",
+   "pattern": "front",
+   "primary": "shoulders",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "رفرفة جانبي مائلة",
+   "en": "Lean Away Lateral Raise",
+   "equipment": "db",
+   "pattern": "lat",
+   "primary": "shoulders",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "رفرفة خلفي آلة",
+   "en": "Machine Reverse Fly",
+   "equipment": "pec",
+   "pattern": "fly",
+   "primary": "shoulders",
+   "secondary": [
+    "back"
+   ],
+   "level": 1
+  },
+  {
+   "name": "ضغط كيتل بيل",
+   "en": "Kettlebell Press",
+   "equipment": "kb",
+   "pattern": "ohp",
+   "primary": "shoulders",
+   "secondary": [
+    "triceps"
+   ],
+   "level": 2
+  },
+  {
+   "name": "فيس بول بالمطاطة",
+   "en": "Band Face Pull",
+   "equipment": "band",
+   "pattern": "row",
+   "primary": "shoulders",
+   "secondary": [
+    "back"
+   ],
+   "level": 1
+  },
+  {
+   "name": "سبايدر كيرل",
+   "en": "Spider Curl",
+   "equipment": "db",
+   "pattern": "curl",
+   "primary": "biceps",
+   "secondary": [
+    "forearms"
+   ],
+   "level": 2
+  },
+  {
+   "name": "كيرل زوتمان",
+   "en": "Zottman Curl",
+   "equipment": "db",
+   "pattern": "curl",
+   "primary": "biceps",
+   "secondary": [
+    "forearms"
+   ],
+   "level": 2
+  },
+  {
+   "name": "كيرل مطاطة",
+   "en": "Band Biceps Curl",
+   "equipment": "band",
+   "pattern": "curl",
+   "primary": "biceps",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "كيرل بار EZ",
+   "en": "EZ Bar Curl",
+   "equipment": "ez",
+   "pattern": "curl",
+   "primary": "biceps",
+   "secondary": [
+    "forearms"
+   ],
+   "level": 1
+  },
+  {
+   "name": "كيرل هامر بالحبل",
+   "en": "Cable Rope Hammer Curl",
+   "equipment": "cable",
+   "pattern": "curl",
+   "primary": "biceps",
+   "secondary": [
+    "forearms"
+   ],
+   "level": 1
+  },
+  {
+   "name": "دراج كيرل",
+   "en": "Drag Curl",
+   "equipment": "bar",
+   "pattern": "curl",
+   "primary": "biceps",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "كيرل بايزيان كابل",
+   "en": "Bayesian Cable Curl",
+   "equipment": "cable",
+   "pattern": "curl",
+   "primary": "biceps",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "ترايسبس خلف الرأس بار EZ",
+   "en": "EZ Bar Overhead Extension",
+   "equipment": "ez",
+   "pattern": "triover",
+   "primary": "triceps",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "ترايسبس بالمطاطة",
+   "en": "Band Triceps Pushdown",
+   "equipment": "band",
+   "pattern": "tri",
+   "primary": "triceps",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "بوش داون كابل بذراع واحدة",
+   "en": "Single Arm Cable Pushdown",
+   "equipment": "cable",
+   "pattern": "tri",
+   "primary": "triceps",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "بوش داون قبضة عكسية",
+   "en": "Reverse Grip Pushdown",
+   "equipment": "cable",
+   "pattern": "tri",
+   "primary": "triceps",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "جي إم برس",
+   "en": "JM Press",
+   "equipment": "bar",
+   "pattern": "press",
+   "primary": "triceps",
+   "secondary": [
+    "chest"
+   ],
+   "level": 3
+  },
+  {
+   "name": "تيت برس",
+   "en": "Tate Press",
+   "equipment": "db",
+   "pattern": "triover",
+   "primary": "triceps",
+   "secondary": [],
+   "level": 3
+  },
+  {
+   "name": "ثني جانبي كابل",
+   "en": "Cable Side Bend",
+   "equipment": "cable",
+   "pattern": "crunch",
+   "primary": "abs",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "ثني جانبي دمبل",
+   "en": "Dumbbell Side Bend",
+   "equipment": "db",
+   "pattern": "crunch",
+   "primary": "abs",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "مشي زيرشر",
+   "en": "Zercher Carry",
+   "equipment": "bar",
+   "pattern": "carry",
+   "primary": "fullbody",
+   "secondary": [
+    "abs",
+    "quads"
+   ],
+   "level": 3
+  },
+  {
+   "name": "ويند ميل بالكيتل بيل",
+   "en": "Kettlebell Windmill",
+   "equipment": "kb",
+   "pattern": "reach",
+   "primary": "fullbody",
+   "secondary": [
+    "abs",
+    "shoulders"
+   ],
+   "level": 3
+  },
+  {
+   "name": "نط الحبل بخطوة الملاكم",
+   "en": "Jump Rope Boxer Step",
+   "equipment": "rope",
+   "pattern": "jack",
+   "primary": "full",
+   "secondary": [],
+   "level": 1
+  }
+ ]
+}

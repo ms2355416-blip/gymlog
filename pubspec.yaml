@@ -1,9 +1,9 @@
 name: gymlog
 description: Gym Log
 publish_to: 'none'
-version: 1.8.0+9
+version: 1.9.0+10
 environment:
-  sdk: '>=3.0.0 <4.0.0'
+  sdk: '>=3.10.7 <4.0.0'
 dependencies:
   flutter:
     sdk: flutter
@@ -17,13 +17,22 @@ dependencies:
   flutter_local_notifications: 17.2.4
   timezone: ^0.9.4
   google_mlkit_text_recognition: ^0.15.0
+  llamadart: ^0.17.5
+  sqflite: ^2.3.0
+  crypto: ^3.0.3
+  ffi: ^2.1.0
+  package_info_plus: '>=8.0.0 <11.0.0'
+  wakelock_plus: ^1.2.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  sqflite_common_ffi: ^2.3.0
   flutter_launcher_icons: ^0.13.1
   flutter_native_splash: ^2.4.0
 flutter:
   uses-material-design: true
+  assets:
+    - assets/kb/
 flutter_launcher_icons:
   android: true
   ios: false
@@ -36,3 +45,7 @@ flutter_native_splash:
   android_12:
     color: '#0D1117'
     image: assets/icon-foreground.png
+hooks:
+  user_defines:
+    llamadart:
+      llamadart_native_runtimes: [llama_cpp]
