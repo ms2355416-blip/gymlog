@@ -41,49 +41,45 @@ jobs:
           flutter create --platforms=android --project-name gymlog --org com.gymlog "$RUNNER_TEMP/scaffold"
           rm -rf android
           cp -r "$RUNNER_TEMP/scaffold/android" android
-          M=android/app/src/main/AndroidManifest.xml
-          sed -i 's#android:label="gymlog"#android:label="جيم لوج"#' $M
-          sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET"/>\n    <uses-permission android:name="android.permission.CAMERA"/>\n    <uses-feature android:name="android.hardware.camera" android:required="false"/>\n    <uses-feature android:name="android.hardware.camera.flash" android:required="false"/>\n    <application#' $M
-          # --- الإشعارات: صلاحيات + مستقبلات الجدولة ---
-          sed -i 's#<application#<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>\n    <uses-permission android:name="android.permission.VIBRATE"/>\n    <application#' $M
-          sed -i 's#</application>#    <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver"/>\n        <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver">\n            <intent-filter>\n                <action android:name="android.intent.action.BOOT_COMPLETED"/>\n                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>\n                <action android:name="android.intent.action.QUICKBOOT_POWERON"/>\n                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/>\n            </intent-filter>\n        </receiver>\n    </application>#' $M
-          if [ -f android/app/build.gradle.kts ]; then
-            sed -i '0,/^android {/s//android {\n    lint {\n        checkReleaseBuilds = false\n        abortOnError = false\n    }/' android/app/build.gradle.kts
-            sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 24/' android/app/build.gradle.kts
-            # --- الإشعارات: core library desugaring ---
-            sed -i '0,/compileOptions {/s//compileOptions {\n        isCoreLibraryDesugaringEnabled = true/' android/app/build.gradle.kts
-            printf '\ndependencies {\n    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")\n}\n' >> android/app/build.gradle.kts
-            # --- إيقاف R8 (ML Kit بيكسّره) ---
-            sed -i '0,/release {/s//release {\n            isMinifyEnabled = false\n            isShrinkResources = false/' android/app/build.gradle.kts
-          else
-            sed -i '0,/^android {/s//android {\n    lint {\n        checkReleaseBuilds false\n        abortOnError false\n    }/' android/app/build.gradle
-            sed -i 's/minSdkVersion flutter.minSdkVersion/minSdkVersion 24/' android/app/build.gradle
-            sed -i '0,/compileOptions {/s//compileOptions {\n        coreLibraryDesugaringEnabled true/' android/app/build.gradle
-            printf "\ndependencies {\n    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'\n}\n" >> android/app/build.gradle
-            sed -i '0,/release {/s//release {\n            minifyEnabled false\n            shrinkResources false/' android/app/build.gradle
-          fi
-          echo "--- manifest ---"; cat $M
+          python3 tools/patch_android.py
+      - name: Restore signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then echo "::error::أضف secret باسم KEYSTORE_BASE64 (بدونه التحديث مش هيتثبت فوق القديم)"; exit 1; fi
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.p12"
       - run: flutter pub get
       - run: dart run flutter_launcher_icons
       - run: dart run flutter_native_splash:create
-      - name: Analyze code (errors only)
-        continue-on-error: true
+      - name: Analyze (errors fail the build)
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - name: Tests
         run: |
-          flutter analyze --no-fatal-infos --no-fatal-warnings > analyze.log 2>&1 || true
-          grep -E "error" analyze.log | head -30 > errs.txt || true
-          while IFS= read -r l; do echo "::error::$l"; done < errs.txt
-          { echo '### Dart errors'; echo '```'; cat errs.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          sudo apt-get update -qq && sudo apt-get install -y -qq libsqlite3-dev
+          flutter test
       - name: Flutter doctor
         continue-on-error: true
         run: flutter doctor -v
       - name: Build APK (with one retry)
+        env:
+          KEYSTORE_PATH: ${{ runner.temp }}/release.p12
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           set -o pipefail
           for i in 1 2; do
-            if flutter build apk --release --dart-define=FDC_KEY="${{ secrets.FDC_KEY }}" --dart-define=WORKOUTX_KEY="${{ secrets.WORKOUTX_KEY }}" --dart-define=EDAMAM_ID="${{ secrets.EDAMAM_ID }}" --dart-define=EDAMAM_KEY="${{ secrets.EDAMAM_KEY }}" 2>&1 | tee build.log; then break; fi
+            if flutter build apk --release --target-platform android-arm64 --build-number=$((1000 + ${{ github.run_number }})) --dart-define=UPDATE_REPO="${{ github.repository }}" --dart-define=FDC_KEY="${{ secrets.FDC_KEY }}" --dart-define=WORKOUTX_KEY="${{ secrets.WORKOUTX_KEY }}" --dart-define=EDAMAM_ID="${{ secrets.EDAMAM_ID }}" --dart-define=EDAMAM_KEY="${{ secrets.EDAMAM_KEY }}" 2>&1 | tee build.log; then break; fi
             echo "محاولة $i فشلت - إعادة المحاولة بعد 20 ثانية"; sleep 20
           done
           test -f build/app/outputs/flutter-apk/app-release.apk
+      - name: Verify signing certificate
+        run: |
+          S=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          got=$("$S" verify --print-certs build/app/outputs/flutter-apk/app-release.apk | grep -m1 "SHA-256 digest" | awk '{print $NF}')
+          want=$(cat tools/signing_cert.sha256)
+          echo "cert: $got"
+          [ "$got" = "$want" ] || { echo "::error::الـ APK متوقع بمفتاح مختلف"; exit 1; }
       - name: Show build errors
         if: failure()
         run: |
@@ -100,4 +96,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp build/app/outputs/flutter-apk/app-release.apk gymlog.apk
-          gh release create "build-${{ github.run_number }}" gymlog.apk --title "Gym Log build ${{ github.run_number }}" --notes "APK جاهز للتثبيت من الموبايل"
+          gh release create "build-${{ github.run_number }}" gymlog.apk --title "Gym Log build ${{ github.run_number }}" --notes-file CHANGELOG.md
