@@ -1,5 +1,149 @@
 {
  "patterns": {
+  "jawiso": {
+   "title": "ثبات الفك بمقاومة خفيفة",
+   "steps": [
+    "اقعد مستقيم وفكك مرتاح",
+    "حط إيدك على الذقن وقاوم الحركة بضغط خفيف من غير ما الفك يتحرك",
+    "اثبت 5 ثواني وارتاح، وكرر 5 مرات"
+   ],
+   "mistakes": [
+    "الضغط بقوة",
+    "الاستمرار مع ألم أو طقطقة"
+   ]
+  },
+  "jawmob": {
+   "title": "حركة هادية للفك والذقن",
+   "steps": [
+    "اقعد مستقيم وكتافك مرتاحة",
+    "اتحرك ببطء في المدى المريح بس",
+    "ارجع لوضع البداية وكرر 5 إلى 10 مرات"
+   ],
+   "mistakes": [
+    "فتح الفم أو مد الرقبة لآخرهم بعنف",
+    "العض على الأسنان أثناء الحركة"
+   ]
+  },
+  "heeldrop": {
+   "title": "نزول الكعب البطيء",
+   "steps": [
+    "قف بمشط القدم على درجة وامسك في حاجة ثابتة",
+    "اطلع بالرجلين، وانقل وزنك على الرجل المصابة أو المستهدفة",
+    "انزل بالكعب ببطء في 3 ثواني، وكرر 3 مجموعات 10 إلى 15"
+   ],
+   "mistakes": [
+    "النزول بسرعة أو بالارتداد",
+    "زيادة الحمل فجأة"
+   ]
+  },
+  "calfiso": {
+   "title": "ثبات السمانة",
+   "steps": [
+    "قف واسند إيدك على الحائط",
+    "ارفع كعبك لنص المدى تقريبًا",
+    "اثبت 30 إلى 45 ثانية وكرر 3 إلى 5 مرات"
+   ],
+   "mistakes": [
+    "كتم النفس",
+    "الاستمرار مع ألم شديد"
+   ]
+  },
+  "kneeiso": {
+   "title": "ثبات فرد الركبة",
+   "steps": [
+    "اضبط الجهاز والركبة مثنية حوالي 60 درجة",
+    "ادفع واثبت بقوة متوسطة من غير ما تقفل الركبة",
+    "اثبت 30 إلى 45 ثانية وكرر 3 إلى 5 مرات"
+   ],
+   "mistakes": [
+    "وزن أكبر من قدرتك",
+    "الدفع المفاجئ"
+   ]
+  },
+  "declinesq": {
+   "title": "سكوات على منحدر",
+   "steps": [
+    "قف على سطح مائل وكعبك لفوق",
+    "انزل ببطء في 3 ثواني لحد المدى المريح",
+    "اطلع بهدوء، وكرر 3 مجموعات 8 إلى 15"
+   ],
+   "mistakes": [
+    "النزول بسرعة",
+    "تجاهل ألم يزيد مع التكرار أو تاني يوم"
+   ]
+  },
+  "hambr": {
+   "title": "ثبات الكوبري الطويل",
+   "steps": [
+    "نام على ظهرك وكعوبك بعيدة شوية عن الحوض",
+    "ارفع الحوض واضغط بالكعبين",
+    "اثبت 20 إلى 45 ثانية وكرر 3 إلى 5 مرات"
+   ],
+   "mistakes": [
+    "تقويس أسفل الظهر",
+    "الاستمرار مع شد حاد"
+   ]
+  },
+  "wrist": {
+   "title": "حركة الرسغ البطيئة",
+   "steps": [
+    "اسند ساعدك على ترابيزة وإيدك بره الحافة",
+    "ابدأ بوزن خفيف وساعد بالإيد التانية في الرجوع",
+    "انزل ببطء في 3 ثواني أو اثبت 30 ثانية حسب التمرين"
+   ],
+   "mistakes": [
+    "وزن تقيل من الأول",
+    "تحريك الكوع والكتف"
+   ]
+  },
+  "forerot": {
+   "title": "لف الساعد",
+   "steps": [
+    "اسند ساعدك وامسك الدمبل من طرف واحد",
+    "لف كفك لفوق ولتحت ببطء",
+    "كرر 2 إلى 3 مجموعات 10 إلى 15"
+   ],
+   "mistakes": [
+    "المرجحة",
+    "استخدام الكتف"
+   ]
+  },
+  "fingers": {
+   "title": "فتح الأصابع",
+   "steps": [
+    "لف المطاطة حوالين الأصابع والإبهام",
+    "افتح إيدك ببطء ضد المقاومة",
+    "ارجع ببطء وكرر 15 إلى 20 مرة"
+   ],
+   "mistakes": [
+    "مطاطة مشدودة زيادة",
+    "الحركة السريعة"
+   ]
+  },
+  "hang": {
+   "title": "التعليق على البار",
+   "steps": [
+    "امسك البار بقبضة كاملة",
+    "اتعلق وكتافك متحكم فيها ورجلك قريبة من الأرض",
+    "ابدأ بـ10 إلى 20 ثانية وزود بالتدريج"
+   ],
+   "mistakes": [
+    "النزول بنطة",
+    "التعليق مع ألم في الكتف"
+   ]
+  },
+  "cuff": {
+   "title": "دوران الكتف",
+   "steps": [
+    "ثبّت المطاطة في مستوى الكوع",
+    "الكوع لازق في جنبك ومثني 90 درجة",
+    "لف الساعد ببطء وارجع ببطء، 2 إلى 3 مجموعات 12 إلى 15"
+   ],
+   "mistakes": [
+    "بعد الكوع عن الجسم",
+    "لف الجذع بدل الكتف"
+   ]
+  },
   "press": {
    "title": "حركة ضغط",
    "steps": [
@@ -4891,6 +5035,278 @@
    "equipment": "rope",
    "pattern": "jack",
    "primary": "full",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "ثبات الرقبة للأمام باليد",
+   "en": "Front Neck Isometric Hold",
+   "equipment": "none",
+   "pattern": "neck",
+   "primary": "neck",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "ثبات الرقبة للخلف باليد",
+   "en": "Rear Neck Isometric Hold",
+   "equipment": "none",
+   "pattern": "neck",
+   "primary": "neck",
+   "secondary": [
+    "back"
+   ],
+   "level": 1
+  },
+  {
+   "name": "ثبات الرقبة الجانبي باليد",
+   "en": "Side Neck Isometric Hold",
+   "equipment": "none",
+   "pattern": "neck",
+   "primary": "neck",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "رفع الرأس وأنت نايم",
+   "en": "Supine Neck Curl",
+   "equipment": "none",
+   "pattern": "neck",
+   "primary": "neck",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "إطالة جانب الرقبة",
+   "en": "Side Neck Stretch",
+   "equipment": "none",
+   "pattern": "neck",
+   "primary": "neck",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "إطالة أعلى الترابيس",
+   "en": "Upper Trapezius Stretch",
+   "equipment": "none",
+   "pattern": "neck",
+   "primary": "neck",
+   "secondary": [
+    "back"
+   ],
+   "level": 1
+  },
+  {
+   "name": "فتح الفم بمقاومة خفيفة",
+   "en": "Resisted Jaw Opening",
+   "equipment": "none",
+   "pattern": "jawiso",
+   "primary": "neck",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "قفل الفم بمقاومة خفيفة",
+   "en": "Resisted Jaw Closing",
+   "equipment": "none",
+   "pattern": "jawiso",
+   "primary": "neck",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "تحريك الفك للجنب بمقاومة",
+   "en": "Resisted Lateral Jaw Movement",
+   "equipment": "none",
+   "pattern": "jawiso",
+   "primary": "neck",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "فتح الفم واللسان على سقف الحلق",
+   "en": "Tongue-Up Jaw Opening",
+   "equipment": "none",
+   "pattern": "jawmob",
+   "primary": "neck",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "وضع راحة الفك",
+   "en": "Jaw Relaxation Position",
+   "equipment": "none",
+   "pattern": "jawmob",
+   "primary": "neck",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "جو لاين رفع الذقن للسقف",
+   "en": "Chin Lift",
+   "equipment": "none",
+   "pattern": "jawmob",
+   "primary": "neck",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "جو لاين سحب الذقن نايم",
+   "en": "Supine Chin Tuck",
+   "equipment": "none",
+   "pattern": "neck",
+   "primary": "neck",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "نزول الكعب البطيء لوتر أخيل",
+   "en": "Eccentric Heel Drop",
+   "equipment": "none",
+   "pattern": "heeldrop",
+   "primary": "calves",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "نزول الكعب بركبة مثنية",
+   "en": "Bent Knee Eccentric Heel Drop",
+   "equipment": "none",
+   "pattern": "heeldrop",
+   "primary": "calves",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "ثبات السمانة لوتر أخيل",
+   "en": "Isometric Calf Hold",
+   "equipment": "none",
+   "pattern": "calfiso",
+   "primary": "calves",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "ثبات فرد الركبة لوتر الرضفة",
+   "en": "Isometric Leg Extension Hold",
+   "equipment": "legx",
+   "pattern": "kneeiso",
+   "primary": "quads",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "سكوات على منحدر لوتر الرضفة",
+   "en": "Decline Squat for Patellar Tendon",
+   "equipment": "none",
+   "pattern": "declinesq",
+   "primary": "quads",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 2
+  },
+  {
+   "name": "ثبات كوبري طويل لوتر الخلفية",
+   "en": "Long Lever Bridge Hold",
+   "equipment": "none",
+   "pattern": "hambr",
+   "primary": "hams",
+   "secondary": [
+    "glutes"
+   ],
+   "level": 2
+  },
+  {
+   "name": "رفع سمانة بطيء وثقيل",
+   "en": "Heavy Slow Calf Raise",
+   "equipment": "db",
+   "pattern": "calf",
+   "primary": "calves",
+   "secondary": [],
+   "level": 2
+  },
+  {
+   "name": "مد الرسغ البطيء لوتر الكوع",
+   "en": "Eccentric Wrist Extension",
+   "equipment": "db",
+   "pattern": "wrist",
+   "primary": "forearms",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "ثني الرسغ البطيء لوتر الكوع",
+   "en": "Eccentric Wrist Flexion",
+   "equipment": "db",
+   "pattern": "wrist",
+   "primary": "forearms",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "ثبات مد الرسغ",
+   "en": "Isometric Wrist Extension",
+   "equipment": "db",
+   "pattern": "wrist",
+   "primary": "forearms",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "لف الساعد بالدمبل",
+   "en": "Forearm Pronation Supination",
+   "equipment": "db",
+   "pattern": "forerot",
+   "primary": "forearms",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "فتح الأصابع بالمطاطة",
+   "en": "Band Finger Extension",
+   "equipment": "band",
+   "pattern": "fingers",
+   "primary": "forearms",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "التعليق على العقلة",
+   "en": "Dead Hang",
+   "equipment": "pullbar",
+   "pattern": "hang",
+   "primary": "forearms",
+   "secondary": [
+    "back",
+    "shoulders"
+   ],
+   "level": 1
+  },
+  {
+   "name": "دوران خارجي للكتف بالمطاطة",
+   "en": "Band External Rotation",
+   "equipment": "band",
+   "pattern": "cuff",
+   "primary": "shoulders",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "دوران داخلي للكتف بالمطاطة",
+   "en": "Band Internal Rotation",
+   "equipment": "band",
+   "pattern": "cuff",
+   "primary": "shoulders",
+   "secondary": [],
+   "level": 1
+  },
+  {
+   "name": "رفع الكتف المائل لوتر الكتف",
+   "en": "Scaption Raise",
+   "equipment": "db",
+   "pattern": "lat",
+   "primary": "shoulders",
    "secondary": [],
    "level": 1
   }

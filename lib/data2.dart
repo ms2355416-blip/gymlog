@@ -198,7 +198,36 @@ Cable Side Bend|ثني جانبي كابل|cable|crunch|abs||1|
 Dumbbell Side Bend|ثني جانبي دمبل|db|crunch|abs||1|
 Zercher Carry|مشي زيرشر|bar|carry|fullbody|abs,quads|3|
 Kettlebell Windmill|ويند ميل بالكيتل بيل|kb|reach|fullbody|abs,shoulders|3|mob
-Jump Rope Boxer Step|نط الحبل بخطوة الملاكم|rope|jack|full||1|''';
+Jump Rope Boxer Step|نط الحبل بخطوة الملاكم|rope|jack|full||1|
+Front Neck Isometric Hold|ثبات الرقبة للأمام باليد|none|neck|neck||1|stab
+Rear Neck Isometric Hold|ثبات الرقبة للخلف باليد|none|neck|neck|back|1|stab
+Side Neck Isometric Hold|ثبات الرقبة الجانبي باليد|none|neck|neck||1|stab
+Supine Neck Curl|رفع الرأس وأنت نايم|none|neck|neck||2|
+Side Neck Stretch|إطالة جانب الرقبة|none|neck|neck||1|mob
+Upper Trapezius Stretch|إطالة أعلى الترابيس|none|neck|neck|back|1|mob
+Resisted Jaw Opening|فتح الفم بمقاومة خفيفة|none|jawiso|neck||1|jaw
+Resisted Jaw Closing|قفل الفم بمقاومة خفيفة|none|jawiso|neck||1|jaw
+Resisted Lateral Jaw Movement|تحريك الفك للجنب بمقاومة|none|jawiso|neck||1|jaw
+Tongue-Up Jaw Opening|فتح الفم واللسان على سقف الحلق|none|jawmob|neck||1|jaw
+Jaw Relaxation Position|وضع راحة الفك|none|jawmob|neck||1|jaw
+Chin Lift|جو لاين رفع الذقن للسقف|none|jawmob|neck||1|jaw
+Supine Chin Tuck|جو لاين سحب الذقن نايم|none|neck|neck||1|jaw
+Eccentric Heel Drop|نزول الكعب البطيء لوتر أخيل|none|heeldrop|calves||1|tendon
+Bent Knee Eccentric Heel Drop|نزول الكعب بركبة مثنية|none|heeldrop|calves||1|tendon
+Isometric Calf Hold|ثبات السمانة لوتر أخيل|none|calfiso|calves||1|tendon
+Isometric Leg Extension Hold|ثبات فرد الركبة لوتر الرضفة|legx|kneeiso|quads||2|tendon
+Decline Squat for Patellar Tendon|سكوات على منحدر لوتر الرضفة|none|declinesq|quads|glutes|2|tendon
+Long Lever Bridge Hold|ثبات كوبري طويل لوتر الخلفية|none|hambr|hams|glutes|2|tendon
+Heavy Slow Calf Raise|رفع سمانة بطيء وثقيل|db|calf|calves||2|tendon
+Eccentric Wrist Extension|مد الرسغ البطيء لوتر الكوع|db|wrist|forearms||1|tendon
+Eccentric Wrist Flexion|ثني الرسغ البطيء لوتر الكوع|db|wrist|forearms||1|tendon
+Isometric Wrist Extension|ثبات مد الرسغ|db|wrist|forearms||1|tendon
+Forearm Pronation Supination|لف الساعد بالدمبل|db|forerot|forearms||1|tendon
+Band Finger Extension|فتح الأصابع بالمطاطة|band|fingers|forearms||1|tendon
+Dead Hang|التعليق على العقلة|pullbar|hang|forearms|back,shoulders|1|tendon
+Band External Rotation|دوران خارجي للكتف بالمطاطة|band|cuff|shoulders||1|tendon
+Band Internal Rotation|دوران داخلي للكتف بالمطاطة|band|cuff|shoulders||1|tendon
+Scaption Raise|رفع الكتف المائل لوتر الكتف|db|lat|shoulders||1|tendon''';
 const List<List<String>> learnMore=[
   ['النوم والاستشفاء', 'العضلات بتتبني وانت نايم مش وانت بتتمرن. النوم من 7 لـ 9 ساعات بيرفع هرمون النمو وبيحسّن الاستشفاء والتركيز والأداء.\nنصايح: ثبّت ميعاد نوم، قلّل الشاشات قبل النوم بساعة، وابعد عن الكافيين بعد العصر. قلة النوم بتزوّد الجوع وبتقلّل قوتك.'],
   ['الإحماء والتبريد', 'الإحماء 5–10 دقايق (كارديو خفيف + حركات مرونة) بيجهّز المفاصل والعضلات ويقلّل خطر الإصابة. قبل التمرين الثقيل اعمل 1–2 مجموعة تسخين بوزن خفيف.\nالتبريد: مشي هادي وتمدد خفيف بعد التمرين بيساعد الجسم يرجع لحالته الطبيعية.'],

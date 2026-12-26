@@ -6,29 +6,15 @@ import 'nut.dart' show meals;
 /// أقسام لوحة التحكم الإضافية في الصفحة الرئيسية.
 /// كل القيم من بيانات المستخدم المسجلة فعلًا، وما لم يُسجَّل يظهر "—" ولا يُخمَّن.
 Widget dashExtra(BuildContext c, {required List foods, required Map goals}) {
-  double sm(String k) => foods.fold(0.0, (a, x) => a + num0(x[k]));
   return Column(children: [
-    _macros(c, sm, goals),
     _mealsCard(c, foods),
     _dayLog(c),
     _weekly(c),
   ]);
 }
 
-Widget _macros(BuildContext c, double Function(String) sm, Map g) => card(
-    c,
-    Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text('الماكروز اليوم', style: TextStyle(fontWeight: FontWeight.w700, color: c.tx)),
-      gap(10),
-      progBar(c, 'بروتين', sm('p'), num0(g['p']), 'جم', col: kGood),
-      progBar(c, 'كربوهيدرات', sm('c'), num0(g['c']), 'جم'),
-      progBar(c, 'دهون', sm('f'), num0(g['f']), 'جم', col: kWarn),
-    ]));
-
 Widget _mealsCard(BuildContext c, List foods) {
-  if (foods.isEmpty) {
-    return card(c, emptyState(c, Icons.restaurant_menu, 'لسه مسجلتش أكل النهاردة', 'سجّل وجبة أو امسح باركود منتج', action: 'أضف وجبة', onTap: () => store.go(2, n: 1)));
-  }
+  if (foods.isEmpty) return const SizedBox.shrink();
   return card(
       c,
       Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

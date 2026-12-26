@@ -13,6 +13,7 @@ import 'foodsearch.dart';
 import 'bulk.dart' show BulkAddPage;
 import 'kcal.dart';
 import 'nut.dart' show calcM, mealNow, showFood;
+import 'search.dart';
 import 'store.dart';
 import 'strength.dart';
 import 'ui.dart';
@@ -383,17 +384,20 @@ class _AP extends State<AssistantPage> {
 
   static List<List<String>>? _exIdx;
   Ex? _findEx(String n) {
-    _exIdx ??= [for (final e in EXS) [normAr(e.n), normAr(e.en)]];
+    _exIdx ??= [for (final e in EXS) [for (final x in exNames(e)) normAr(x)]];
     final qt = n.split(' ').map(_s).where((w) => w.length >= 2).toSet();
     Ex? best;
     var bs = 0.0;
     for (var i = 0; i < EXS.length; i++) {
-      final en = _exIdx![i][0], el = _exIdx![i][1];
+      final names = _exIdx![i];
+      final en = names.first, el = names.last;
       var sc = 0.0;
       if (en.length >= 3 && n.contains(en)) {
         sc = 10 + en.length / 10;
       } else if (el.length >= 4 && n.contains(el)) {
         sc = 10 + el.length / 10;
+      } else if (names.skip(1).any((a) => a.length >= 6 && n.contains(a))) {
+        sc = 9 + names.skip(1).where(n.contains).fold<int>(0, (m, a) => a.length > m ? a.length : m) / 10;
       } else {
         final tk = en.split(' ').map(_s).where((w) => w.length >= 2).toList();
         if (tk.isEmpty) continue;

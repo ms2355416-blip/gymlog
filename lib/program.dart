@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'data.dart';
-import 'foodsearch.dart' show normAr, toNum;
+import 'foodsearch.dart' show toNum;
 import 'history2.dart';
 import 'live.dart';
+import 'search.dart';
 import 'store.dart';
 import 'ui.dart';
 import 'work.dart' show showEx;
@@ -196,8 +197,7 @@ class _PS extends State<_Picker> {
 
   @override
   Widget build(BuildContext c) {
-    final f = normAr(q.text);
-    var l = EXS.where((e) => (mu == null || e.pri == mu) && (f.isEmpty || normAr(e.n).contains(f) || normAr(e.en).contains(f))).toList();
+    var l = searchEx(EXS, q.text).where((e) => mu == null || e.pri == mu).toList();
     final total = l.length;
     l = l.take(60).toList();
     return SafeArea(

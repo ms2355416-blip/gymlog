@@ -78,7 +78,7 @@ String timeOf(dynamic id) {
 
 double _sumOn(String date, String key) => store.foods.where((x) => x['date'] == date).fold(0.0, (a, x) => a + num0(x[key]));
 
-/// تفاصيل السعرات (key='k') أو البروتين (key='p') لليوم.
+/// تفاصيل السعرات (k) أو البروتين (p) أو الكارب (c) أو الدهون (f) لليوم.
 void showMacroDetails(BuildContext c, String key) {
   showModalBottomSheet(
       context: c,
@@ -97,12 +97,15 @@ class _MacroSheet extends StatelessWidget {
   Widget build(BuildContext c) {
     final isK = mk == 'k';
     final unit = isK ? 'سعرة' : 'جم';
-    final goal = num0(store.goals[isK ? 'kcal' : 'p']);
+    final name = const {'k': 'سعرات', 'p': 'بروتين', 'c': 'كارب', 'f': 'دهون'}[mk]!;
+    final title = isK ? 'تفاصيل السعرات' : 'تفاصيل ${const {'p': 'البروتين', 'c': 'الكارب', 'f': 'الدهون'}[mk]}';
+    final goal = num0(store.goals[isK ? 'kcal' : mk]);
+    final tone = {'k': kAc, 'p': kGood, 'c': c.carbFg, 'f': kWarn}[mk]!;
     final t = today();
     final F = store.foods.where((x) => x['date'] == t).toList()..sort((a, b) => num0(a['id']).compareTo(num0(b['id'])));
     final tot = F.fold(0.0, (a, x) => a + num0(x[mk]));
     final over = isK && goal > 0 && tot > goal;
-    final col = over ? kBad : (isK ? kAc : kGood);
+    final col = over ? kBad : tone;
     final remK = num0(store.goals['kcal']) - _sumOn(t, 'k');
     final remP = num0(store.goals['p']) - _sumOn(t, 'p');
     final remC = num0(store.goals['c']) - _sumOn(t, 'c');
@@ -119,7 +122,7 @@ class _MacroSheet extends StatelessWidget {
               Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: c.ln, borderRadius: BorderRadius.circular(2)))),
               gap(12),
               Row(children: [
-                Expanded(child: Text(isK ? 'تفاصيل السعرات' : 'تفاصيل البروتين', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: c.tx))),
+                Expanded(child: Text(title, style: TextStyle(fontFamily: kHead, fontSize: 20, fontWeight: FontWeight.w800, color: c.tx))),
                 IconButton(onPressed: () => Navigator.pop(c), icon: Icon(Icons.close, color: c.mu))
               ]),
               // الرقم الكبير
@@ -128,7 +131,7 @@ class _MacroSheet extends StatelessWidget {
                       tween: Tween<double>(begin: 0, end: tot),
                       duration: const Duration(milliseconds: 650),
                       curve: Curves.easeOutCubic,
-                      builder: (_, v, __) => Text('${v.round()}', style: TextStyle(fontSize: 46, fontWeight: FontWeight.w900, color: col)))),
+                      builder: (_, v, __) => Text('${v.round()}', style: TextStyle(fontFamily: kHead, fontSize: 46, fontWeight: FontWeight.w900, color: col)))),
               Center(child: Text('من ${_f0(goal)} $unit', style: TextStyle(color: c.mu))),
               gap(10),
               progBar(c, '', tot, goal, unit, col: col),
@@ -145,7 +148,7 @@ class _MacroSheet extends StatelessWidget {
                 ])
               ],
               h2(c, 'آخر 7 أيام'),
-              _week(c, mk, goal, isK),
+              _week(c, mk, goal, isK, tone),
               h2(c, 'اللي سجلته النهاردة'),
               if (F.isEmpty) emptyState(c, Icons.restaurant_menu, 'مفيش أكل متسجل', 'سجّل وجبة وهتظهر هنا بوقتها.', action: 'أضف وجبة', onTap: () {
                     Navigator.pop(c);
@@ -168,7 +171,7 @@ class _MacroSheet extends StatelessWidget {
                   final s = [...F]..sort((a, b) => num0(b[mk]).compareTo(num0(a[mk])));
                   final top = s.first;
                   final share = tot <= 0 ? 0 : (num0(top[mk]) / tot * 100).round();
-                  return Text('أكتر صنف ساهم: ${top['n']} ($share% من ${isK ? 'سعرات' : 'بروتين'} اليوم)', style: TextStyle(color: c.mu, fontSize: 12.5));
+                  return Text('أكتر صنف ساهم: ${top['n']} ($share% من $name اليوم)', style: TextStyle(color: c.mu, fontSize: 12.5));
                 })
               ],
               h2(c, over ? 'خيارات خفيفة' : 'اقتراحات تكمّل بيها يومك'),
@@ -216,7 +219,7 @@ class _MacroSheet extends StatelessWidget {
         Text(l, style: TextStyle(fontSize: 11.5, color: c.mu))
       ]));
 
-  Widget _week(BuildContext c, String key, double goal, bool isK) {
+  Widget _week(BuildContext c, String key, double goal, bool isK, Color tone) {
     const lbl = ['إ', 'ث', 'ر', 'خ', 'ج', 'س', 'ح'];
     final now = DateTime.now();
     final days = [for (var i = 6; i >= 0; i--) DateTime(now.year, now.month, now.day).subtract(Duration(days: i))];
@@ -242,7 +245,7 @@ class _MacroSheet extends StatelessWidget {
                       width: 18,
                       height: 70 * v + (vals[i] > 0 ? 3 : 0),
                       decoration: BoxDecoration(
-                          color: vals[i] == 0 ? c.c2 : (isK && goal > 0 && vals[i] > goal ? kBad : (isK ? kAc : kGood)),
+                          color: vals[i] == 0 ? c.c2 : (isK && goal > 0 && vals[i] > goal ? kBad : tone),
                           borderRadius: BorderRadius.circular(6)))),
               const SizedBox(height: 4),
               Text(lbl[days[i].weekday - 1], style: TextStyle(fontSize: 11, color: i == 6 ? c.ac : c.mu, fontWeight: i == 6 ? FontWeight.w800 : FontWeight.w400))
@@ -268,7 +271,7 @@ class _MacroSheet extends StatelessWidget {
                   onTap: g > 0 ? () => _editG(c, x) : null,
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text('${x['n']}', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontWeight: FontWeight.w700, color: c.tx)),
-                    Text('${g > 0 ? '${_f0(g)} جم • ' : ''}${_f0(num0(x['k']))} kcal • ب ${_f0(num0(x['p']))}${g > 0 ? '  ✎' : ''}', style: TextStyle(color: c.mu, fontSize: 12))
+                    Text('${g > 0 ? '${_f0(g)} جم • ' : ''}${_f0(num0(x['k']))} kcal • ب ${_f0(num0(x['p']))}${mk == 'c' ? ' • ك ${_f0(num0(x['c']))}' : ''}${mk == 'f' ? ' • د ${_f0(num0(x['f']))}' : ''}${g > 0 ? '  ✎' : ''}', style: TextStyle(color: c.mu, fontSize: 12))
                   ]))),
           IconButton(
               visualDensity: VisualDensity.compact,

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'data.dart';
+import 'search.dart';
 import 'store.dart';
 import 'ui.dart';
 import 'nut.dart';
@@ -19,6 +20,7 @@ import 'program.dart';
 import 'history2.dart';
 import 'label.dart';
 import 'learn.dart';
+import 'thumb.dart';
 
 class Ring extends StatelessWidget {
   final double v, mx;
@@ -51,13 +53,111 @@ class Ring extends StatelessWidget {
   }
 }
 
-Widget _link(BuildContext c, IconData i, String t, VoidCallback f) => ListTile(
-    dense: true,
-    contentPadding: const EdgeInsets.symmetric(horizontal: 4),
-    leading: Icon(i, color: c.mu, size: 22),
-    title: Text(t, style: TextStyle(color: c.tx, fontSize: 15)),
-    trailing: Icon(Icons.chevron_right, color: c.mu, size: 20),
-    onTap: f);
+Widget _link(BuildContext c, String t, VoidCallback f) => InkWell(
+    onTap: f,
+    child: Container(
+        constraints: const BoxConstraints(minHeight: 52),
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.ln))),
+        child: Row(children: [
+          Expanded(child: Text(t, style: TextStyle(color: c.tx, fontSize: 16, fontWeight: FontWeight.w600))),
+          Icon(Icons.chevron_right, color: c.mu, size: 20)
+        ])));
+
+Widget _title(BuildContext c, String t, {String side = ''}) => Padding(
+    padding: const EdgeInsets.only(top: 22, bottom: 6),
+    child: Row(children: [
+      Expanded(child: Text(t, style: TextStyle(fontFamily: kHead, color: c.tx, fontSize: 18, fontWeight: FontWeight.w700))),
+      if (side.isNotEmpty) Text(side, style: TextStyle(color: c.mu, fontSize: 14))
+    ]));
+
+/// زر مسطح: ممتلئ (fill) أو بحدود.
+Widget _act(BuildContext c, String t, VoidCallback f, {Color? fill, Color? ink}) => Material(
+    color: fill ?? Colors.transparent,
+    shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(4), side: fill == null ? BorderSide(color: c.dk ? const Color(0xFF55555F) : c.ln) : BorderSide.none),
+    child: InkWell(
+        onTap: f,
+        child: Container(
+            constraints: const BoxConstraints(minHeight: 50),
+            alignment: Alignment.center,
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+            child: Text(t, textAlign: TextAlign.center, style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: ink ?? c.tx)))));
+
+Widget _big(String t, Color col, double size) => FittedBox(
+    fit: BoxFit.scaleDown, child: Text(t, style: TextStyle(fontFamily: kHead, fontSize: size, height: 1.25, fontWeight: FontWeight.w700, color: col)));
+
+/// ملخص اليوم: سعرات، بروتين، مياه، كارب ودهون. كل الأرقام من المسجل فعلًا.
+List<Widget> _today(BuildContext c, double Function(String) sm, Map g) {
+  final left = num0(g['kcal']) - sm('k'), water = store.waterToday();
+  Widget macro(String name, String k, Color col) => Expanded(
+      child: InkWell(
+          onTap: () => showMacroDetails(c, k),
+          child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+              child: Text.rich(TextSpan(children: [
+                TextSpan(text: '$name ', style: TextStyle(color: col, fontWeight: FontWeight.w700)),
+                TextSpan(text: '${sm(k).round()}', style: TextStyle(color: c.tx, fontWeight: FontWeight.w700)),
+                TextSpan(text: ' / ${num0(g[k]).round()} جم', style: TextStyle(color: c.mu)),
+              ]), style: const TextStyle(fontSize: 14)))));
+  return [
+    Material(
+        color: c.calBg,
+        child: InkWell(
+            onTap: () => showMacroDetails(c, 'k'),
+            child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                child: Row(children: [
+                  Expanded(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(left >= 0 ? 'سعرة متبقية' : 'سعرة فوق هدفك', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: c.tx)),
+                    Text('أكلت ${sm('k').round()} من ${num0(g['kcal']).round()}', style: TextStyle(fontSize: 14, color: c.mu))
+                  ])),
+                  _big('${left.abs().round()}', left < 0 ? kBad : c.calFg, 40)
+                ])))),
+    IntrinsicHeight(
+        child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Expanded(
+          flex: 10,
+          child: Material(
+              color: c.proBg,
+              child: InkWell(
+                  onTap: () => showMacroDetails(c, 'p'),
+                  child: Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 10),
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text('بروتين', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: c.tx)),
+                        _big('${sm('p').round()}', sm('p') > num0(g['p']) ? kBad : c.proFg, 30),
+                        Text('من ${num0(g['p']).round()} جم', style: TextStyle(fontSize: 13, color: c.mu))
+                      ]))))),
+      Expanded(
+          flex: 11,
+          child: Container(
+              color: c.watBg,
+              padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
+              child: Row(children: [
+                Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text('مياه', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: c.tx)),
+                  _big('${water.round()}', c.watFg, 30),
+                  Text('من ${num0(g['w']).round()} مل', style: TextStyle(fontSize: 13, color: c.mu))
+                ])),
+                SizedBox(
+                    width: 60,
+                    child: Semantics(label: 'أضف 250 مل مياه', button: true, child: Center(child: _act(c, '250+', () => store.water(250), fill: c.c2))))
+              ]))),
+    ])),
+    Container(
+        decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.ln))),
+        child: Row(children: [
+          macro('كارب', 'c', c.carbFg),
+          macro('دهون', 'f', c.tx),
+          TextButton(
+              onPressed: () => Navigator.push(c, MaterialPageRoute(builder: (_) => const GoalCalcPage())),
+              child: Text('تعديل هدفي', style: TextStyle(color: c.ac, fontSize: 13)))
+        ])),
+  ];
+}
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -88,6 +188,13 @@ class _HS extends State<HomePage> {
       }
       maybeShowOnboarding(context);
     });
+  }
+
+  final logKey = GlobalKey();
+
+  void toLog() {
+    final x = logKey.currentContext;
+    if (x != null) Scrollable.ensureVisible(x, duration: const Duration(milliseconds: 350), curve: Curves.easeOutCubic);
   }
 
   @override
@@ -204,7 +311,11 @@ class _HS extends State<HomePage> {
 
   void add() {
     void warn(String m) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
-    final e = ex.text.trim(), wv = toNum(w.text), rv = toNum(r.text);
+    final typed = ex.text.trim(), e = exByName(typed)?.n ?? typed, wv = toNum(w.text), rv = toNum(r.text);
+    if (e != typed) {
+      ex.text = e;
+      store.curEx = e;
+    }
     if (e.isEmpty || wv == null || rv == null) return warn('اكتب التمرين والوزن والتكرارات');
     if (wv < 0 || wv > 1000) return warn('الوزن لازم يكون بين 0 و 1000 كجم');
     if (rv < 1 || rv > 200 || rv != rv.roundToDouble()) return warn('التكرارات لازم تكون رقم صحيح من 1 إلى 200');
@@ -242,8 +353,6 @@ class _HS extends State<HomePage> {
     for (final s in store.sets.where((s) => s['date'] == t)) {
       (gr[s['ex'] as String] ??= []).add(s);
     }
-    final remK = num0(g['kcal']) - sm('k');
-    final macroTot = sm('p') * 4 + sm('c') * 4 + sm('f') * 9;
     final todaySets = store.sets.where((s) => s['date'] == t).toList();
     final todayVol = todaySets.fold(0.0, (a, s) => a + num0(s['w']) * num0(s['r']));
     final recents = <String>[];
@@ -254,178 +363,73 @@ class _HS extends State<HomePage> {
     }
     final md = store.muscleDays();
     final lastS = last();
-    final wk0 = DateTime.now().subtract(Duration(days: DateTime.now().weekday % 7));
-    final doneW = store.sets.where((s) => (s['date'] as String).compareTo(iso(wk0)) >= 0).map((s) => s['date']).toSet().length;
+    final now = DateTime.now();
+    final wk0 = DateTime(now.year, now.month, now.day - (now.weekday % 7));
+    final trained = store.sets.map((s) => s['date'] as String).toSet();
+    final doneW = trained.where((d) => d.compareTo(iso(wk0)) >= 0).length;
     final goalW = num0(store.db['weekGoal']).toInt().clamp(1, 7);
     final pool = EXS.where((e) => e.cat.isEmpty).toList();
     final ed = pool[(DateTime.now().millisecondsSinceEpoch ~/ 86400000) % pool.length];
-    return ListView(padding: const EdgeInsets.all(14), children: [
-      resumeBanner(c),
-      Row(children: [
+    const days = ['أحد', 'اثنين', 'تلات', 'أربع', 'خميس', 'جمعة', 'سبت'];
+
+    Widget side(Widget w) => Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: w);
+
+    return SingleChildScrollView(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      side(Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        resumeBanner(c),
         Container(
-            width: 50,
-            height: 50,
-            decoration: BoxDecoration(
-                gradient: const LinearGradient(colors: [Color(0xFF0D1117), Color(0xFF16222C)], begin: Alignment.topRight, end: Alignment.bottomLeft),
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: kAc.withOpacity(.35))),
-            child: const Center(child: DbIcon(size: 30))),
-        const SizedBox(width: 12),
-        Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(greeting(), style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: c.tx)),
-          Text(arDay(DateTime.now()), style: TextStyle(fontSize: 12.5, color: c.mu))
-        ])),
-        Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            decoration: BoxDecoration(color: c.c1, borderRadius: BorderRadius.circular(14)),
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.tx, width: 2))),
             child: Row(children: [
-              const Icon(Icons.local_fire_department, color: kWarn, size: 20),
-              const SizedBox(width: 4),
-              Text('$sk', style: const TextStyle(color: kWarn, fontWeight: FontWeight.w800))
+              Image.asset('assets/logo.png', width: 32),
+              const SizedBox(width: 10),
+              Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(greeting(), style: TextStyle(fontFamily: kHead, fontSize: 20, fontWeight: FontWeight.w700, color: c.tx)),
+                Text(arDay(DateTime.now()), style: TextStyle(fontSize: 13, color: c.mu))
+              ])),
+              Text('سلسلة $sk', style: TextStyle(color: c.calFg, fontSize: 14, fontWeight: FontWeight.w700)),
+              IconButton(tooltip: 'الإعدادات', onPressed: () => showSettings(c), icon: Icon(Icons.tune, color: c.tx))
             ])),
-        IconButton(onPressed: () => showSettings(c), icon: Icon(Icons.tune, color: c.mu))
-      ]),
-      gap(14),
-      if (left > 0)
-        Container(
-            margin: const EdgeInsets.only(bottom: 12),
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-            decoration: BoxDecoration(color: kAc, borderRadius: BorderRadius.circular(14)),
-            child: Row(children: [
-              const Expanded(child: Text('راحة بين المجموعات', style: TextStyle(color: kInk, fontWeight: FontWeight.w700))),
-              Text('${left ~/ 60}:${(left % 60).toString().padLeft(2, '0')}', style: const TextStyle(color: kInk, fontWeight: FontWeight.w800, fontSize: 20)),
-              IconButton(
-                  visualDensity: VisualDensity.compact,
-                  onPressed: () => setState(() => end = end.add(const Duration(seconds: 15))),
-                  icon: const Icon(Icons.add_circle_outline, color: kInk)),
-              TextButton(
-                  onPressed: () {
-                    tm?.cancel();
-                    setState(() => left = 0);
-                  },
-                  child: const Text('تخطي', style: TextStyle(color: kInk)))
-            ])),
-      if (sk >= 3)
-        Container(
-            margin: const EdgeInsets.only(bottom: 12),
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(color: kWarn.withOpacity(.14), borderRadius: BorderRadius.circular(14), border: Border.all(color: kWarn.withOpacity(.45))),
-            child: Row(children: [
-              const Icon(Icons.bolt, color: kWarn),
-              const SizedBox(width: 8),
-              Expanded(child: Text('$sk أيام تمرين متتالية — خد يوم راحة عشان عضلاتك تستشفي.', style: TextStyle(color: c.tx)))
-            ])),
-      Container(
-          width: double.infinity,
-          margin: const EdgeInsets.only(bottom: 12),
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-              gradient: LinearGradient(
-                  colors: c.dk ? [const Color(0xFF14232F), const Color(0xFF151B23)] : [const Color(0xFFE6F6FD), Colors.white],
-                  begin: Alignment.topRight,
-                  end: Alignment.bottomLeft),
-              borderRadius: BorderRadius.circular(22),
-              border: Border.all(color: kAc.withOpacity(.25))),
-          child: Column(children: [
-            Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [
-              Ring(sm('k'), num0(g['kcal']), 'سعرات', 'kcal', redOver: true, onTap: () => showMacroDetails(c, 'k')),
-              Ring(sm('p'), num0(g['p']), 'بروتين', 'جم', col: kGood, onTap: () => showMacroDetails(c, 'p')),
-              Ring(store.waterToday(), num0(g['w']), 'مياه', 'مل', col: const Color(0xFF4DA3FF))
-            ]),
-            gap(12),
-            Text(remK >= 0 ? 'متبقي ${remK.round()} سعرة النهاردة' : 'زودت ${(-remK).round()} سعرة عن هدفك', style: TextStyle(fontWeight: FontWeight.w700, color: remK >= 0 ? c.tx : kBad)),
-            if (num0(g['p']) - sm('p') > 0) Text('ولسه محتاج ${(num0(g['p']) - sm('p')).round()} جم بروتين', style: TextStyle(fontSize: 12.5, color: c.mu)),
-            GestureDetector(
-                onTap: () => Navigator.push(c, MaterialPageRoute(builder: (_) => const GoalCalcPage())),
-                child: Padding(padding: const EdgeInsets.only(top: 6), child: Text('احسب احتياجك من السعرات والبروتين ›', style: TextStyle(fontSize: 12.5, color: c.ac, fontWeight: FontWeight.w700)))),
-            if (macroTot > 0) ...[
-              gap(8),
-              ClipRRect(
-                  borderRadius: BorderRadius.circular(6),
-                  child: SizedBox(
-                      height: 8,
-                      child: Row(children: [
-                        Expanded(flex: (sm('p') * 4 * 100 / macroTot).round().clamp(1, 100).toInt(), child: Container(color: kGood)),
-                        Expanded(flex: (sm('c') * 4 * 100 / macroTot).round().clamp(1, 100).toInt(), child: Container(color: kAc)),
-                        Expanded(flex: (sm('f') * 9 * 100 / macroTot).round().clamp(1, 100).toInt(), child: Container(color: kWarn))
-                      ]))),
-              gap(6),
-              Text('بروتين ${(sm('p') * 4 * 100 / macroTot).round()}% • كارب ${(sm('c') * 4 * 100 / macroTot).round()}% • دهون ${(sm('f') * 9 * 100 / macroTot).round()}%', style: TextStyle(fontSize: 12, color: c.mu))
-            ]
-          ])),
-      dashExtra(c, foods: F, goals: g),
-      gap(8),
-      row2(btn(c, 'ابدأ تمرين', () => store.go(1), i: Icons.play_arrow), btn(c, 'أضف وجبة', () => store.go(2, n: 1), ghost: true, i: Icons.add)),
-      weeklyReportCard(c),
-      heatmapCard(c),
-      Row(children: [
-        Expanded(child: statBox(c, '${todaySets.length}', 'مجموعات النهاردة')),
-        const SizedBox(width: 8),
-        Expanded(child: statBox(c, '${todayVol.round()}', 'حجم التمرين كجم')),
-        const SizedBox(width: 8),
-        Expanded(child: statBox(c, '${gr.length}', 'تمارين النهاردة'))
-      ]),
-      gap(12),
-      card(c, Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        if (left > 0)
+          Container(
+              margin: const EdgeInsets.only(top: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+              decoration: BoxDecoration(color: kAc, borderRadius: BorderRadius.circular(4)),
+              child: Row(children: [
+                const Expanded(child: Text('راحة بين المجموعات', style: TextStyle(color: kInk, fontWeight: FontWeight.w700))),
+                Text('${left ~/ 60}:${(left % 60).toString().padLeft(2, '0')}', style: const TextStyle(color: kInk, fontWeight: FontWeight.w700, fontSize: 20)),
+                IconButton(
+                    onPressed: () => setState(() => end = end.add(const Duration(seconds: 15))),
+                    icon: const Icon(Icons.add_circle_outline, color: kInk)),
+                TextButton(
+                    onPressed: () {
+                      tm?.cancel();
+                      setState(() => left = 0);
+                    },
+                    child: const Text('تخطي', style: TextStyle(color: kInk)))
+              ])),
+        if (sk >= 3)
+          Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text('$sk أيام تمرين متتالية — خد يوم راحة عشان عضلاتك تستشفي.', style: TextStyle(color: c.calFg, fontSize: 14))),
+        gap(10),
+        Text('تمرين النهاردة', style: TextStyle(fontFamily: kHead, fontSize: 21, fontWeight: FontWeight.w700, color: c.tx)),
+        Text(todaySets.isEmpty ? 'لسه ما سجلتش أي مجموعة.' : '${todaySets.length} مجموعة • ${gr.length} تمرين • حجم ${todayVol.round()} كجم',
+            style: TextStyle(fontSize: 14.5, color: c.mu)),
+        gap(8),
         Row(children: [
-          Expanded(child: Text('هدف الأسبوع: $doneW من $goalW تمرين', style: TextStyle(fontWeight: FontWeight.w700, color: c.tx))),
-          IconButton(
-              onPressed: () {
-                store.db['weekGoal'] = (goalW - 1).clamp(1, 7);
-                store.touch();
-              },
-              icon: Icon(Icons.remove_circle_outline, color: c.mu)),
-          IconButton(
-              onPressed: () {
-                store.db['weekGoal'] = (goalW + 1).clamp(1, 7);
-                store.touch();
-              },
-              icon: const Icon(Icons.add_circle_outline, color: kAc))
+          Expanded(flex: 3, child: _act(c, 'ابدأ تمرين', () => store.go(1), fill: kAc, ink: kInk)),
+          const SizedBox(width: 8),
+          Expanded(flex: 2, child: _act(c, 'سجّل مجموعة', toLog))
         ]),
-        progBar(c, '', doneW.toDouble(), goalW.toDouble(), 'تمرين')
-      ])),
-      if (store.sets.isNotEmpty)
-        card(c, Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('جاهزية العضلات', style: TextStyle(fontWeight: FontWeight.w700, color: c.tx)),
+        if (plan != null) ...[
           gap(8),
-          chipsWrap([
-            for (final m in const ['chest', 'back', 'shoulders', 'biceps', 'triceps', 'quads', 'hams', 'glutes', 'abs', 'calves'])
-              Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                  decoration: BoxDecoration(color: c.c2, borderRadius: BorderRadius.circular(14)),
-                  child: Row(mainAxisSize: MainAxisSize.min, children: [
-                    Container(
-                        width: 9,
-                        height: 9,
-                        decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: md[m] == null ? c.mu : md[m]! <= 1 ? kBad : md[m]! == 2 ? kWarn : kGood)),
-                    const SizedBox(width: 6),
-                    Text('${gName[m]}', style: TextStyle(fontSize: 12.5, color: c.tx))
-                  ]))
-          ]),
-          gap(6),
-          Text('أحمر: لسه بتتعافى • أصفر: قربت • أخضر: جاهزة • رمادي: ما اتدرّبتش', style: TextStyle(fontSize: 11.5, color: c.mu))
-        ])),
-      GestureDetector(
-          onTap: () => showEx(context, ed),
-          child: card(c, Row(children: [
-            Container(width: 44, height: 44, decoration: BoxDecoration(color: c.c2, borderRadius: BorderRadius.circular(12)), child: const Icon(Icons.lightbulb_outline, color: kAc)),
-            const SizedBox(width: 12),
-            Expanded(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('تمرين اليوم المقترح', style: TextStyle(color: c.mu, fontSize: 12)),
-              Text(ed.n, style: TextStyle(fontWeight: FontWeight.w800, color: c.tx)),
-              Text('${ed.en} • ${gName[ed.pri]}', style: TextStyle(color: c.mu, fontSize: 12))
-            ])),
-            Icon(Icons.chevron_left, color: c.mu)
-          ]))),
-      if (plan != null)
-        card(c, Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
             Expanded(child: Text('${plan['t']}', style: TextStyle(fontWeight: FontWeight.w700, color: c.tx))),
             IconButton(
+                tooltip: 'إلغاء الجدول',
                 onPressed: () {
                   store.db['plan'] = null;
                   store.touch();
@@ -434,14 +438,47 @@ class _HS extends State<HomePage> {
           ]),
           chipsWrap([
             for (final n in (plan['ex'] as List).cast<String>())
-              pill(c, n, gr.containsKey(n), () => pickName(n))
+              pill(c, n, gr.containsKey(n), () {
+                pickName(n);
+                toLog();
+              })
           ])
-        ])),
-      card(c, Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('سجّل مجموعة', style: TextStyle(fontWeight: FontWeight.w700, color: c.tx)),
-        gap(8),
+        ],
+        gap(12),
+      ])),
+      ..._today(c, sm, g),
+      side(Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        gap(12),
+        Row(children: [
+          Expanded(flex: 3, child: _act(c, 'أضف وجبة', () => store.go(2, n: 1), fill: c.tx, ink: c.bg)),
+          const SizedBox(width: 8),
+          Expanded(flex: 2, child: _act(c, 'مسح باركود', () => Navigator.push(c, MaterialPageRoute(builder: (_) => ScanPage(c)))))
+        ]),
+        _title(c, 'الأسبوع', side: '$doneW من $goalW تمارين'),
+        Row(children: [
+          for (var i = 0; i < 7; i++)
+            Expanded(
+                child: Builder(builder: (_) {
+              final d = DateTime(wk0.year, wk0.month, wk0.day + i);
+              final isToday = iso(d) == t, done = trained.contains(iso(d));
+              return Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 2),
+                  padding: const EdgeInsets.only(bottom: 4),
+                  decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 4, color: done ? c.proFg : isToday ? kAc : c.ln))),
+                  child: Column(children: [
+                    FittedBox(fit: BoxFit.scaleDown, child: Text(days[i], style: TextStyle(fontSize: 13, color: isToday ? c.tx : c.mu))),
+                    Text('${d.day}', style: TextStyle(fontSize: 13, color: isToday ? c.tx : c.mu, fontWeight: isToday ? FontWeight.w700 : FontWeight.w400))
+                  ]));
+            }))
+        ]),
+        gap(6),
+        _link(c, 'جدولي وبرامج التمرين', () => store.go(1, w: 1)),
+        _link(c, 'سجل التمارين', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const HistoryPage()))),
+
+        // ---------- تسجيل مجموعة
+        KeyedSubtree(key: logKey, child: _title(c, 'سجّل مجموعة')),
         if (recents.isNotEmpty && ex.text.trim().isEmpty) ...[
-          Text('آخر تمارينك', style: TextStyle(color: c.mu, fontSize: 12)),
+          Text('آخر تمارينك', style: TextStyle(color: c.mu, fontSize: 13)),
           gap(4),
           chipsWrap([for (final n in recents) pill(c, n, false, () => pickName(n))]),
           gap(8)
@@ -454,7 +491,7 @@ class _HS extends State<HomePage> {
           Padding(
               padding: const EdgeInsets.only(top: 6),
               child: chipsWrap([
-                for (final n in EXS.map((e) => e.n).where((n) => n.contains(ex.text.trim())).take(5))
+                for (final n in searchEx(EXS, ex.text).take(5).map((e) => e.n))
                   pill(c, n, false, () {
                     ex.text = n;
                     store.curEx = n;
@@ -468,52 +505,115 @@ class _HS extends State<HomePage> {
         row2(drop(c, rs, {'60': 'راحة 60 ث', '90': 'راحة 90 ث', '120': 'راحة 2 د', '180': 'راحة 3 د', '0': 'بدون مؤقت'}, (v) => setState(() => rs = v)),
             btn(c, 'سجّل', add, i: Icons.check)),
         gap(8),
-        row2(btn(c, 'تخطي المجموعة', skip, ghost: true, i: Icons.skip_next), todaySets.isNotEmpty ? btn(c, 'كرر آخر مجموعة', repeatLast, ghost: true, i: Icons.replay) : const SizedBox.shrink())
-      ])),
-      for (final k in gr.keys)
-        card(c, Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        row2(btn(c, 'تخطي المجموعة', skip, ghost: true), todaySets.isNotEmpty ? btn(c, 'كرر آخر مجموعة', repeatLast, ghost: true) : const SizedBox.shrink()),
+        for (final k in gr.keys) ...[
+          gap(12),
           Text('$k${skipTxt(k)}', style: TextStyle(fontWeight: FontWeight.w700, color: c.tx)),
           for (var i = 0; i < gr[k]!.length; i++)
-            Row(children: [
-              Expanded(child: GestureDetector(onTap: () => editSet(c, gr[k]![i]), behavior: HitTestBehavior.opaque, child: Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: Text('مجموعة ${i + 1}: ${gr[k]![i]['w']} كجم × ${gr[k]![i]['r']}  ✎', style: TextStyle(color: c.tx))))),
-              IconButton(
-                  onPressed: () {
-                    final st = gr[k]![i];
-                    final at = store.sets.indexOf(st);
-                    store.sets.remove(st);
-                    store.touch();
-                    ScaffoldMessenger.of(c).showSnackBar(SnackBar(
-                        content: const Text('اتحذفت المجموعة'),
-                        action: SnackBarAction(
-                            label: 'تراجع',
-                            onPressed: () {
-                              store.sets.insert(at < 0 || at > store.sets.length ? store.sets.length : at, st);
-                              store.touch();
-                            })));
-                  },
-                  icon: Icon(Icons.delete_outline, color: c.mu))
-            ])
-        ])),
-      ExpansionTile(
-          tilePadding: const EdgeInsets.symmetric(horizontal: 4),
+            Container(
+                decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.ln))),
+                child: Row(children: [
+                  Expanded(
+                      child: GestureDetector(
+                          onTap: () => editSet(c, gr[k]![i]),
+                          behavior: HitTestBehavior.opaque,
+                          child: Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 12),
+                              child: Text('مجموعة ${i + 1}: ${gr[k]![i]['w']} كجم × ${gr[k]![i]['r']}  ✎', style: TextStyle(color: c.tx))))),
+                  IconButton(
+                      tooltip: 'حذف المجموعة',
+                      onPressed: () {
+                        final st = gr[k]![i];
+                        final at = store.sets.indexOf(st);
+                        store.sets.remove(st);
+                        store.touch();
+                        ScaffoldMessenger.of(c).showSnackBar(SnackBar(
+                            content: const Text('اتحذفت المجموعة'),
+                            action: SnackBarAction(
+                                label: 'تراجع',
+                                onPressed: () {
+                                  store.sets.insert(at < 0 || at > store.sets.length ? store.sets.length : at, st);
+                                  store.touch();
+                                })));
+                      },
+                      icon: Icon(Icons.delete_outline, color: c.mu))
+                ]))
+        ],
+        gap(22),
+
+        // ---------- متابعة اليوم والأسبوع
+        dashExtra(c, foods: F, goals: g),
+        weeklyReportCard(c),
+        heatmapCard(c),
+        _title(c, 'هدف الأسبوع'),
+        Row(children: [
+          Expanded(child: Text('$doneW من $goalW تمرين', style: TextStyle(fontWeight: FontWeight.w700, color: c.tx))),
+          IconButton(
+              tooltip: 'قلل الهدف',
+              onPressed: () {
+                store.db['weekGoal'] = (goalW - 1).clamp(1, 7);
+                store.touch();
+              },
+              icon: Icon(Icons.remove_circle_outline, color: c.mu)),
+          IconButton(
+              tooltip: 'زوّد الهدف',
+              onPressed: () {
+                store.db['weekGoal'] = (goalW + 1).clamp(1, 7);
+                store.touch();
+              },
+              icon: Icon(Icons.add_circle_outline, color: c.ac))
+        ]),
+        LinearProgressIndicator(value: (doneW / goalW).clamp(0.0, 1.0).toDouble(), minHeight: 6, color: c.proFg, backgroundColor: c.c2),
+        if (store.sets.isNotEmpty) ...[
+          _title(c, 'جاهزية العضلات'),
+          chipsWrap([
+            for (final m in const ['chest', 'back', 'shoulders', 'biceps', 'triceps', 'quads', 'hams', 'glutes', 'abs', 'calves'])
+              Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  decoration: BoxDecoration(color: c.c2, borderRadius: BorderRadius.circular(4)),
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    Container(
+                        width: 9,
+                        height: 9,
+                        decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: md[m] == null ? c.mu : md[m]! <= 1 ? kBad : md[m]! == 2 ? kWarn : kGood)),
+                    const SizedBox(width: 6),
+                    Text('${gName[m]}', style: TextStyle(fontSize: 13, color: c.tx))
+                  ]))
+          ]),
+          gap(6),
+          Text('أحمر: لسه بتتعافى • أصفر: قربت • أخضر: جاهزة • رمادي: ما اتدرّبتش', style: TextStyle(fontSize: 12.5, color: c.mu))
+        ],
+        _title(c, 'تمرين اليوم المقترح'),
+        InkWell(
+            onTap: () => showEx(context, ed),
+            child: Row(children: [
+              ExThumb(ed),
+              const SizedBox(width: 12),
+              Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(ed.n, style: TextStyle(fontWeight: FontWeight.w700, color: c.tx)),
+                Text('${ed.en} • ${gName[ed.pri]}', style: TextStyle(color: c.mu, fontSize: 13))
+              ]))
+            ])),
+        gap(14),
+        ExpansionTile(
+          tilePadding: EdgeInsets.zero,
           shape: const Border(),
+          expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
           title: Text('كل الأدوات', style: TextStyle(color: c.tx, fontWeight: FontWeight.w700)),
           children: [
-      Padding(padding: const EdgeInsets.fromLTRB(4, 18, 4, 4), child: Text('التمرين', style: TextStyle(color: c.tx, fontSize: 17, fontWeight: FontWeight.w700))),
-      _link(c, Icons.list_alt, 'جدولي', () => store.go(1, w: 1)),
-      _link(c, Icons.fitness_center, 'برامج التمرين', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const ProgramsPage()))),
-      _link(c, Icons.history, 'سجل التمارين', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const HistoryPage()))),
-      _link(c, Icons.history_toggle_off, 'سجل الجلسات', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const SessionsPage()))),
-      _link(c, Icons.accessibility_new, 'تاريخ العضلات', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const MuscleHistoryPage()))),
-      Padding(padding: const EdgeInsets.fromLTRB(4, 18, 4, 4), child: Text('الأكل', style: TextStyle(color: c.tx, fontSize: 17, fontWeight: FontWeight.w700))),
-      _link(c, Icons.restaurant, 'أضف وجبة', () => store.go(2, n: 1)),
-      _link(c, Icons.qr_code_scanner, 'مسح باركود', () => Navigator.push(c, MaterialPageRoute(builder: (_) => ScanPage(c)))),
-      _link(c, Icons.document_scanner_outlined, 'قراءة ملصق غذائي', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const LabelPage()))),
-      _link(c, Icons.playlist_add, 'أطعمة بالجملة', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const BulkAddPage()))),
-      _link(c, Icons.local_fire_department_outlined, 'تفاصيل السعرات', () => showMacroDetails(c, 'k')),
-      _link(c, Icons.water_drop_outlined, 'أضف كوب مياه', () => store.water(250)),
-      Padding(padding: const EdgeInsets.fromLTRB(4, 18, 4, 4), child: Text('المزيد', style: TextStyle(color: c.tx, fontSize: 17, fontWeight: FontWeight.w700))),
-      _link(c, Icons.monitor_weight_outlined, 'سجّل وزنك', () async {
+      _title(c, 'التمرين'),
+      _link(c, 'برامج التمرين', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const ProgramsPage()))),
+      _link(c, 'سجل الجلسات', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const SessionsPage()))),
+      _link(c, 'تاريخ العضلات', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const MuscleHistoryPage()))),
+      _title(c, 'الأكل'),
+      _link(c, 'قراءة ملصق غذائي', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const LabelPage()))),
+      _link(c, 'أطعمة بالجملة', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const BulkAddPage()))),
+      _link(c, 'تفاصيل السعرات', () => showMacroDetails(c, 'k')),
+      _title(c, 'المزيد'),
+      _link(c, 'سجّل وزنك', () async {
             final last = store.db['body'] as List;
             final v = await askNum(c, 'وزنك اليوم (كجم)', 'مثال: 72.5', init: last.isEmpty ? null : num0(last.last['kg']));
             if (v == null) return;
@@ -524,11 +624,13 @@ class _HS extends State<HomePage> {
             store.logWeight(v);
             HapticFeedback.lightImpact();
           }),
-      _link(c, Icons.flag_outlined, 'احسب احتياجي', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const GoalCalcPage()))),
-      _link(c, Icons.calculate_outlined, 'أدوات وحاسبات', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const ToolsPage()))),
-      _link(c, Icons.emoji_events_outlined, 'إنجازاتي', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const AchievementsPage()))),
-      _link(c, Icons.menu_book, 'المعرفة والأمان', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const KnowledgePage()))),
-          ])
-    ]);
+      _link(c, 'تعديل هدفي واحتياجي', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const GoalCalcPage()))),
+      _link(c, 'أدوات وحاسبات', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const ToolsPage()))),
+      _link(c, 'إنجازاتي', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const AchievementsPage()))),
+      _link(c, 'المعرفة والأمان', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const KnowledgePage()))),
+          ]),
+        gap(16),
+      ])),
+    ]));
   }
 }

@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
-const kAc = Color(0xFF3987F5), kInk = Color(0xFFFFFFFF);
+/// خط العناوين والأرقام الكبيرة.
+const kHead = 'Alexandria';
+const kAc = Color(0xFF835AC2), kInk = Color(0xFFFFFFFF);
 const kWarn = Color(0xFFFFB020), kGood = Color(0xFF3DD68C), kBad = Color(0xFFFF5D73);
 
-/// دمبل مرسوم بلون الشعار (أزرق فاتح)
+/// دمبل مرسوم بلون الشعار (بنفسجي VYRO)
 class DbIcon extends StatelessWidget {
   final double size;
   final Color color;
@@ -33,13 +35,24 @@ class _DbP extends CustomPainter {
 
 extension Th on BuildContext {
   bool get dk => Theme.of(this).brightness == Brightness.dark;
-  Color get bg => dk ? const Color(0xFF0D1117) : const Color(0xFFF2F4F7);
-  Color get c1 => dk ? const Color(0xFF161D27) : Colors.white;
-  Color get c2 => dk ? const Color(0xFF1F2630) : const Color(0xFFEEF1F5);
-  Color get tx => dk ? const Color(0xFFE5E9F0) : const Color(0xFF151A21);
-  Color get mu => dk ? const Color(0xFF8B95A5) : const Color(0xFF6A7482);
-  Color get ln => dk ? const Color(0xFF232B36) : const Color(0xFFE1E6ED);
-  Color get ac => dk ? kAc : const Color(0xFF1D6FE0);
+  Color get bg => dk ? const Color(0xFF111114) : const Color(0xFFF2F4F7);
+  Color get c1 => dk ? const Color(0xFF1A1A1F) : Colors.white;
+  Color get c2 => dk ? const Color(0xFF222228) : const Color(0xFFEEF1F5);
+  Color get tx => dk ? const Color(0xFFF4F2EC) : const Color(0xFF151A21);
+  Color get mu => dk ? const Color(0xFFB4B4BD) : const Color(0xFF5B6472);
+  Color get ln => dk ? const Color(0xFF303038) : const Color(0xFFE1E6ED);
+  Color get ac => dk ? const Color(0xFFBB9CEB) : const Color(0xFF6B3FAE);
+}
+
+/// ألوان هادية لها معنى: برتقالي للطاقة، أخضر للبروتين، سماوي للمياه، أزرق للكارب.
+extension Tones on BuildContext {
+  Color get calBg => dk ? const Color(0xFF29221C) : const Color(0xFFF5EADB);
+  Color get calFg => dk ? const Color(0xFFDDAE77) : const Color(0xFF84561B);
+  Color get proBg => dk ? const Color(0xFF19261F) : const Color(0xFFE1EFE7);
+  Color get proFg => dk ? const Color(0xFF85C4A4) : const Color(0xFF1F6644);
+  Color get watBg => dk ? const Color(0xFF18252A) : const Color(0xFFDFEEF1);
+  Color get watFg => dk ? const Color(0xFF86BEC9) : const Color(0xFF1C5F6B);
+  Color get carbFg => dk ? const Color(0xFF93B1DE) : const Color(0xFF2F5A9A);
 }
 
 Widget gap(double h) => SizedBox(height: h);
@@ -47,14 +60,14 @@ Widget gap(double h) => SizedBox(height: h);
 Widget hdr(BuildContext c, String t, {Widget? trailing}) => Padding(
     padding: const EdgeInsets.only(bottom: 14),
     child: Row(children: [
-      Expanded(child: Text(t, style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: c.tx))),
+      Expanded(child: Text(t, style: TextStyle(fontFamily: kHead, fontSize: 24, fontWeight: FontWeight.w800, color: c.tx))),
       if (trailing != null) trailing
     ]));
 
 Widget h2(BuildContext c, String t) => Padding(
     padding: const EdgeInsets.only(top: 14, bottom: 8),
     child: Row(children: [
-      Text(t, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: c.tx))
+      Text(t, style: TextStyle(fontFamily: kHead, fontSize: 16, fontWeight: FontWeight.w700, color: c.tx))
     ]));
 
 Widget card(BuildContext c, Widget ch) => TweenAnimationBuilder<double>(
@@ -70,7 +83,7 @@ Widget _cardBox(BuildContext c, Widget ch) => Container(
     padding: const EdgeInsets.all(14),
     decoration: BoxDecoration(
         color: c.c1,
-        borderRadius: BorderRadius.circular(14)),
+        borderRadius: BorderRadius.circular(4)),
     child: ch);
 
 Widget pill(BuildContext c, String t, bool on, VoidCallback f) => GestureDetector(
@@ -79,7 +92,7 @@ Widget pill(BuildContext c, String t, bool on, VoidCallback f) => GestureDetecto
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
             color: on ? kAc : c.c1,
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: BorderRadius.circular(4),
             border: Border.all(color: on ? kAc : c.ln)),
         child: Text(t,
             style: TextStyle(
@@ -91,9 +104,9 @@ Widget btn(BuildContext c, String t, VoidCallback f, {bool ghost = false, IconDa
     height: 46,
     child: Material(
         color: ghost ? c.c2 : kAc,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(4),
         child: InkWell(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(4),
             onTap: f,
             child: Center(
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
@@ -105,7 +118,7 @@ Widget tile(BuildContext c, IconData i, String t, VoidCallback f) => GestureDete
     onTap: f,
     child: Container(
         height: 92,
-        decoration: BoxDecoration(color: c.c1, borderRadius: BorderRadius.circular(14)),
+        decoration: BoxDecoration(color: c.c1, borderRadius: BorderRadius.circular(4)),
         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
           Container(
               width: 40,
@@ -132,29 +145,26 @@ Widget field(BuildContext c, TextEditingController ctl, String hint, {bool nm = 
             fillColor: c.c2,
             isDense: true,
             contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 13),
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none)));
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(4), borderSide: BorderSide.none)));
 
 Widget segCtl(BuildContext c, List<String> l, int cur, void Function(int) f) => Container(
     margin: const EdgeInsets.only(bottom: 12),
-    padding: const EdgeInsets.all(4),
-    decoration: BoxDecoration(color: c.c1, borderRadius: BorderRadius.circular(14)),
+    decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.ln))),
     child: Row(children: [
       for (var i = 0; i < l.length; i++)
         Expanded(
-            child: GestureDetector(
+            child: InkWell(
                 onTap: () => f(i),
                 child: Container(
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                    decoration: BoxDecoration(
-                        color: i == cur ? c.c2 : Colors.transparent, borderRadius: BorderRadius.circular(10)),
-                    child: Center(
-                        child: Text(l[i],
-                            style: TextStyle(color: i == cur ? c.tx : c.mu, fontWeight: FontWeight.w700))))))
+                    constraints: const BoxConstraints(minHeight: 48),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 3, color: i == cur ? kAc : Colors.transparent))),
+                    child: Text(l[i], style: TextStyle(color: i == cur ? c.tx : c.mu, fontWeight: i == cur ? FontWeight.w700 : FontWeight.w500)))))
     ]));
 
 Widget drop(BuildContext c, String v, Map<String, String> items, void Function(String) f) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 12),
-    decoration: BoxDecoration(color: c.c2, borderRadius: BorderRadius.circular(12)),
+    decoration: BoxDecoration(color: c.c2, borderRadius: BorderRadius.circular(4)),
     child: DropdownButton<String>(
         value: v,
         isExpanded: true,
@@ -171,7 +181,7 @@ Widget itemRow(BuildContext c, String t, String sub, List<String> tags, VoidCall
     InkWell(
         onTap: f,
         child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
             constraints: const BoxConstraints(minHeight: 60),
             decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.ln))),
             child: Row(children: [
@@ -190,9 +200,9 @@ Widget itemRow(BuildContext c, String t, String sub, List<String> tags, VoidCall
 
 Widget statBox(BuildContext c, String v, String l) => Container(
     padding: const EdgeInsets.all(12),
-    decoration: BoxDecoration(color: c.c1, borderRadius: BorderRadius.circular(14)),
+    decoration: BoxDecoration(color: c.c1, borderRadius: BorderRadius.circular(4)),
     child: Column(children: [
-      Text(v, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: c.ac)),
+      Text(v, style: TextStyle(fontFamily: kHead, fontSize: 22, fontWeight: FontWeight.w800, color: c.ac)),
       Text(l, textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: c.mu))
     ]));
 

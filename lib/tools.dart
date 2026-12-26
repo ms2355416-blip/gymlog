@@ -330,7 +330,7 @@ void showSettings(BuildContext c) {
                         })
                     ]),
                     gap(8),
-                    Padding(padding: const EdgeInsets.only(top: 16, bottom: 2), child: Text('الحساب', style: TextStyle(fontSize: 13, color: ctx.mu))),
+                    gap(12),
                     _setting(c, ctx, Icons.person_outline, 'الحساب', const AccountPage()),
                     Padding(padding: const EdgeInsets.only(top: 16, bottom: 2), child: Text('التطبيق', style: TextStyle(fontSize: 13, color: ctx.mu))),
                     _setting(c, ctx, Icons.notifications_outlined, 'التذكيرات والإشعارات', const NotifPage()),

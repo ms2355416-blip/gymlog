@@ -128,7 +128,7 @@ class _MS extends State<MusclePage> {
           Row(mainAxisAlignment: MainAxisAlignment.center, children: [
             pill(c, heat ? 'خريطة التدريب (آخر 7 أيام): شغّالة' : 'خريطة التدريب: مقفولة', heat, () => setState(() => heat = !heat))
           ]),
-          if (heat) Padding(padding: const EdgeInsets.only(top: 4), child: Center(child: Text('الأزرق الأغمق = مجموعات أكتر آخر 7 أيام (حسب العضلة الأساسية للتمرين)', style: TextStyle(color: c.mu, fontSize: 11.5)))),
+          if (heat) Padding(padding: const EdgeInsets.only(top: 4), child: Center(child: Text('اللون الأغمق = مجموعات أكتر آخر 7 أيام (حسب العضلة الأساسية للتمرين)', style: TextStyle(color: c.mu, fontSize: 11.5)))),
           gap(8),
           chipsWrap([for (final k in keys) pill(c, gName[k] ?? k, sel == k, () => setState(() => sel = k))]),
           gap(8),
@@ -267,4 +267,31 @@ class _BodyPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _BodyPainter o) => true;
+}
+
+/// خريطة عضلات مصغّرة لرأس قسم في مكتبة التمارين (نفس رسم خريطة العضلات).
+class BodyThumb extends StatelessWidget {
+  final Set<String> keys;
+  final bool back;
+  const BodyThumb(this.keys, {this.back = false, super.key});
+  @override
+  Widget build(BuildContext c) => ExcludeSemantics(
+      child: CustomPaint(size: const Size(52, 99), painter: _ThumbBody(_parts(back), keys, c.dk ? const Color(0xFF45454F) : const Color(0xFFCBD1DA))));
+}
+
+class _ThumbBody extends CustomPainter {
+  final List<_Part> parts;
+  final Set<String> keys;
+  final Color base;
+  _ThumbBody(this.parts, this.keys, this.base);
+  @override
+  void paint(Canvas cv, Size s) {
+    cv.scale(s.width / 200);
+    for (final p in parts) {
+      cv.drawPath(p.path, Paint()..color = keys.contains(p.key) ? const Color(0xFFA98AD9) : base);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _ThumbBody o) => true;
 }

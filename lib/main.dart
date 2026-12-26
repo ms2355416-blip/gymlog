@@ -75,25 +75,27 @@ class _AppS extends State<App> with WidgetsBindingObserver {
 
   ThemeData _th(Brightness b) {
     final dk = b == Brightness.dark;
-    final mu = dk ? const Color(0xFF8B95A5) : const Color(0xFF6A7482);
-    final sel = dk ? kAc : const Color(0xFF1D6FE0);
-    final bg = dk ? const Color(0xFF0D1117) : const Color(0xFFF2F4F7);
+    final mu = dk ? const Color(0xFFB4B4BD) : const Color(0xFF5B6472);
+    final sel = dk ? const Color(0xFFBB9CEB) : const Color(0xFF6B3FAE);
+    final bg = dk ? const Color(0xFF111114) : const Color(0xFFF2F4F7);
     return ThemeData(
         brightness: b,
         useMaterial3: true,
+        fontFamily: 'IBMPlexSans',
+        fontFamilyFallback: const ['IBMPlexSansArabic', 'Cairo'], // العربي من IBM Plex Sans Arabic
         pageTransitionsTheme: const PageTransitionsTheme(builders: {
           TargetPlatform.android: ZoomPageTransitionsBuilder(),
           TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
         }),
         colorScheme: ColorScheme.fromSeed(seedColor: kAc, brightness: b),
         scaffoldBackgroundColor: bg,
-        appBarTheme: AppBarTheme(backgroundColor: bg, elevation: 0, scrolledUnderElevation: 0, centerTitle: true),
+        appBarTheme: AppBarTheme(backgroundColor: bg, elevation: 0, scrolledUnderElevation: 0, centerTitle: true, titleTextStyle: TextStyle(fontFamily: kHead, fontSize: 18, fontWeight: FontWeight.w700, color: dk ? const Color(0xFFF4F2EC) : const Color(0xFF151A21))),
         snackBarTheme: SnackBarThemeData(behavior: SnackBarBehavior.floating, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
         navigationBarTheme: NavigationBarThemeData(
             height: 68,
-            backgroundColor: dk ? const Color(0xFF11161D) : Colors.white,
+            backgroundColor: bg,
             surfaceTintColor: Colors.transparent,
-            indicatorColor: kAc.withOpacity(.18),
+            indicatorColor: Colors.transparent,
             iconTheme: WidgetStateProperty.resolveWith((st) => IconThemeData(color: st.contains(WidgetState.selected) ? sel : mu)),
             labelTextStyle: WidgetStateProperty.resolveWith((st) => TextStyle(
                 fontSize: 12,
@@ -124,12 +126,12 @@ class Splash extends StatelessWidget {
   const Splash({super.key});
   @override
   Widget build(BuildContext c) => Scaffold(
-      backgroundColor: const Color(0xFF0D1117),
+      backgroundColor: const Color(0xFF111114),
       body: Center(
           child: Column(mainAxisSize: MainAxisSize.min, children: [
         Image.asset('assets/logo.png', width: 140),
         const SizedBox(height: 18),
-        const Text('VYRO', style: TextStyle(color: Colors.white, fontSize: 26, fontWeight: FontWeight.w800)),
+        const Text('VYRO', style: TextStyle(fontFamily: kHead, color: Colors.white, fontSize: 26, fontWeight: FontWeight.w800)),
         const SizedBox(height: 6),
         const Text('تمارينك وتغذيتك في مكان واحد', style: TextStyle(color: Color(0xFF8B95A5), fontSize: 13)),
         const SizedBox(height: 26),
@@ -202,7 +204,7 @@ class Shell extends StatelessWidget {
                   onDestinationSelected: (i) => store.go(i),
                   destinations: const [
                     NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'الرئيسية'),
-                    NavigationDestination(icon: DbIcon(color: Color(0xFF8B95A5)), selectedIcon: DbIcon(), label: 'التمارين'),
+                    NavigationDestination(icon: DbIcon(color: Color(0xFF9A9AA3)), selectedIcon: DbIcon(color: Color(0xFFA98AD9)), label: 'التمارين'),
                     NavigationDestination(icon: Icon(Icons.restaurant_outlined), selectedIcon: Icon(Icons.restaurant), label: 'التغذية'),
                     NavigationDestination(icon: Icon(Icons.show_chart), selectedIcon: Icon(Icons.stacked_line_chart), label: 'التقدم'),
                     NavigationDestination(icon: Icon(Icons.menu_book_outlined), selectedIcon: Icon(Icons.menu_book), label: 'تعلّم')

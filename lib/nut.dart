@@ -11,6 +11,8 @@ import 'foodsearch.dart';
 import 'scan.dart';
 import 'sources.dart';
 import 'bulk.dart' show BulkAddPage;
+import 'kcal.dart';
+import 'label.dart';
 
 const meals = ['فطار', 'غداء', 'عشاء', 'سناك'];
 const suppList = ['واي بروتين', 'كرياتين', 'أوميغا 3', 'فيتامين د', 'مالتي فيتامين', 'BCAA'];
@@ -413,16 +415,128 @@ class _NS extends State<NutPage> {
     final g = store.goals;
     final sp = ((store.db['supp'] as Map)[t] ?? []) as List;
     final all = [...suppList, ...(store.db['xs'] as List).cast<String>()];
+    final left = num0(g['kcal']) - sm('k'), water = store.waterToday();
+    final sug = suggestFill(remK: left, remP: num0(g['p']) - sm('p'), n: 3);
+    Widget macro(String name, String k, Color col, Color bg, int flex) => Expanded(
+        flex: flex,
+        child: Material(
+            color: bg,
+            child: InkWell(
+                onTap: () => showMacroDetails(c, k),
+                child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(name, style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700, color: c.tx)),
+                      Text('${sm(k).round()}', style: TextStyle(fontFamily: kHead, fontSize: 26, height: 1.3, fontWeight: FontWeight.w700, color: k == 'p' && sm(k) > num0(g[k]) ? kBad : col)),
+                      Text('من ${num0(g[k]).round()} جم', style: TextStyle(fontSize: 13, color: c.mu))
+                    ])))));
+    Widget head(String x) => Padding(
+        padding: const EdgeInsets.only(top: 20, bottom: 6),
+        child: Text(x, style: TextStyle(fontFamily: kHead, fontSize: 18, fontWeight: FontWeight.w700, color: c.tx)));
+    Widget line(String x, VoidCallback f) => InkWell(
+        onTap: f,
+        child: Container(
+            constraints: const BoxConstraints(minHeight: 52),
+            decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.ln))),
+            child: Row(children: [
+              Expanded(child: Text(x, style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600, color: c.tx))),
+              Icon(Icons.chevron_right, color: c.mu, size: 20)
+            ])));
     return [
-      card(c, Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('إجمالي اليوم', style: TextStyle(fontWeight: FontWeight.w700, color: c.tx)),
-        gap(10),
-        progBar(c, 'السعرات', sm('k'), num0(g['kcal']), 'kcal'),
-        progBar(c, 'البروتين', sm('p'), num0(g['p']), 'جم'),
-        Text('كارب ${sm('c').round()} جم • دهون ${sm('f').round()} جم', style: TextStyle(color: c.mu))
+      Material(
+          color: c.calBg,
+          child: InkWell(
+              onTap: () => showMacroDetails(c, 'k'),
+              child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                  child: Row(children: [
+                    Expanded(
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(left >= 0 ? 'سعرة متبقية' : 'سعرة فوق هدفك', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: c.tx)),
+                      Text('أكلت ${sm('k').round()} من ${num0(g['kcal']).round()}', style: TextStyle(fontSize: 14, color: c.mu))
+                    ])),
+                    Text('${left.abs().round()}', style: TextStyle(fontFamily: kHead, fontSize: 38, height: 1.25, fontWeight: FontWeight.w700, color: left < 0 ? kBad : c.calFg))
+                  ])))),
+      IntrinsicHeight(
+          child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        macro('بروتين', 'p', c.proFg, c.proBg, 7),
+        macro('كارب', 'c', c.carbFg, c.c1, 5),
+        macro('دهون', 'f', c.tx, c.c2, 5),
       ])),
-      row2(tile(c, Icons.qr_code_scanner, 'مسح باركود', () => Navigator.push(c, MaterialPageRoute(builder: (_) => ScanPage(c)))),
-          tile(c, Icons.edit, 'إضافة يدوية', () => _manual(c))),
+      gap(12),
+      row2(btn(c, 'أضف وجبة', () => store.go(2, n: 1)),
+          btn(c, 'مسح باركود', () => Navigator.push(c, MaterialPageRoute(builder: (_) => ScanPage(c))), ghost: true)),
+      gap(8),
+      for (final m in meals) ...[
+        Container(
+            constraints: const BoxConstraints(minHeight: 48),
+            child: Row(children: [
+              Expanded(child: Text(m, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: c.tx))),
+              Text(F.any((x) => x['meal'] == m) ? '${F.where((x) => x['meal'] == m).fold(0.0, (a, x) => a + num0(x['k'])).round()} kcal' : 'لسه مفيش',
+                  style: TextStyle(color: c.mu, fontSize: 14)),
+              if (F.any((x) => x['meal'] == m))
+                IconButton(tooltip: 'احفظ كوجبة', onPressed: () => _saveMeal(c, m, F.where((x) => x['meal'] == m).toList()), icon: Icon(Icons.bookmark_add_outlined, color: c.mu, size: 22))
+            ])),
+        for (final x in F.where((x) => x['meal'] == m))
+          Row(children: [
+            Expanded(
+                child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 6),
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text('${x['n']}', style: TextStyle(color: c.tx)),
+                      Text('${num0(x['g']) > 0 ? '${num0(x['g']).round()} جم • ' : ''}${num0(x['k']).round()} kcal • ب ${num0(x['p']).round()} • ك ${num0(x['c']).round()} • د ${num0(x['f']).round()}',
+                          style: TextStyle(color: c.mu, fontSize: 13))
+                    ]))),
+            IconButton(
+                tooltip: 'حذف',
+                onPressed: () {
+                  store.foods.remove(x);
+                  store.touch();
+                },
+                icon: Icon(Icons.delete_outline, color: c.mu))
+          ]),
+        Divider(height: 1, color: c.ln),
+      ],
+      gap(12),
+      Container(
+          color: c.watBg,
+          padding: const EdgeInsets.all(12),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Row(children: [
+              Expanded(child: Text('مياه', style: TextStyle(fontWeight: FontWeight.w700, color: c.tx))),
+              Text('${water.round()} من ${num0(g['w']).round()} مل', style: TextStyle(color: c.watFg, fontWeight: FontWeight.w700))
+            ]),
+            gap(8),
+            Row(children: [
+              Expanded(child: btn(c, '250+', () => store.water(250), ghost: true)),
+              const SizedBox(width: 8),
+              Expanded(child: btn(c, '500+', () => store.water(500), ghost: true)),
+              const SizedBox(width: 8),
+              Expanded(child: btn(c, '250−', () => store.water(-250), ghost: true))
+            ])
+          ])),
+      gap(12),
+      _savedMeals(c),
+      if (sug.isNotEmpty) ...[
+        head('اقتراحات'),
+        for (final s in sug)
+          InkWell(
+              onTap: () => showFood(c, {...s.f, 'g0': s.g.round()}),
+              child: Container(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.ln))),
+                  child: Row(children: [
+                    Expanded(
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text('${s.f['n']}', style: TextStyle(fontWeight: FontWeight.w600, color: c.tx)),
+                      Text('${s.g.round()} جم • بروتين ${s.p.round()} جم', style: TextStyle(fontSize: 13, color: c.mu))
+                    ])),
+                    Text('${s.k.round()} سعرة', style: TextStyle(fontWeight: FontWeight.w700, color: c.calFg))
+                  ]))),
+      ],
+      head('إضافة بطريقة تانية'),
+      line('إضافة يدوية', () => _manual(c)),
+      line('قراءة ملصق غذائي', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const LabelPage()))),
       gap(10),
       btn(c, 'انسخ أكل امبارح لليوم', () {
         final yd = iso(DateTime.now().subtract(const Duration(days: 1)));
@@ -449,37 +563,6 @@ class _NS extends State<NutPage> {
         store.touch();
         ScaffoldMessenger.of(c).showSnackBar(SnackBar(content: Text('اتنسخ $k صنف')));
       }, ghost: true, i: Icons.content_copy),
-      gap(12),
-      _savedMeals(c),
-      for (final m in meals)
-        card(c, Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-            Text(m, style: TextStyle(fontWeight: FontWeight.w700, color: c.tx)),
-            Row(children: [
-              Text('${F.where((x) => x['meal'] == m).fold(0.0, (a, x) => a + num0(x['k'])).round()} kcal', style: TextStyle(color: c.mu)),
-              if (F.any((x) => x['meal'] == m))
-                IconButton(visualDensity: VisualDensity.compact, tooltip: 'احفظ كوجبة', onPressed: () => _saveMeal(c, m, F.where((x) => x['meal'] == m).toList()), icon: Icon(Icons.bookmark_add_outlined, color: c.mu))
-            ])
-          ]),
-          if (F.where((x) => x['meal'] == m).isEmpty) Text('لسه مفيش', style: TextStyle(color: c.mu, fontSize: 13)),
-          for (final x in F.where((x) => x['meal'] == m))
-            Row(children: [
-              Expanded(
-                  child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 6),
-                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text('${x['n']}', style: TextStyle(color: c.tx)),
-                        Text('${num0(x['g']) > 0 ? '${num0(x['g']).round()} جم • ' : ''}${num0(x['k']).round()} kcal • ب ${num0(x['p']).round()} • ك ${num0(x['c']).round()} • د ${num0(x['f']).round()}',
-                            style: TextStyle(color: c.mu, fontSize: 12))
-                      ]))),
-              IconButton(
-                  onPressed: () {
-                    store.foods.remove(x);
-                    store.touch();
-                  },
-                  icon: Icon(Icons.delete_outline, color: c.mu))
-            ])
-        ])),
       h2(c, 'المكملات'),
       card(c, Column(children: [
         chipsWrap([
@@ -512,19 +595,13 @@ class _NS extends State<NutPage> {
               }))
         ])
       ])),
-      h2(c, 'المياه'),
-      card(c, Column(children: [
-        progBar(c, 'المياه', store.waterToday(), num0(g['w']), 'مل'),
-        Row(children: [
-          Expanded(child: btn(c, '+250', () => store.water(250), ghost: true)),
-          const SizedBox(width: 8),
-          Expanded(child: btn(c, '+500', () => store.water(500), ghost: true)),
-          const SizedBox(width: 8),
-          Expanded(child: btn(c, '−', () => store.water(-250), ghost: true))
-        ])
-      ])),
-      h2(c, 'احسب أهدافك'),
-      card(c, Column(children: [
+      ExpansionTile(
+        tilePadding: EdgeInsets.zero,
+        shape: const Border(),
+        maintainState: true,
+        title: Text('احسب أهدافك', style: TextStyle(color: c.tx, fontWeight: FontWeight.w700)),
+        subtitle: Text('الوزن، الطول، السن والنشاط', style: TextStyle(color: c.mu, fontSize: 13)),
+        children: [
         row2(field(c, gw, 'الوزن كجم', nm: true), field(c, gh, 'الطول سم', nm: true)),
         gap(8),
         row2(field(c, ga, 'السن', nm: true), drop(c, sex, {'5': 'ذكر', '-161': 'أنثى'}, (v) => setState(() => sex = v))),
@@ -534,7 +611,7 @@ class _NS extends State<NutPage> {
         gap(8),
         btn(c, 'احسب واحفظ', calcGoals),
         if (msg.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 8), child: Text(msg, style: TextStyle(color: c.mu, fontSize: 13)))
-      ]))
+      ]),
     ];
   }
 
@@ -601,7 +678,7 @@ class _NS extends State<NutPage> {
       if (showOff && !loading && off.isEmpty) Text('مفيش نتائج أو تعذّر الاتصال', style: TextStyle(color: c.mu)),
       if (!showOff && q.isNotEmpty) Padding(padding: const EdgeInsets.only(bottom: 6), child: Text(L.isEmpty ? 'مفيش نتيجة محلية — جرّب البحث أونلاين بالزر تحت' : '${L.length} نتيجة محلية', style: TextStyle(color: c.mu, fontSize: 12.5))),
       for (final f in (showOff ? off : L))
-        itemRow(c, '${f['n']}', '${f['cat']} • لكل 100 جم', ['${fmt((f['k'] as num?)?.toDouble(), '—')} kcal', 'ب ${fmt((f['p'] as num?)?.toDouble(), '—')}'], () => showFood(c, f), i: Icons.restaurant),
+        itemRow(c, '${f['n']}', '${f['cat']} • لكل 100 جم', ['${fmt((f['k'] as num?)?.toDouble(), '—')} سعرة', 'بروتين ${fmt((f['p'] as num?)?.toDouble(), '—')}'], () => showFood(c, f)),
       gap(6),
       btn(c, 'إضافة أطعمة بالجملة (لصق نص)', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const BulkAddPage())), ghost: true, i: Icons.playlist_add),
       gap(8),

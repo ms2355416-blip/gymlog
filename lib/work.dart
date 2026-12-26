@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'anat.dart';
 import 'data.dart';
+import 'names.dart';
+import 'search.dart';
 import 'muscle.dart';
 import 'store.dart';
 import 'ui.dart';
 import 'wx.dart';
+import 'thumb.dart';
 import 'program.dart' show ProgramsPage;
 
 bool isFav(Ex e) => (store.db['favEx'] as List).contains(e.n);
@@ -116,7 +119,7 @@ class _XS extends State<ExSheet> {
         alts.add(x);
       }
     }
-    final fn = e.cat == 'mob' ? funcOf['mob']! : e.cat == 'stab' ? funcOf['stab']! : (funcOf[e.pri] ?? '');
+    final fn = funcOf[e.cat.isEmpty ? e.pri : e.cat] ?? '';
     Widget dot(Color col, String t) => Row(mainAxisSize: MainAxisSize.min, children: [
           Container(width: 10, height: 10, decoration: BoxDecoration(color: col, shape: BoxShape.circle)),
           const SizedBox(width: 6),
@@ -144,8 +147,9 @@ class _XS extends State<ExSheet> {
           Row(children: [
             Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(e.n, style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: c.tx)),
-              Text(e.en, style: TextStyle(color: c.mu, fontSize: 14))
+              Text(e.n, style: TextStyle(fontFamily: kHead, fontSize: 20, fontWeight: FontWeight.w800, color: c.tx)),
+              Text(e.en, style: TextStyle(color: c.mu, fontSize: 14)),
+              if (exAlt[e.n] != null) Text('أسماء تانية: ${exAlt[e.n]!.join('، ')}', style: TextStyle(color: c.mu, fontSize: 13, height: 1.6))
             ])),
             IconButton(
                 onPressed: () {
@@ -162,8 +166,14 @@ class _XS extends State<ExSheet> {
             IconButton(onPressed: () => Navigator.pop(c), icon: Icon(Icons.close, color: c.mu))
           ]),
           gap(10),
-          segCtl(c, ['مجسم 3D', 'أنيميشن حقيقي'], real ? 1 : 0, (i) => setState(() => real = i == 1)),
-          if (real) WxGif(e.en) else Viewer(e.pt, [e.pri], e.sec),
+          if (e.cat == 'jaw')
+            Text('تمارين الفك للتحكم والراحة بس: مش بتغيّر شكل عظم الفك ولا بتشيل دهون تحت الذقن. اعملها بخفة، ووقّف لو فيه ألم أو طقطقة أو قفلة في الفك واسأل دكتور أسنان.', style: TextStyle(color: c.tx, height: 1.6))
+          else ...[
+            segCtl(c, ['مجسم 3D', 'أنيميشن حقيقي'], real ? 1 : 0, (i) => setState(() => real = i == 1)),
+            if (real) WxGif(e.en) else Viewer(e.pt, [e.pri], e.sec),
+          ],
+          if (e.cat == 'tendon')
+            Padding(padding: const EdgeInsets.only(top: 8), child: Text('الأوتار بتتقوى ببطء: ابدأ خفيف وزوّد بالتدريج. لو عندك إصابة أو ألم مستمر أو بيزيد تاني يوم، ارجع لدكتور أو أخصائي علاج طبيعي.', style: TextStyle(color: c.tx, height: 1.6))),
           gap(10),
           Wrap(spacing: 16, runSpacing: 6, children: [
             dot(const Color(0xFFFF4D6D), 'أساسية: ${gName[e.pri]}'),
@@ -277,34 +287,69 @@ class _WS extends State<WorkPage> {
     if (g == 'المفضلة') return isFav(e);
     if (g == 'مرونة') return e.cat == 'mob';
     if (g == 'ثبات') return e.cat == 'stab';
+    if (g == 'فك') return e.cat == 'jaw';
+    if (g == 'أوتار') return e.cat == 'tendon';
     if (g == 'وزن الجسم') return ['none', 'pullbar', 'dip'].contains(e.eq) && e.cat.isEmpty;
     return grpOf[e.pri] == g;
   }
 
   List<Widget> _lib(BuildContext c) {
-    final s = q.text.trim().toLowerCase();
-    final L = EXS.where((e) =>
-        (s.isEmpty || e.n.contains(s) || e.en.toLowerCase().contains(s)) &&
+    final L = searchEx(EXS, q.text).where((e) =>
         _inGroup(e, gf) &&
         (lvf == '0' || e.lv.toString() == lvf) &&
         (eqf == 'all' || (eqf == 'home' ? homeEq.contains(e.eq) : e.eq == eqf))).toList();
+    final muscles = {for (final x in grpOf.entries) if (x.value == gf && x.key != 'full' && x.key != 'fullbody') x.key};
+    void map() => Navigator.push(c, MaterialPageRoute(builder: (_) => const MusclePage()));
     return [
-      Align(alignment: AlignmentDirectional.centerStart, child: TextButton.icon(onPressed: () => Navigator.push(c, MaterialPageRoute(builder: (_) => const MusclePage())), icon: const Icon(Icons.accessibility_new, size: 20), label: const Text('خريطة العضلات'))),
-      gap(8),
-      field(c, q, 'ابحث بالعربي أو الإنجليزي...', on: (_) => setState(() {})),
-      gap(8),
+      field(c, q, 'ابحث بأي اسم للتمرين', on: (_) => setState(() {})),
+      gap(4),
       SingleChildScrollView(
           scrollDirection: Axis.horizontal,
-          child: Row(children: [for (final g in groups) Padding(padding: const EdgeInsets.only(left: 6), child: pill(c, g, g == gf, () => setState(() => gf = g)))])),
+          child: Row(children: [
+            for (final g in groups)
+              InkWell(
+                  onTap: () => setState(() => gf = g),
+                  child: Container(
+                      constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 3, color: g == gf ? kAc : Colors.transparent))),
+                      child: Center(
+                          widthFactor: 1,
+                          child: Text(g, style: TextStyle(color: g == gf ? c.tx : c.mu, fontWeight: g == gf ? FontWeight.w700 : FontWeight.w500)))))
+          ])),
+      Container(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.ln))),
+          child: Row(children: [
+            if (muscles.isNotEmpty) ...[BodyThumb(muscles, back: gf == 'ظهر' || gf == 'أسفل الظهر'), const SizedBox(width: 16)],
+            Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(gf == 'الكل' ? 'كل التمارين' : gf, style: TextStyle(fontFamily: kHead, fontSize: 24, fontWeight: FontWeight.w700, color: c.tx)),
+              Text('${L.length} تمرين من ${EXS.length}', style: TextStyle(color: c.mu, fontSize: 13.5))
+            ])),
+            TextButton(onPressed: map, child: Text('خريطة العضلات', style: TextStyle(color: c.ac, fontWeight: FontWeight.w700)))
+          ])),
       gap(8),
       row2(drop(c, eqf, {'all': 'كل الأجهزة', 'home': 'منزلي', ...eqName}, (v) => setState(() => eqf = v)),
           drop(c, lvf, {'0': 'كل المستويات', '1': 'مبتدئ', '2': 'متوسط', '3': 'متقدم'}, (v) => setState(() => lvf = v))),
-      gap(6),
-      Text('${L.length} تمرين من ${EXS.length}', style: TextStyle(color: c.mu, fontSize: 13)),
-      gap(6),
+      gap(4),
+      if (L.isEmpty) emptyState(c, Icons.search_off, 'مفيش تمرين بالشكل ده', 'غيّر كلمة البحث أو الفلاتر'),
       for (final e in L)
-        itemRow(c, e.n, '${e.en}\n${gName[e.pri]}، ${eqName[e.eq] ?? ''}', [lvName[e.lv] ?? ''], () => showEx(c, e),
-            i: e.pri == 'full' || e.pri == 'fullbody' ? Icons.bolt : Icons.fitness_center)
+        InkWell(
+            onTap: () => showEx(c, e),
+            child: Container(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.ln))),
+                child: Row(children: [
+                  ExThumb(e),
+                  const SizedBox(width: 12),
+                  Expanded(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(e.n, style: TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700, color: c.tx)),
+                    Text(e.en, textDirection: TextDirection.ltr, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13, color: c.mu)),
+                    Text('${eqName[e.eq] ?? ''} • ${lvName[e.lv]}', style: TextStyle(fontSize: 13, color: c.mu))
+                  ]))
+                ])))
     ];
   }
 
@@ -480,7 +525,7 @@ class _AS extends State<AutoPage> {
         gap(20),
         Text('سؤال ${qn + 1} — لتمارين ${gName[s.m]}', style: TextStyle(color: c.mu)),
         gap(12),
-        Text('هل عندك «${eqName[ask!.eq]}» في الجيم؟', textAlign: TextAlign.center, style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: c.tx)),
+        Text('هل عندك «${eqName[ask!.eq]}» في الجيم؟', textAlign: TextAlign.center, style: TextStyle(fontFamily: kHead, fontSize: 20, fontWeight: FontWeight.w800, color: c.tx)),
         gap(8),
         Text('علشان نضيف: ${ask!.n}', style: TextStyle(color: c.mu)),
         gap(24),
@@ -541,8 +586,7 @@ class _ES extends State<EditorPage> {
         isScrollControlled: true,
         backgroundColor: c.bg,
         builder: (ctx) => StatefulBuilder(builder: (ctx, st) {
-              final s = q.text.trim().toLowerCase();
-              final L = EXS.where((e) => s.isEmpty || e.n.contains(s) || e.en.toLowerCase().contains(s)).take(60).toList();
+              final L = searchEx(EXS, q.text).take(60).toList();
               return SizedBox(
                   height: MediaQuery.of(ctx).size.height * .8,
                   child: Padding(
