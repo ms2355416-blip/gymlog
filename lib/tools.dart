@@ -1,3 +1,4 @@
+import 'auth.dart';
 import 'ai/model_page.dart';
 import 'update.dart';
 import 'dart:math' as math;
@@ -295,15 +296,26 @@ Widget achievements(BuildContext c) {
 }
 
 // ───────────────────────── الإعدادات ─────────────────────────
+Widget _setting(BuildContext c, BuildContext ctx, IconData i, String t, Widget page) => ListTile(
+    contentPadding: EdgeInsets.zero,
+    leading: Icon(i, color: ctx.mu),
+    title: Text(t, style: TextStyle(color: ctx.tx)),
+    trailing: Icon(Icons.chevron_right, color: ctx.mu),
+    onTap: () {
+      Navigator.pop(ctx);
+      Navigator.push(c, MaterialPageRoute(builder: (_) => page));
+    });
+
 void showSettings(BuildContext c) {
   showModalBottomSheet(
       context: c,
       backgroundColor: c.bg,
+      isScrollControlled: true,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
       builder: (_) => ListenableBuilder(
           listenable: store,
           builder: (ctx, _) => SafeArea(
-              child: Padding(
+              child: SingleChildScrollView(
                   padding: const EdgeInsets.all(16),
                   child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text('الإعدادات', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: ctx.tx)),
@@ -317,27 +329,16 @@ void showSettings(BuildContext c) {
                           store.touch();
                         })
                     ]),
-                    gap(16),
-                    btn(ctx, 'المزامنة السحابية', () {
-                      Navigator.pop(ctx);
-                      Navigator.push(c, MaterialPageRoute(builder: (_) => const SyncPage()));
-                    }, ghost: true, i: Icons.cloud_sync),
                     gap(8),
-                    btn(ctx, 'التذكيرات والإشعارات', () {
-                      Navigator.pop(ctx);
-                      Navigator.push(c, MaterialPageRoute(builder: (_) => const NotifPage()));
-                    }, ghost: true, i: Icons.notifications_outlined),
-                    gap(8),
-                    btn(ctx, 'نموذج الذكاء الاصطناعي', () {
-                      Navigator.pop(ctx);
-                      Navigator.push(c, MaterialPageRoute(builder: (_) => const ModelPage()));
-                    }, ghost: true, i: Icons.memory),
-                    gap(8),
-                    btn(ctx, 'تحديث التطبيق', () {
-                      Navigator.pop(ctx);
-                      Navigator.push(c, MaterialPageRoute(builder: (_) => const UpdatePage()));
-                    }, ghost: true, i: Icons.system_update),
+                    Padding(padding: const EdgeInsets.only(top: 16, bottom: 2), child: Text('الحساب', style: TextStyle(fontSize: 13, color: ctx.mu))),
+                    _setting(c, ctx, Icons.person_outline, 'الحساب', const AccountPage()),
+                    Padding(padding: const EdgeInsets.only(top: 16, bottom: 2), child: Text('التطبيق', style: TextStyle(fontSize: 13, color: ctx.mu))),
+                    _setting(c, ctx, Icons.notifications_outlined, 'التذكيرات والإشعارات', const NotifPage()),
+                    _setting(c, ctx, Icons.offline_bolt_outlined, 'المساعد بدون إنترنت', const ModelPage()),
+                    _setting(c, ctx, Icons.system_update, 'تحديث التطبيق', const UpdatePage()),
+                    Padding(padding: const EdgeInsets.only(top: 16, bottom: 2), child: Text('البيانات', style: TextStyle(fontSize: 13, color: ctx.mu))),
+                    _setting(c, ctx, Icons.cloud_sync_outlined, 'المزامنة السحابية', const SyncPage()),
                     gap(12),
-                    Text('جيم لوج 1.9 — بياناتك محفوظة على موبايلك بس.', style: TextStyle(color: ctx.mu, fontSize: 12.5))
+                    Text('VYRO 1.9', style: TextStyle(color: ctx.mu, fontSize: 12.5))
                   ])))));
 }

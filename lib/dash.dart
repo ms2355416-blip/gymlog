@@ -53,7 +53,7 @@ Widget _dayBox(BuildContext c, IconData i, String l, String v, VoidCallback f) =
         onTap: f,
         child: Container(
             padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(color: c.c2, borderRadius: BorderRadius.circular(16)),
+            decoration: BoxDecoration(color: c.c2, borderRadius: BorderRadius.circular(14)),
             child: Column(children: [
               Icon(i, color: c.ac),
               const SizedBox(height: 4),

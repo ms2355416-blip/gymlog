@@ -51,6 +51,14 @@ class Ring extends StatelessWidget {
   }
 }
 
+Widget _link(BuildContext c, IconData i, String t, VoidCallback f) => ListTile(
+    dense: true,
+    contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+    leading: Icon(i, color: c.mu, size: 22),
+    title: Text(t, style: TextStyle(color: c.tx, fontSize: 15)),
+    trailing: Icon(Icons.chevron_right, color: c.mu, size: 20),
+    onTap: f);
+
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
   @override
@@ -259,7 +267,7 @@ class _HS extends State<HomePage> {
             height: 50,
             decoration: BoxDecoration(
                 gradient: const LinearGradient(colors: [Color(0xFF0D1117), Color(0xFF16222C)], begin: Alignment.topRight, end: Alignment.bottomLeft),
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: kAc.withOpacity(.35))),
             child: const Center(child: DbIcon(size: 30))),
         const SizedBox(width: 12),
@@ -270,7 +278,7 @@ class _HS extends State<HomePage> {
         ])),
         Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            decoration: BoxDecoration(color: c.c1, borderRadius: BorderRadius.circular(20), border: Border.all(color: c.ln)),
+            decoration: BoxDecoration(color: c.c1, borderRadius: BorderRadius.circular(14)),
             child: Row(children: [
               const Icon(Icons.local_fire_department, color: kWarn, size: 20),
               const SizedBox(width: 4),
@@ -346,44 +354,9 @@ class _HS extends State<HomePage> {
               Text('بروتين ${(sm('p') * 4 * 100 / macroTot).round()}% • كارب ${(sm('c') * 4 * 100 / macroTot).round()}% • دهون ${(sm('f') * 9 * 100 / macroTot).round()}%', style: TextStyle(fontSize: 12, color: c.mu))
             ]
           ])),
-      row2(tile(c, Icons.menu_book, 'المعرفة والأمان', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const KnowledgePage()))),
-          tile(c, Icons.emoji_events, 'إنجازاتي', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const AchievementsPage())))),
-      gap(10),
-      row2(tile(c, Icons.fitness_center, 'برامج التمرين', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const ProgramsPage()))),
-          tile(c, Icons.history_toggle_off, 'سجل الجلسات', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const SessionsPage())))),
-      gap(10),
-      row2(tile(c, Icons.document_scanner, 'قراءة ملصق غذائي', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const LabelPage()))),
-          tile(c, Icons.local_fire_department, 'تفاصيل السعرات', () => showMacroDetails(c, 'k'))),
-      gap(10),
-      row2(tile(c, Icons.playlist_add, 'أطعمة بالجملة', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const BulkAddPage()))),
-          tile(c, Icons.local_fire_department, 'تفاصيل السعرات', () => showMacroDetails(c, 'k'))),
-      gap(10),
-      row2(tile(c, Icons.qr_code_scanner, 'مسح باركود', () => Navigator.push(c, MaterialPageRoute(builder: (_) => ScanPage(c)))),
-          tile(c, Icons.restaurant, 'أضف وجبة', () => store.go(2, n: 1))),
-      gap(10),
-      row2(tile(c, Icons.water_drop, '+ كوب مياه', () => store.water(250)), tile(c, Icons.list_alt, 'جدولي', () => store.go(1, w: 1))),
-      gap(10),
-      row2(tile(c, Icons.accessibility_new, 'تاريخ العضلات', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const MuscleHistoryPage()))),
-          tile(c, Icons.flag, 'احسب احتياجي', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const GoalCalcPage())))),
-      gap(10),
-      row2(tile(c, Icons.history, 'سجل التمارين', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const HistoryPage()))),
-          tile(c, Icons.calculate, 'أدوات وحاسبات', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const ToolsPage())))),
-      gap(10),
-      row2(
-          tile(c, Icons.monitor_weight, 'سجّل وزنك', () async {
-            final last = store.db['body'] as List;
-            final v = await askNum(c, 'وزنك اليوم (كجم)', 'مثال: 72.5', init: last.isEmpty ? null : num0(last.last['kg']));
-            if (v == null) return;
-            if (v < 20 || v > 400) {
-              if (c.mounted) ScaffoldMessenger.of(c).showSnackBar(const SnackBar(content: Text('الوزن لازم يكون بين 20 و 400 كجم')));
-              return;
-            }
-            store.logWeight(v);
-            HapticFeedback.lightImpact();
-          }),
-          tile(c, Icons.play_arrow, 'ابدأ تمرين', () => store.go(1))),
-      gap(12),
       dashExtra(c, foods: F, goals: g),
+      gap(8),
+      row2(btn(c, 'ابدأ تمرين', () => store.go(1), i: Icons.play_arrow), btn(c, 'أضف وجبة', () => store.go(2, n: 1), ghost: true, i: Icons.add)),
       weeklyReportCard(c),
       heatmapCard(c),
       Row(children: [
@@ -420,7 +393,7 @@ class _HS extends State<HomePage> {
             for (final m in const ['chest', 'back', 'shoulders', 'biceps', 'triceps', 'quads', 'hams', 'glutes', 'abs', 'calves'])
               Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                  decoration: BoxDecoration(color: c.c2, borderRadius: BorderRadius.circular(16)),
+                  decoration: BoxDecoration(color: c.c2, borderRadius: BorderRadius.circular(14)),
                   child: Row(mainAxisSize: MainAxisSize.min, children: [
                     Container(
                         width: 9,
@@ -520,7 +493,42 @@ class _HS extends State<HomePage> {
                   },
                   icon: Icon(Icons.delete_outline, color: c.mu))
             ])
-        ]))
+        ])),
+      ExpansionTile(
+          tilePadding: const EdgeInsets.symmetric(horizontal: 4),
+          shape: const Border(),
+          title: Text('كل الأدوات', style: TextStyle(color: c.tx, fontWeight: FontWeight.w700)),
+          children: [
+      Padding(padding: const EdgeInsets.fromLTRB(4, 18, 4, 4), child: Text('التمرين', style: TextStyle(color: c.tx, fontSize: 17, fontWeight: FontWeight.w700))),
+      _link(c, Icons.list_alt, 'جدولي', () => store.go(1, w: 1)),
+      _link(c, Icons.fitness_center, 'برامج التمرين', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const ProgramsPage()))),
+      _link(c, Icons.history, 'سجل التمارين', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const HistoryPage()))),
+      _link(c, Icons.history_toggle_off, 'سجل الجلسات', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const SessionsPage()))),
+      _link(c, Icons.accessibility_new, 'تاريخ العضلات', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const MuscleHistoryPage()))),
+      Padding(padding: const EdgeInsets.fromLTRB(4, 18, 4, 4), child: Text('الأكل', style: TextStyle(color: c.tx, fontSize: 17, fontWeight: FontWeight.w700))),
+      _link(c, Icons.restaurant, 'أضف وجبة', () => store.go(2, n: 1)),
+      _link(c, Icons.qr_code_scanner, 'مسح باركود', () => Navigator.push(c, MaterialPageRoute(builder: (_) => ScanPage(c)))),
+      _link(c, Icons.document_scanner_outlined, 'قراءة ملصق غذائي', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const LabelPage()))),
+      _link(c, Icons.playlist_add, 'أطعمة بالجملة', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const BulkAddPage()))),
+      _link(c, Icons.local_fire_department_outlined, 'تفاصيل السعرات', () => showMacroDetails(c, 'k')),
+      _link(c, Icons.water_drop_outlined, 'أضف كوب مياه', () => store.water(250)),
+      Padding(padding: const EdgeInsets.fromLTRB(4, 18, 4, 4), child: Text('المزيد', style: TextStyle(color: c.tx, fontSize: 17, fontWeight: FontWeight.w700))),
+      _link(c, Icons.monitor_weight_outlined, 'سجّل وزنك', () async {
+            final last = store.db['body'] as List;
+            final v = await askNum(c, 'وزنك اليوم (كجم)', 'مثال: 72.5', init: last.isEmpty ? null : num0(last.last['kg']));
+            if (v == null) return;
+            if (v < 20 || v > 400) {
+              if (c.mounted) ScaffoldMessenger.of(c).showSnackBar(const SnackBar(content: Text('الوزن لازم يكون بين 20 و 400 كجم')));
+              return;
+            }
+            store.logWeight(v);
+            HapticFeedback.lightImpact();
+          }),
+      _link(c, Icons.flag_outlined, 'احسب احتياجي', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const GoalCalcPage()))),
+      _link(c, Icons.calculate_outlined, 'أدوات وحاسبات', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const ToolsPage()))),
+      _link(c, Icons.emoji_events_outlined, 'إنجازاتي', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const AchievementsPage()))),
+      _link(c, Icons.menu_book, 'المعرفة والأمان', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const KnowledgePage()))),
+          ])
     ]);
   }
 }

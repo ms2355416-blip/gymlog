@@ -42,7 +42,7 @@ s = sub(s, '<application', perms +
         '<uses-feature android:name="android.hardware.camera" android:required="false"/>\n    '
         '<uses-feature android:name="android.hardware.camera.flash" android:required="false"/>\n    '
         '<application\n        android:fullBackupContent="@xml/backup_rules"\n        android:dataExtractionRules="@xml/extraction_rules"')
-s = sub(s, 'android:label="gymlog"', 'android:label="جيم لوج"')
+s = sub(s, 'android:label="gymlog"', 'android:label="VYRO"')
 p = 'com.dexterous.flutterlocalnotifications.'
 actions = ''.join(f'                <action android:name="{a}"/>\n' for a in
                   ['android.intent.action.BOOT_COMPLETED', 'android.intent.action.MY_PACKAGE_REPLACED',

@@ -155,9 +155,9 @@ class _VS extends State<Viewer> with SingleTickerProviderStateMixin {
           child: Container(
               height: 290,
               width: double.infinity,
-              decoration: BoxDecoration(color: c.c2, borderRadius: BorderRadius.circular(16)),
+              decoration: BoxDecoration(color: c.c2, borderRadius: BorderRadius.circular(14)),
               child: ClipRRect(
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(14),
                   child: CustomPaint(painter: _Pt(fr, yaw, pitch, ce, rad, c.dk, widget.pri, widget.sec, def.bench))))),
       const SizedBox(height: 8),
       Row(children: [

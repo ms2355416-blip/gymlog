@@ -13,7 +13,7 @@ bool _ready = false;
 const _days = 21;
 
 const _details = NotificationDetails(
-    android: AndroidNotificationDetails('gymlog_reminders', 'تذكيرات جيم لوج',
+    android: AndroidNotificationDetails('gymlog_reminders', 'تذكيرات VYRO',
         channelDescription: 'تذكير بالمياه وتسجيل الأكل والتمرين', importance: Importance.defaultImportance, priority: Priority.defaultPriority));
 
 Map<String, dynamic> _defCfg() => {
@@ -53,7 +53,7 @@ Future<bool> notifPermission() async {
 Future<void> notifTest() async {
   await notifInit();
   try {
-    await _np.show(0, 'جيم لوج', 'الإشعارات شغالة ✓', _details);
+    await _np.show(0, 'VYRO', 'الإشعارات شغالة ✓', _details);
   } catch (_) {}
 }
 
@@ -109,7 +109,7 @@ Future<void> notifReschedule() async {
       if (tr != null && tr['on'] == true) {
         final days = [for (final x in (tr['days'] as List? ?? const [])) num0(x).toInt()];
         if (days.contains(d.weekday)) {
-          await sched(DateTime(d.year, d.month, d.day, num0(tr['h']).toInt(), num0(tr['m']).toInt()), 'جيم لوج', 'جاهز لتمرين النهاردة؟');
+          await sched(DateTime(d.year, d.month, d.day, num0(tr['h']).toInt(), num0(tr['m']).toInt()), 'VYRO', 'جاهز لتمرين النهاردة؟');
         }
       }
     }

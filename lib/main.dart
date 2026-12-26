@@ -16,6 +16,7 @@ import 'prog.dart';
 import 'store.dart';
 import 'ui.dart';
 import 'work.dart';
+import 'auth.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -57,6 +58,7 @@ class _AppS extends State<App> with WidgetsBindingObserver {
   }
 
   Future<void> _boot() async {
+    await auth.init();
     await Future.wait([store.init(), Future.delayed(const Duration(milliseconds: 900))]);
     migrateRoutines();
     notifReschedule();
@@ -104,7 +106,7 @@ class _AppS extends State<App> with WidgetsBindingObserver {
       listenable: store,
       builder: (ctx, _) => MaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'جيم لوج',
+          title: 'VYRO',
           theme: _th(Brightness.light),
           darkTheme: _th(Brightness.dark),
           themeMode: store.themeIdx == 1 ? ThemeMode.dark : store.themeIdx == 2 ? ThemeMode.light : ThemeMode.system,
@@ -113,7 +115,9 @@ class _AppS extends State<App> with WidgetsBindingObserver {
               future: boot,
               builder: (ctx3, snap) => AnimatedSwitcher(
                   duration: const Duration(milliseconds: 350),
-                  child: snap.connectionState == ConnectionState.done ? const Shell() : const Splash()))));
+                  child: snap.connectionState != ConnectionState.done
+                      ? const Splash()
+                      : ListenableBuilder(listenable: auth, builder: (_, __) => auth.entered ? const Shell() : const WelcomePage())))));
 }
 
 class Splash extends StatelessWidget {
@@ -123,17 +127,9 @@ class Splash extends StatelessWidget {
       backgroundColor: const Color(0xFF0D1117),
       body: Center(
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-        Container(
-            width: 104,
-            height: 104,
-            decoration: BoxDecoration(
-                gradient: const LinearGradient(colors: [Color(0xFF16222C), Color(0xFF0F151C)], begin: Alignment.topRight, end: Alignment.bottomLeft),
-                borderRadius: BorderRadius.circular(30),
-                border: Border.all(color: kAc.withOpacity(.4)),
-                boxShadow: [BoxShadow(color: kAc.withOpacity(.25), blurRadius: 28)]),
-            child: const Center(child: DbIcon(size: 60))),
+        Image.asset('assets/logo.png', width: 140),
         const SizedBox(height: 18),
-        const Text('جيم لوج', style: TextStyle(color: Colors.white, fontSize: 26, fontWeight: FontWeight.w800)),
+        const Text('VYRO', style: TextStyle(color: Colors.white, fontSize: 26, fontWeight: FontWeight.w800)),
         const SizedBox(height: 6),
         const Text('تمارينك وتغذيتك في مكان واحد', style: TextStyle(color: Color(0xFF8B95A5), fontSize: 13)),
         const SizedBox(height: 26),
@@ -162,7 +158,7 @@ class LearnPage extends StatelessWidget {
         for (final x in [...learnData, ...learnMore])
           Container(
               margin: const EdgeInsets.only(bottom: 10),
-              decoration: BoxDecoration(color: c.c1, borderRadius: BorderRadius.circular(16), border: Border.all(color: c.ln)),
+              decoration: BoxDecoration(color: c.c1, borderRadius: BorderRadius.circular(14)),
               child: Theme(
                   data: Theme.of(c).copyWith(dividerColor: Colors.transparent),
                   child: ExpansionTile(
@@ -174,7 +170,7 @@ class LearnPage extends StatelessWidget {
         for (final x in glossary)
           Container(
               margin: const EdgeInsets.only(bottom: 8),
-              decoration: BoxDecoration(color: c.c1, borderRadius: BorderRadius.circular(14), border: Border.all(color: c.ln)),
+              decoration: BoxDecoration(color: c.c1, borderRadius: BorderRadius.circular(14)),
               child: Theme(
                   data: Theme.of(c).copyWith(dividerColor: Colors.transparent),
                   child: ExpansionTile(

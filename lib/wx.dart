@@ -69,7 +69,7 @@ class _WG extends State<WxGif> {
       width: double.infinity,
       alignment: Alignment.center,
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(color: c.c2, borderRadius: BorderRadius.circular(16)),
+      decoration: BoxDecoration(color: c.c2, borderRadius: BorderRadius.circular(14)),
       child: ch);
 
   @override
@@ -92,9 +92,9 @@ class _WG extends State<WxGif> {
             Container(
                 height: 290,
                 width: double.infinity,
-                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
+                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14)),
                 child: ClipRRect(
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(14),
                     child: CachedNetworkImage(
                         imageUrl: url,
                         httpHeaders: const {'X-WorkoutX-Key': wxKey},

@@ -141,7 +141,7 @@ class _SP extends State<ScanPage> with SingleTickerProviderStateMixin {
           Container(
               margin: const EdgeInsets.all(14),
               padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(color: const Color(0xE6161B22), borderRadius: BorderRadius.circular(18)),
+              decoration: BoxDecoration(color: const Color(0xE6161B22), borderRadius: BorderRadius.circular(14)),
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 if (busy) const Padding(padding: EdgeInsets.only(bottom: 8), child: LinearProgressIndicator(color: kAc)),
                 Text(msg, style: const TextStyle(color: Colors.white70), textAlign: TextAlign.center),

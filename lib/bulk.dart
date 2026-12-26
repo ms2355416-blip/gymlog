@@ -528,7 +528,7 @@ class _BulkS extends State<BulkAddPage> {
         Container(
             margin: const EdgeInsets.only(bottom: 6),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            decoration: BoxDecoration(color: c.c1, borderRadius: BorderRadius.circular(12), border: Border.all(color: c.ln)),
+            decoration: BoxDecoration(color: c.c1, borderRadius: BorderRadius.circular(12)),
             child: Row(children: [
               Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

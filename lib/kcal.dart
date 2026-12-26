@@ -175,15 +175,14 @@ class _MacroSheet extends StatelessWidget {
               if (sug.isEmpty)
                 Text(over || remK <= 0 ? 'وصلت لهدفك أو عدّيته، فمفيش اقتراحات إضافة النهاردة.' : 'مفيش اقتراح مناسب للمتبقي دلوقتي.', style: TextStyle(color: c.mu))
               else ...[
-                Text(remP > 5 ? 'مختارة عشان تقرّبك من باقي البروتين (${_f0(remP)} جم) من غير ما تتخطى سعراتك. الكميات تقدير للحصة.' : 'مختارة على قد باقي سعراتك. الكميات تقدير للحصة.', style: TextStyle(color: c.mu, fontSize: 12.5)),
+                Text(remP > 5 ? 'باقي لك ${_f0(remP)} جم بروتين' : 'على قد باقي سعراتك', style: TextStyle(color: c.mu, fontSize: 12.5)),
                 gap(6),
                 for (final s in sug)
                   GestureDetector(
                       onTap: () => showFood(host, {...s.f, 'g0': s.g.round()}),
                       child: Container(
-                          margin: const EdgeInsets.only(bottom: 8),
-                          padding: const EdgeInsets.all(12),
-                          decoration: BoxDecoration(color: c.c1, borderRadius: BorderRadius.circular(14), border: Border.all(color: c.ln)),
+                          padding: const EdgeInsets.symmetric(vertical: 8),
+                          decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.ln))),
                           child: Row(children: [
                             Container(width: 38, height: 38, decoration: BoxDecoration(color: kAc.withOpacity(.12), shape: BoxShape.circle), child: Icon(Icons.add, color: c.ac)),
                             const SizedBox(width: 12),
@@ -256,7 +255,7 @@ class _MacroSheet extends StatelessWidget {
     return Container(
         margin: const EdgeInsets.only(bottom: 6),
         padding: const EdgeInsets.only(right: 12, left: 4, top: 4, bottom: 4),
-        decoration: BoxDecoration(color: c.c1, borderRadius: BorderRadius.circular(12), border: Border.all(color: c.ln)),
+        decoration: BoxDecoration(color: c.c1, borderRadius: BorderRadius.circular(12)),
         child: Row(children: [
           Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),

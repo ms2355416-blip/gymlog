@@ -23,6 +23,9 @@ dependencies:
   ffi: ^2.1.0
   package_info_plus: '>=8.0.0 <11.0.0'
   wakelock_plus: ^1.2.0
+  firebase_core: ^4.0.0
+  firebase_auth: ^6.0.0
+  google_sign_in: ^7.0.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -33,11 +36,12 @@ flutter:
   uses-material-design: true
   assets:
     - assets/kb/
+    - assets/logo.png
 flutter_launcher_icons:
   android: true
   ios: false
   image_path: assets/icon-only.png
-  adaptive_icon_background: '#0D1117'
+  adaptive_icon_background: '#0A101C'
   adaptive_icon_foreground: assets/icon-foreground.png
 flutter_native_splash:
   color: '#0D1117'

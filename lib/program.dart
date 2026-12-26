@@ -400,7 +400,7 @@ class SchedulePage extends StatelessWidget {
                             margin: const EdgeInsets.only(bottom: 12),
                             padding: const EdgeInsets.all(14),
                             decoration: BoxDecoration(
-                                color: ctx.c1, borderRadius: BorderRadius.circular(18), border: Border.all(color: (isNext || isToday) ? kAc : ctx.ln, width: (isNext || isToday) ? 1.6 : 1)),
+                                color: ctx.c1, borderRadius: BorderRadius.circular(14), border: Border.all(color: (isNext || isToday) ? kAc : ctx.ln, width: (isNext || isToday) ? 1.6 : 1)),
                             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                               Row(children: [
                                 Expanded(child: Text('${d['name']}', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: ctx.tx))),

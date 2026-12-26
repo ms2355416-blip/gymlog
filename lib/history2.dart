@@ -80,7 +80,7 @@ class _SPS extends State<SessionsPage> {
                         child: Container(
                             margin: const EdgeInsets.only(bottom: 10),
                             padding: const EdgeInsets.all(14),
-                            decoration: BoxDecoration(color: ctx.c1, borderRadius: BorderRadius.circular(16), border: Border.all(color: on ? kAc : ctx.ln, width: on ? 2 : 1)),
+                            decoration: BoxDecoration(color: ctx.c1, borderRadius: BorderRadius.circular(14), border: Border.all(color: on ? kAc : ctx.ln, width: on ? 2 : 1)),
                             child: Row(children: [
                               Expanded(
                                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

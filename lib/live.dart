@@ -626,7 +626,7 @@ class _LS extends State<LivePage> {
                             margin: const EdgeInsets.only(left: 6),
                             padding: const EdgeInsets.symmetric(horizontal: 12),
                             alignment: Alignment.center,
-                            decoration: BoxDecoration(color: col, borderRadius: BorderRadius.circular(18)),
+                            decoration: BoxDecoration(color: col, borderRadius: BorderRadius.circular(14)),
                             child: Text('${x['n']}  $d/${ss.length}', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: on ? kInk : c.tx, decoration: x['skipped'] == true ? TextDecoration.lineThrough : null))));
                   })),
           Expanded(
@@ -634,7 +634,7 @@ class _LS extends State<LivePage> {
             // بطاقة التمرين الحالي
             Container(
                 padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(color: c.c1, borderRadius: BorderRadius.circular(18), border: Border.all(color: c.ln)),
+                decoration: BoxDecoration(color: c.c1, borderRadius: BorderRadius.circular(14)),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   GestureDetector(
                       onTap: e == null ? null : () => showEx(c, e),
@@ -789,7 +789,7 @@ class _LS extends State<LivePage> {
     return Container(
         margin: const EdgeInsets.fromLTRB(12, 4, 12, 4),
         padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
-        decoration: BoxDecoration(color: c.c1, borderRadius: BorderRadius.circular(16), border: Border.all(color: col)),
+        decoration: BoxDecoration(color: c.c1, borderRadius: BorderRadius.circular(14), border: Border.all(color: col)),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           Row(children: [
             Text(over ? 'خلصت الراحة ✓' : _mmss(left < 0 ? 0 : left), style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: col)),
@@ -822,7 +822,7 @@ class _LS extends State<LivePage> {
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
             decoration: BoxDecoration(
                 color: done ? kGood.withOpacity(.10) : c.c1,
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: done ? kGood.withOpacity(.6) : (isCur ? kAc : c.ln), width: isCur && !done ? 1.6 : 1)),
             child: Row(children: [
               GestureDetector(

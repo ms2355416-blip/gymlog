@@ -54,10 +54,10 @@ class _KS extends State<KnowledgePage> {
           gap(8),
           chipsWrap([for (final k in ['الكل', 'تغذية', 'تدريب', 'تعافي وأمان']) pill(c, k, cat == k, () => setState(() => cat = k))]),
           gap(8),
-          for (final x in l)
-            card(
-                c,
-                Theme(
+          for (final k in ['تغذية', 'تدريب', 'تعافي وأمان']) ...[
+            if (l.any((x) => x['c'] == k)) h2(c, k),
+            for (final x in l.where((x) => x['c'] == k))
+              Theme(
                     data: Theme.of(c).copyWith(dividerColor: Colors.transparent),
                     child: ExpansionTile(
                         tilePadding: EdgeInsets.zero,
@@ -73,7 +73,8 @@ class _KS extends State<KnowledgePage> {
                           gap(6),
                           Text('جهات مرجعية: ${x['src']} • معلومة علمية عامة • مراجعة $_rev', style: TextStyle(color: c.mu, fontSize: 11.5)),
                           gap(6)
-                        ]))),
+                        ])),
+          ],
           if (l.isEmpty) emptyState(c, Icons.search_off, 'مفيش نتائج', 'جرّب كلمة تانية.')
         ]));
   }

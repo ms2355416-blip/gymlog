@@ -243,17 +243,17 @@ class _PS extends State<ProgPage> {
     }
     return ListView(padding: const EdgeInsets.all(14), children: [
       hdr(c, 'التقدم', trailing: IconButton(onPressed: () => Navigator.push(c, MaterialPageRoute(builder: (_) => const HistoryPage())), icon: Icon(Icons.history, color: c.mu))),
-      row2(statBox(c, '${ses(W)}', 'تمارين هذا الأسبوع (الماضي ${ses(P)})'), statBox(c, '${vol(W)}', 'حجم التمرين كجم (الماضي ${vol(P)})')),
+      row2(_big(c, '${ses(W)}', 'تمارين هذا الأسبوع (الماضي ${ses(P)})'), _big(c, '${vol(W)}', 'حجم التمرين كجم (الماضي ${vol(P)})')),
       gap(12),
       _overview(c),
-      card(c, Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      _sec(c, Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text('الالتزام آخر 28 يوم', style: TextStyle(fontWeight: FontWeight.w700, color: c.tx)),
         gap(10),
         GridView.count(crossAxisCount: 7, shrinkWrap: true, physics: const NeverScrollableScrollPhysics(), mainAxisSpacing: 5, crossAxisSpacing: 5, children: [
           for (final d in days) Container(decoration: BoxDecoration(color: have.contains(d) ? kAc : c.c2, borderRadius: BorderRadius.circular(6)))
         ])
       ])),
-      card(c, Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      _sec(c, Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text('توزيع المجموعات على العضلات (الأسبوع ده)', style: TextStyle(fontWeight: FontWeight.w700, color: c.tx)),
         gap(8),
         if (mcl.isEmpty) Text('سجّل تمارينك وهتظهر هنا.', style: TextStyle(color: c.mu)),
@@ -268,7 +268,7 @@ class _PS extends State<ProgPage> {
         if (mcl.isNotEmpty) Text('مدى شائع للتضخيم: حوالي 10–20 مجموعة أسبوعيًا للعضلة (تقدير عام).', style: TextStyle(color: c.mu, fontSize: 12))
       ])),
       _strengthCard(c, exs),
-      card(c, Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      _sec(c, Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text('أرقامك القياسية', style: TextStyle(fontWeight: FontWeight.w700, color: c.tx)),
         if (prs.isEmpty) Text('سجّل تمارينك وهتظهر هنا.', style: TextStyle(color: c.mu)),
         for (final s in prs.take(8))
@@ -409,3 +409,15 @@ class _PS extends State<ProgPage> {
             ]));
   }
 }
+
+Widget _big(BuildContext c, String v, String label) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 4),
+    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(v, style: TextStyle(fontSize: 34, fontWeight: FontWeight.w800, color: c.tx)),
+      Text(label, style: TextStyle(fontSize: 12.5, color: c.mu))
+    ]));
+
+Widget _sec(BuildContext c, Widget child) => Container(
+    padding: const EdgeInsets.fromLTRB(4, 16, 4, 16),
+    decoration: BoxDecoration(border: Border(top: BorderSide(color: c.ln))),
+    child: child);

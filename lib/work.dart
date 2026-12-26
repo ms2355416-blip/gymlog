@@ -289,7 +289,7 @@ class _WS extends State<WorkPage> {
         (lvf == '0' || e.lv.toString() == lvf) &&
         (eqf == 'all' || (eqf == 'home' ? homeEq.contains(e.eq) : e.eq == eqf))).toList();
     return [
-      btn(c, 'خريطة العضلات التفاعلية', () => Navigator.push(c, MaterialPageRoute(builder: (_) => const MusclePage())), ghost: true, i: Icons.accessibility_new),
+      Align(alignment: AlignmentDirectional.centerStart, child: TextButton.icon(onPressed: () => Navigator.push(c, MaterialPageRoute(builder: (_) => const MusclePage())), icon: const Icon(Icons.accessibility_new, size: 20), label: const Text('خريطة العضلات'))),
       gap(8),
       field(c, q, 'ابحث بالعربي أو الإنجليزي...', on: (_) => setState(() {})),
       gap(8),
@@ -303,7 +303,7 @@ class _WS extends State<WorkPage> {
       Text('${L.length} تمرين من ${EXS.length}', style: TextStyle(color: c.mu, fontSize: 13)),
       gap(6),
       for (final e in L)
-        itemRow(c, e.n, '${e.en} • ${gName[e.pri]}${e.sec.isEmpty ? '' : ' + ${e.sec.map((x) => gName[x]).join('، ')}'}', [eqName[e.eq] ?? '', lvName[e.lv]], () => showEx(c, e),
+        itemRow(c, e.n, '${e.en}\n${gName[e.pri]}، ${eqName[e.eq] ?? ''}', [lvName[e.lv] ?? ''], () => showEx(c, e),
             i: e.pri == 'full' || e.pri == 'fullbody' ? Icons.bolt : Icons.fitness_center)
     ];
   }
