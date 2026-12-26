@@ -5,6 +5,7 @@ void main() {
   test('decision', () {
     expect(decide('ازاي اعمل سكوات'), (web: false, book: false));
     expect(decide('ايه احدث دراسات التضخيم').web, true);
+    expect(decide('اكتبلي جدول').book, false);
     expect(decide('رشحلي كتاب عن التغذية').book, true);
   });
   test('books', () {

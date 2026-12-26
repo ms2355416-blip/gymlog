@@ -271,13 +271,11 @@ class _AP extends State<AssistantPage> {
       _down();
     }
 
-    final results = await Future.wait<Object?>([
-      web ? timed('web', () => searchWeb(q)) : Future.value(),
-      wantBook ? timed('book', () => findBook(q)) : Future.value()
-    ]);
+    final webF = web ? timed<List<Source>>('web', () => searchWeb(q)) : Future<List<Source>?>.value(null);
+    final bookF = wantBook ? timed<Book?>('book', () => findBook(q)) : Future<Book?>.value(null);
+    final src = await webF ?? <Source>[];
+    final Book? book = await bookF;
     if (!mounted) return;
-    final src = results[0] as List<Source>? ?? <Source>[];
-    final book = results[1] as Book?;
     final note = web && src.isEmpty ? 'ما قدرتش أوصل لمصادر موثوقة، فالإجابة من غير تحقق.\n\n' : '';
     var text = '';
     if (modelManager.modelPath != null) {
