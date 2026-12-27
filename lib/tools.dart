@@ -1,3 +1,4 @@
+import 'profile.dart' show prefSettings;
 import 'auth.dart';
 import 'ai/model_page.dart';
 import 'update.dart';
@@ -329,9 +330,9 @@ void showSettings(BuildContext c) {
                           store.touch();
                         })
                     ]),
-                    gap(8),
+                    prefSettings(ctx),
                     gap(12),
-                    _setting(c, ctx, Icons.person_outline, 'الحساب', const AccountPage()),
+                    _setting(c, ctx, Icons.person_outline, 'الملف الشخصي', const AccountPage()),
                     Padding(padding: const EdgeInsets.only(top: 16, bottom: 2), child: Text('التطبيق', style: TextStyle(fontSize: 13, color: ctx.mu))),
                     _setting(c, ctx, Icons.notifications_outlined, 'التذكيرات والإشعارات', const NotifPage()),
                     _setting(c, ctx, Icons.offline_bolt_outlined, 'المساعد بدون إنترنت', const ModelPage()),

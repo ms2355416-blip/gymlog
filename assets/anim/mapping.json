@@ -1,0 +1,3670 @@
+{
+ "exercises": [
+  {
+   "exerciseId": 0,
+   "exerciseName": "بنش برس بار",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 1,
+   "exerciseName": "بنش برس دمبل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 2,
+   "exerciseName": "بنش مائل دمبل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 3,
+   "exerciseName": "بنش مائل بار",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 4,
+   "exerciseName": "ضغط صدر آلة",
+   "animationSource": "user_upload",
+   "animationFile": "assets/anim/1000261732.mp4",
+   "sourceExerciseId": "1000261732",
+   "matchStatus": "exact"
+  },
+  {
+   "exerciseId": 5,
+   "exerciseName": "ضغط سميث",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 6,
+   "exerciseName": "بنش سفلي بار",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 7,
+   "exerciseName": "تجميع كابل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 8,
+   "exerciseName": "فلاي دمبل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 9,
+   "exerciseName": "بيك ديك",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 10,
+   "exerciseName": "ضغط (Push-up)",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 11,
+   "exerciseName": "ضغط مائل (يدين مرتفعتين)",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 12,
+   "exerciseName": "ضغط بأرجل مرتفعة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 13,
+   "exerciseName": "ضغط أكتاف دمبل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 14,
+   "exerciseName": "ضغط أكتاف بار",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 15,
+   "exerciseName": "أرنولد برس",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 16,
+   "exerciseName": "ضغط أكتاف آلة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 17,
+   "exerciseName": "رفرفة جانبي دمبل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 18,
+   "exerciseName": "رفرفة جانبي كابل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 19,
+   "exerciseName": "رفرفة أمامي",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 20,
+   "exerciseName": "رفرفة خلفية",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 21,
+   "exerciseName": "فيس بول",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 22,
+   "exerciseName": "بايك بوش أب",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 23,
+   "exerciseName": "ديدلفت",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 24,
+   "exerciseName": "سحب علوي",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 25,
+   "exerciseName": "عقلة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 26,
+   "exerciseName": "عقلة بقبضة عكسية",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 27,
+   "exerciseName": "تجديف بار",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 28,
+   "exerciseName": "تجديف دمبل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 29,
+   "exerciseName": "تجديف كابل جالس",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 30,
+   "exerciseName": "تجديف آلة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 31,
+   "exerciseName": "تجديف مقلوب تحت طاولة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 32,
+   "exerciseName": "سحب بذراع مستقيمة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 33,
+   "exerciseName": "باي بار",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 34,
+   "exerciseName": "باي دمبل",
+   "animationSource": "user_upload",
+   "animationFile": "assets/anim/1000261730.mp4",
+   "sourceExerciseId": "1000261730",
+   "matchStatus": "exact"
+  },
+  {
+   "exerciseId": 35,
+   "exerciseName": "هامر كيرل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 36,
+   "exerciseName": "سكوت بيتشر",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 37,
+   "exerciseName": "باي كابل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 38,
+   "exerciseName": "كيرل مائل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 39,
+   "exerciseName": "كيرل تركيز",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 40,
+   "exerciseName": "باي بمنشفة (مقاومة ذاتية)",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 41,
+   "exerciseName": "ترايسبس بوش داون",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 42,
+   "exerciseName": "بوش داون بالحبل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 43,
+   "exerciseName": "فرنش برس",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 44,
+   "exerciseName": "ترايسبس خلف الرأس دمبل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 45,
+   "exerciseName": "ترايسبس خلف الرأس كابل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 46,
+   "exerciseName": "كيك باك",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 47,
+   "exerciseName": "ضغط بار ضيق",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 48,
+   "exerciseName": "ديبس متوازي",
+   "animationSource": "user_upload",
+   "animationFile": "assets/anim/1000261740.mp4",
+   "sourceExerciseId": "1000261740",
+   "matchStatus": "exact"
+  },
+  {
+   "exerciseId": 49,
+   "exerciseName": "ديبس على كرسي",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 50,
+   "exerciseName": "ضغط دايموند",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 51,
+   "exerciseName": "كيرل رسغ",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 52,
+   "exerciseName": "كيرل عكسي",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 53,
+   "exerciseName": "كرانش",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 54,
+   "exerciseName": "كرانش كابل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 55,
+   "exerciseName": "رفع أرجل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 56,
+   "exerciseName": "رفع أرجل معلق",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 57,
+   "exerciseName": "بلانك",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 58,
+   "exerciseName": "بلانك جانبي",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 59,
+   "exerciseName": "ماونتن كلايمبرز",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 60,
+   "exerciseName": "دراجة هوائية (كرانش)",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 61,
+   "exerciseName": "ريفرس كرانش",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 62,
+   "exerciseName": "V-ups",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 63,
+   "exerciseName": "عجلة البطن",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 64,
+   "exerciseName": "روسيان تويست",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 65,
+   "exerciseName": "هولو هولد",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 66,
+   "exerciseName": "سكوات بار",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 67,
+   "exerciseName": "سكوات أمامي",
+   "animationSource": "user_upload",
+   "animationFile": "assets/anim/1000261731.mp4",
+   "sourceExerciseId": "1000261731",
+   "matchStatus": "exact"
+  },
+  {
+   "exerciseId": 68,
+   "exerciseName": "سكوات سميث",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 69,
+   "exerciseName": "ليج برس",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 70,
+   "exerciseName": "هاك سكوات",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 71,
+   "exerciseName": "جوبلت سكوات",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 72,
+   "exerciseName": "سكوات بلغاري",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 73,
+   "exerciseName": "لانجز دمبل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 74,
+   "exerciseName": "لانجز وزن الجسم",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 75,
+   "exerciseName": "ستيب أب",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 76,
+   "exerciseName": "ليج اكستنشن",
+   "animationSource": "user_upload",
+   "animationFile": "assets/anim/1000261734.mp4",
+   "sourceExerciseId": "1000261734",
+   "matchStatus": "exact"
+  },
+  {
+   "exerciseId": 77,
+   "exerciseName": "سكوات وزن الجسم",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 78,
+   "exerciseName": "سكوات بالقفز",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 79,
+   "exerciseName": "وول سيت",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 80,
+   "exerciseName": "رومانيان ديدلفت",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 81,
+   "exerciseName": "رومانيان دمبل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 82,
+   "exerciseName": "ليج كيرل راقد",
+   "animationSource": "user_upload",
+   "animationFile": "assets/anim/1000261728.mp4",
+   "sourceExerciseId": "1000261728",
+   "matchStatus": "exact"
+  },
+  {
+   "exerciseId": 83,
+   "exerciseName": "ليج كيرل جالس",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 84,
+   "exerciseName": "جود مورنينج",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 85,
+   "exerciseName": "نوردك كيرل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 86,
+   "exerciseName": "ديدلفت ساق مفرودة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 87,
+   "exerciseName": "هيب ثراست",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 88,
+   "exerciseName": "جلوت بريدج",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 89,
+   "exerciseName": "جلوت بريدج بدمبل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 90,
+   "exerciseName": "سومو ديدلفت",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 91,
+   "exerciseName": "رفع سمانة واقف",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 92,
+   "exerciseName": "رفع سمانة جالس",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 93,
+   "exerciseName": "رفع سمانة دمبل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 94,
+   "exerciseName": "رفع سمانة وزن الجسم",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 95,
+   "exerciseName": "رفع سمانة ليج برس",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 96,
+   "exerciseName": "جري في المكان",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 97,
+   "exerciseName": "جامبينج جاكس",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 98,
+   "exerciseName": "هاي نيز",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 99,
+   "exerciseName": "بيربي",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 100,
+   "exerciseName": "نط الحبل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 101,
+   "exerciseName": "جري على السير",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 102,
+   "exerciseName": "دراجة ثابتة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 103,
+   "exerciseName": "إليبتيكال",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 104,
+   "exerciseName": "سكوات زيرشر",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 105,
+   "exerciseName": "سكوات على صندوق",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 106,
+   "exerciseName": "سكوات بتوقف",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 107,
+   "exerciseName": "سكوات فوق الرأس",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 108,
+   "exerciseName": "سكوات بالدمبل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 109,
+   "exerciseName": "سكوات سومو دمبل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 110,
+   "exerciseName": "جوبلت سكوات كيتل بيل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 111,
+   "exerciseName": "سكوات لاندماين",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 112,
+   "exerciseName": "سكوات بالحزام",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 113,
+   "exerciseName": "سيسي سكوات",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 114,
+   "exerciseName": "بيستول سكوات",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 115,
+   "exerciseName": "كوساك سكوات",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 116,
+   "exerciseName": "سكوات إسباني",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 117,
+   "exerciseName": "سكوات سومو وزن الجسم",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 118,
+   "exerciseName": "سكوات برفع الكعبين",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 119,
+   "exerciseName": "ليج برس برجل واحدة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 120,
+   "exerciseName": "هاك سكوات عكسي",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 121,
+   "exerciseName": "لانجز بالمشي",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 122,
+   "exerciseName": "لانجز خلفي",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 123,
+   "exerciseName": "لانجز بالبار",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 124,
+   "exerciseName": "لانجز جانبي",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 125,
+   "exerciseName": "كورتسي لانجز",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 126,
+   "exerciseName": "لانجز خلفي من ارتفاع",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 127,
+   "exerciseName": "لانجز سميث",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 128,
+   "exerciseName": "صعود الصندوق",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 129,
+   "exerciseName": "صعود جانبي",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 130,
+   "exerciseName": "فخذ أمامي برجل واحدة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 131,
+   "exerciseName": "ليج اكستنشن بتوقف",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 132,
+   "exerciseName": "فرد الركبة بالمطاطة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 133,
+   "exerciseName": "سكوات بالمطاطة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 134,
+   "exerciseName": "ريفرس نوردك",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 135,
+   "exerciseName": "لانجز بالقفز",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 136,
+   "exerciseName": "قفز بضم الركبتين",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 137,
+   "exerciseName": "لانجز خلفي بالانزلاق",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 138,
+   "exerciseName": "صعود دمبل عالي",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 139,
+   "exerciseName": "ديدلفت ساق مفرودة بار",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 140,
+   "exerciseName": "رومانيان برجل واحدة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 141,
+   "exerciseName": "رومانيان كيتل بيل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 142,
+   "exerciseName": "بول ثرو كابل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 143,
+   "exerciseName": "جود مورنينج بالمطاطة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 144,
+   "exerciseName": "جود مورنينج جالس",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 145,
+   "exerciseName": "رومانيان تراب بار",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 146,
+   "exerciseName": "رومانيان سميث",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 147,
+   "exerciseName": "ليج كيرل واقف",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 148,
+   "exerciseName": "ليج كيرل راقد برجل واحدة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 149,
+   "exerciseName": "ليج كيرل بالدمبل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 150,
+   "exerciseName": "ليج كيرل بالكرة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 151,
+   "exerciseName": "ليج كيرل بالانزلاق",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 152,
+   "exerciseName": "ليج كيرل كابل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 153,
+   "exerciseName": "جلوت هام ريز",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 154,
+   "exerciseName": "هامسترنج ووك آوت",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 155,
+   "exerciseName": "بريدج هامسترنج برجل واحدة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 156,
+   "exerciseName": "بريدج هامسترنج بقدمين مرفوعتين",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 157,
+   "exerciseName": "رومانيان من ارتفاع",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 158,
+   "exerciseName": "بلوك بول",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 159,
+   "exerciseName": "ريفرس هايبر",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 160,
+   "exerciseName": "انزلاق الهامسترنج",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 161,
+   "exerciseName": "كيتل بيل سوينج",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 162,
+   "exerciseName": "سوينج دمبل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 163,
+   "exerciseName": "بول ثرو بالمطاطة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 164,
+   "exerciseName": "رفع سمانة دونكي",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 165,
+   "exerciseName": "رفع سمانة سميث",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 166,
+   "exerciseName": "رفع سمانة برجل واحدة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 167,
+   "exerciseName": "رفع سمانة بالبار",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 168,
+   "exerciseName": "رفع سمانة جالس دمبل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 169,
+   "exerciseName": "سمانة دمبل برجل واحدة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 170,
+   "exerciseName": "رفع الظنبوب",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 171,
+   "exerciseName": "قفز السمانة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 172,
+   "exerciseName": "رفع سمانة على السلم",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 173,
+   "exerciseName": "رفع سمانة بالمطاطة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 174,
+   "exerciseName": "مشي الفلاحين على الأصابع",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 175,
+   "exerciseName": "سمانة ليج برس برجل واحدة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 176,
+   "exerciseName": "سمانة هاك",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 177,
+   "exerciseName": "قفز بوجو",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 178,
+   "exerciseName": "سمانة على لوح مائل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 179,
+   "exerciseName": "جلوت بريدج بالبار",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 180,
+   "exerciseName": "جلوت بريدج برجل واحدة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 181,
+   "exerciseName": "هيب ثراست برجل واحدة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 182,
+   "exerciseName": "هيب ثراست بالمطاطة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 183,
+   "exerciseName": "هيب ثراست سميث",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 184,
+   "exerciseName": "هيب ثراست دمبل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 185,
+   "exerciseName": "فروج بامب",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 186,
+   "exerciseName": "ركلة خلفية كابل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 187,
+   "exerciseName": "ركلة الحمار",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 188,
+   "exerciseName": "فاير هيدرانت",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 189,
+   "exerciseName": "مشي جانبي بالمطاطة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 190,
+   "exerciseName": "كلامشيل بالمطاطة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 191,
+   "exerciseName": "إبعاد الفخذ كابل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 192,
+   "exerciseName": "كورتسي سكوات دمبل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 193,
+   "exerciseName": "سومو ديدلفت دمبل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 194,
+   "exerciseName": "سومو ديدلفت كيتل بيل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 195,
+   "exerciseName": "صعود صندوق عالي",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 196,
+   "exerciseName": "هيب اكستنشن 45",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 197,
+   "exerciseName": "رفع الرجل جانبيًا",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 198,
+   "exerciseName": "سكوات برجل واحدة على صندوق",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 199,
+   "exerciseName": "بول ثرو كابل للأرداف",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 200,
+   "exerciseName": "فرد الورك على أربع",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 201,
+   "exerciseName": "بلغاري للأرداف",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 202,
+   "exerciseName": "سيت أب مائل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 203,
+   "exerciseName": "سيت أب",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 204,
+   "exerciseName": "كرانش بوزن",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 205,
+   "exerciseName": "وود تشوب كابل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 206,
+   "exerciseName": "لاندماين تويست",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 207,
+   "exerciseName": "بالوف برس",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 208,
+   "exerciseName": "كرانش لمس الأصابع",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 209,
+   "exerciseName": "لمس الكعب",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 210,
+   "exerciseName": "كرانش جانبي",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 211,
+   "exerciseName": "ديد باج",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 212,
+   "exerciseName": "بيرد دوج",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 213,
+   "exerciseName": "رفرفة الأرجل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 214,
+   "exerciseName": "مقص الأرجل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 215,
+   "exerciseName": "ثني الركبة نحو الصدر",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 216,
+   "exerciseName": "رفع الركبة معلق",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 217,
+   "exerciseName": "رفع أرجل كرسي الكابتن",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 218,
+   "exerciseName": "أصابع للبار",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 219,
+   "exerciseName": "دراجون فلاج",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 220,
+   "exerciseName": "إل سيت",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 221,
+   "exerciseName": "عجلة البطن على الركبة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 222,
+   "exerciseName": "منشار الجسم",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 223,
+   "exerciseName": "بلانك لمس الكتف",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 224,
+   "exerciseName": "بلانك إلى ضغط",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 225,
+   "exerciseName": "بلانك طويل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 226,
+   "exerciseName": "بلانك عكسي",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 227,
+   "exerciseName": "كوبنهاجن بلانك",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 228,
+   "exerciseName": "وضع الدب",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 229,
+   "exerciseName": "رمي الكرة الطبية",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 230,
+   "exerciseName": "كرانش على الكرة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 231,
+   "exerciseName": "رول آوت على الكرة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 232,
+   "exerciseName": "جاك نايف",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 233,
+   "exerciseName": "مساحات الزجاج",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 234,
+   "exerciseName": "حمل الحقيبة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 235,
+   "exerciseName": "تشوب على ركبة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 236,
+   "exerciseName": "هولو روك",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 237,
+   "exerciseName": "تمديد الظهر",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 238,
+   "exerciseName": "سوبرمان",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 239,
+   "exerciseName": "ريفرس هايبر ظهر",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 240,
+   "exerciseName": "جود مورنينج بار",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 241,
+   "exerciseName": "راك بول",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 242,
+   "exerciseName": "ديدلفت تراب بار",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 243,
+   "exerciseName": "ديدلفت من ارتفاع",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 244,
+   "exerciseName": "جيفرسون كيرل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 245,
+   "exerciseName": "رفع Y-T-W",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 246,
+   "exerciseName": "سباح",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 247,
+   "exerciseName": "تمديد الظهر بوزن",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 248,
+   "exerciseName": "ثبات الجسر",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 249,
+   "exerciseName": "تمديد الظهر على الركبة بالمطاطة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 250,
+   "exerciseName": "سوبرمان بتوقف",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 251,
+   "exerciseName": "قطة وبقرة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 252,
+   "exerciseName": "وضع الطفل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 253,
+   "exerciseName": "ثني الرقبة للأمام",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 254,
+   "exerciseName": "فرد الرقبة للخلف",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 255,
+   "exerciseName": "ثني الرقبة جانبيًا",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 256,
+   "exerciseName": "ثبات الرقبة المقاوم",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 257,
+   "exerciseName": "فرد الرقبة بقرص",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 258,
+   "exerciseName": "ثني الرقبة بالمطاطة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 259,
+   "exerciseName": "سحب الذقن",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 260,
+   "exerciseName": "دوران الرقبة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 261,
+   "exerciseName": "رفع الأكتاف دمبل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 262,
+   "exerciseName": "رفع الأكتاف بار",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 263,
+   "exerciseName": "كلين آند برس",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 264,
+   "exerciseName": "باور كلين",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 265,
+   "exerciseName": "هانج كلين",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 266,
+   "exerciseName": "سناتش",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 267,
+   "exerciseName": "سناتش دمبل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 268,
+   "exerciseName": "كيتل بيل كلين",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 269,
+   "exerciseName": "ثراستر",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 270,
+   "exerciseName": "ثراستر دمبل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 271,
+   "exerciseName": "مان ميكرز",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 272,
+   "exerciseName": "بيربي مع عقلة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 273,
+   "exerciseName": "تركش جيت أب",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 274,
+   "exerciseName": "سوينج أمريكي",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 275,
+   "exerciseName": "مشي الفلاحين",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 276,
+   "exerciseName": "دفع الزلاجة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 277,
+   "exerciseName": "سحب الزلاجة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 278,
+   "exerciseName": "حبال المعركة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 279,
+   "exerciseName": "ضرب الكرة الطبية",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 280,
+   "exerciseName": "وول بول",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 281,
+   "exerciseName": "قفز الصندوق",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 282,
+   "exerciseName": "زحف الدب",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 283,
+   "exerciseName": "الدودة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 284,
+   "exerciseName": "سكوات مع ضغط",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 285,
+   "exerciseName": "رينيجيد رو",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 286,
+   "exerciseName": "ديفل برس",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 287,
+   "exerciseName": "جهاز التجديف",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 288,
+   "exerciseName": "جهاز السلم",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 289,
+   "exerciseName": "الجري في الخارج",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 290,
+   "exerciseName": "جري متقطع",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 291,
+   "exerciseName": "جري تلال",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 292,
+   "exerciseName": "المشي السريع",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 293,
+   "exerciseName": "مشي على سير مائل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 294,
+   "exerciseName": "دراجة متقطعة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 295,
+   "exerciseName": "دراجة الهواء",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 296,
+   "exerciseName": "قفز المتزلج",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 297,
+   "exerciseName": "نط الحبل المزدوج",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 298,
+   "exerciseName": "ملاكمة ظلية",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 299,
+   "exerciseName": "ركلات للخلف",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 300,
+   "exerciseName": "حركة جانبية سريعة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 301,
+   "exerciseName": "قفز النجمة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 302,
+   "exerciseName": "جاكس بلايو",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 303,
+   "exerciseName": "السباحة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 304,
+   "exerciseName": "رقص كارديو",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 305,
+   "exerciseName": "تسلق سريع",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 306,
+   "exerciseName": "موجات الحبال",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 307,
+   "exerciseName": "بيربي مع قفز صندوق",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 308,
+   "exerciseName": "الجري على السلالم",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 309,
+   "exerciseName": "دوائر الذراعين",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 310,
+   "exerciseName": "إزاحة الكتف بالمطاطة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 311,
+   "exerciseName": "انزلاق على الحائط",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 312,
+   "exerciseName": "إدخال الإبرة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 313,
+   "exerciseName": "دوران الصدر",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 314,
+   "exerciseName": "أعظم تمدد",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 315,
+   "exerciseName": "تمدد ثنيات الورك",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 316,
+   "exerciseName": "وضع الحمامة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 317,
+   "exerciseName": "تمدد الورك 90/90",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 318,
+   "exerciseName": "تمدد الفخذ الخلفي",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 319,
+   "exerciseName": "لمس أصابع القدم",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 320,
+   "exerciseName": "تمدد الفخذ الأمامي",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 321,
+   "exerciseName": "تمدد السمانة على الحائط",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 322,
+   "exerciseName": "حركة مفصل الكاحل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 323,
+   "exerciseName": "تمدد الصدر على الباب",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 324,
+   "exerciseName": "تمدد الترايسبس",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 325,
+   "exerciseName": "تمدد الكتف بالعرض",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 326,
+   "exerciseName": "الكلب المقلوب",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 327,
+   "exerciseName": "تمدد الكوبرا",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 328,
+   "exerciseName": "التواء العمود وأنت مستلقٍ",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 329,
+   "exerciseName": "فوم رولر للفخذ",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 330,
+   "exerciseName": "فوم رولر للظهر",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 331,
+   "exerciseName": "ثبات سكوات عميق",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 332,
+   "exerciseName": "الوقوف على رجل واحدة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 333,
+   "exerciseName": "وقوف رجل واحدة بعيون مغمضة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 334,
+   "exerciseName": "سكوات على البوصو",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 335,
+   "exerciseName": "وصول بتوازن رجل واحدة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 336,
+   "exerciseName": "وضع الشجرة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 337,
+   "exerciseName": "بلانك على الكرة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 338,
+   "exerciseName": "سكوات الكرة على الحائط",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 339,
+   "exerciseName": "بايك بالكرة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 340,
+   "exerciseName": "بلانك بذراع واحدة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 341,
+   "exerciseName": "بلانك جانبي مع خفض الورك",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 342,
+   "exerciseName": "ثبات بيرد دوج",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 343,
+   "exerciseName": "المشي كعب لإصبع",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 344,
+   "exerciseName": "توازن سمانة رجل واحدة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 345,
+   "exerciseName": "ديدلفت الحقيبة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 346,
+   "exerciseName": "مشي النادل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 347,
+   "exerciseName": "حمل فوق الرأس",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 348,
+   "exerciseName": "مسيرة بريدج",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 349,
+   "exerciseName": "ثبات بالوف",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 350,
+   "exerciseName": "تشوب نصف ركوع",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 351,
+   "exerciseName": "ضغط الرامي",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 352,
+   "exerciseName": "ضغط بالتصفيق",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 353,
+   "exerciseName": "ضغط بسيودو بلانش",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 354,
+   "exerciseName": "ضغط واسع",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 355,
+   "exerciseName": "ضغط ضيق",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 356,
+   "exerciseName": "ضغط سبايدرمان",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 357,
+   "exerciseName": "ضغط الوقوف على اليدين",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 358,
+   "exerciseName": "ثبات الوقوف على اليدين",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 359,
+   "exerciseName": "مسل أب",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 360,
+   "exerciseName": "عقلة واسعة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 361,
+   "exerciseName": "عقلة كوماندو",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 362,
+   "exerciseName": "عقلة الرامي",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 363,
+   "exerciseName": "عقلة نزول فقط",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 364,
+   "exerciseName": "عقلة أسترالية",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 365,
+   "exerciseName": "ديبس للصدر",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 366,
+   "exerciseName": "ديبس على بار",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 367,
+   "exerciseName": "رفع فرونت ليفر",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 368,
+   "exerciseName": "بيستول بمساعدة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 369,
+   "exerciseName": "شريمب سكوات",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 370,
+   "exerciseName": "ضغط هندي",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 371,
+   "exerciseName": "بايك بوش أب مرتفع",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 372,
+   "exerciseName": "سكل كراشر وزن الجسم",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 373,
+   "exerciseName": "كيرل بوزن الجسم",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 374,
+   "exerciseName": "عقلة إل سيت",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 375,
+   "exerciseName": "ضغط الآلة الكاتبة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 376,
+   "exerciseName": "سفند برس",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 377,
+   "exerciseName": "ضغط دمبل من الأرض",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 378,
+   "exerciseName": "رفرفة كابل من أسفل لأعلى",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 379,
+   "exerciseName": "ضغط صدر بالمطاطة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 380,
+   "exerciseName": "رفرفة كابل من أعلى لأسفل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 381,
+   "exerciseName": "رفرفة كابل مائل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 382,
+   "exerciseName": "بنش برس قبضة عكسية",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 383,
+   "exerciseName": "بنش مائل سميث",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 384,
+   "exerciseName": "بنش منحدر دمبل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 385,
+   "exerciseName": "بنش دمبل بذراع واحدة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 386,
+   "exerciseName": "بولوفر دمبل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 387,
+   "exerciseName": "تجديف كابل بذراع واحدة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 388,
+   "exerciseName": "تجديف سيل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 389,
+   "exerciseName": "تجديف ميدوز",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 390,
+   "exerciseName": "فتح مطاطة للخلف",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 391,
+   "exerciseName": "عقلة قبضة ضيقة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 392,
+   "exerciseName": "سحب علوي قبضة واسعة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 393,
+   "exerciseName": "سحب علوي قبضة عكسية",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 394,
+   "exerciseName": "تجديف تي بار",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 395,
+   "exerciseName": "تجديف دمبل بدعم الصدر",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 396,
+   "exerciseName": "تجديف بندلاي",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 397,
+   "exerciseName": "سحب علوي بذراع واحدة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 398,
+   "exerciseName": "تجديف كيتل بيل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 399,
+   "exerciseName": "لاندماين برس",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 400,
+   "exerciseName": "رفع أمامي بقرص",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 401,
+   "exerciseName": "رفرفة خلفي كابل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 402,
+   "exerciseName": "ضغط أكتاف دمبل جالس",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 403,
+   "exerciseName": "رفع أمامي كابل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 404,
+   "exerciseName": "رفرفة جانبي مائلة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 405,
+   "exerciseName": "رفرفة خلفي آلة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 406,
+   "exerciseName": "ضغط كيتل بيل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 407,
+   "exerciseName": "فيس بول بالمطاطة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 408,
+   "exerciseName": "سبايدر كيرل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 409,
+   "exerciseName": "كيرل زوتمان",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 410,
+   "exerciseName": "كيرل مطاطة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 411,
+   "exerciseName": "كيرل بار EZ",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 412,
+   "exerciseName": "كيرل هامر بالحبل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 413,
+   "exerciseName": "دراج كيرل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 414,
+   "exerciseName": "كيرل بايزيان كابل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 415,
+   "exerciseName": "ترايسبس خلف الرأس بار EZ",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 416,
+   "exerciseName": "ترايسبس بالمطاطة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 417,
+   "exerciseName": "بوش داون كابل بذراع واحدة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 418,
+   "exerciseName": "بوش داون قبضة عكسية",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 419,
+   "exerciseName": "جي إم برس",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 420,
+   "exerciseName": "تيت برس",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 421,
+   "exerciseName": "ثني جانبي كابل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 422,
+   "exerciseName": "ثني جانبي دمبل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 423,
+   "exerciseName": "مشي زيرشر",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 424,
+   "exerciseName": "ويند ميل بالكيتل بيل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 425,
+   "exerciseName": "نط الحبل بخطوة الملاكم",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 426,
+   "exerciseName": "ثبات الرقبة للأمام باليد",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 427,
+   "exerciseName": "ثبات الرقبة للخلف باليد",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 428,
+   "exerciseName": "ثبات الرقبة الجانبي باليد",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 429,
+   "exerciseName": "رفع الرأس وأنت نايم",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 430,
+   "exerciseName": "إطالة جانب الرقبة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 431,
+   "exerciseName": "إطالة أعلى الترابيس",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 432,
+   "exerciseName": "فتح الفم بمقاومة خفيفة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 433,
+   "exerciseName": "قفل الفم بمقاومة خفيفة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 434,
+   "exerciseName": "تحريك الفك للجنب بمقاومة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 435,
+   "exerciseName": "فتح الفم واللسان على سقف الحلق",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 436,
+   "exerciseName": "وضع راحة الفك",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 437,
+   "exerciseName": "جو لاين رفع الذقن للسقف",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 438,
+   "exerciseName": "جو لاين سحب الذقن نايم",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 439,
+   "exerciseName": "نزول الكعب البطيء لوتر أخيل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 440,
+   "exerciseName": "نزول الكعب بركبة مثنية",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 441,
+   "exerciseName": "ثبات السمانة لوتر أخيل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 442,
+   "exerciseName": "ثبات فرد الركبة لوتر الرضفة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 443,
+   "exerciseName": "سكوات على منحدر لوتر الرضفة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 444,
+   "exerciseName": "ثبات كوبري طويل لوتر الخلفية",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 445,
+   "exerciseName": "رفع سمانة بطيء وثقيل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 446,
+   "exerciseName": "مد الرسغ البطيء لوتر الكوع",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 447,
+   "exerciseName": "ثني الرسغ البطيء لوتر الكوع",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 448,
+   "exerciseName": "ثبات مد الرسغ",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 449,
+   "exerciseName": "لف الساعد بالدمبل",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 450,
+   "exerciseName": "فتح الأصابع بالمطاطة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 451,
+   "exerciseName": "التعليق على العقلة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 452,
+   "exerciseName": "دوران خارجي للكتف بالمطاطة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 453,
+   "exerciseName": "دوران داخلي للكتف بالمطاطة",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  },
+  {
+   "exerciseId": 454,
+   "exerciseName": "رفع الكتف المائل لوتر الكتف",
+   "animationSource": null,
+   "animationFile": null,
+   "sourceExerciseId": null,
+   "matchStatus": "unavailable"
+  }
+ ],
+ "unmatchedVideos": [
+  {
+   "sourceExerciseId": "1000261733",
+   "note": "رفرفة جانبية بيد واحدة وأنت ساند على بنش مائل (غير رفرفة جانبي مائلة الواقفة)",
+   "matchStatus": "needs_review",
+   "duplicates": [
+    "1000261723"
+   ]
+  },
+  {
+   "sourceExerciseId": "1000261735",
+   "note": "ضغط على الركب (مش الضغط العادي)",
+   "matchStatus": "needs_review",
+   "duplicates": [
+    "1000261725"
+   ]
+  },
+  {
+   "sourceExerciseId": "1000261738",
+   "note": "ثني وفرد الورك على الركب فوق بنش (غير النوردك كيرل)",
+   "matchStatus": "needs_review",
+   "duplicates": [
+    "1000261726"
+   ]
+  }
+ ]
+}

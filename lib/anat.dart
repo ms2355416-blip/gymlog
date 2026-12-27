@@ -1,7 +1,8 @@
 import 'dart:math' as m;
+import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'data.dart';
+import 'rig.dart';
 import 'ui.dart';
 
 class Seg {
@@ -98,37 +99,41 @@ Frame buildFrame(List<double> P, bool bench) {
 class Viewer extends StatefulWidget {
   final String pt;
   final List<String> pri, sec;
-  const Viewer(this.pt, this.pri, this.sec, {super.key});
+  final String eq, name;
+  const Viewer(this.pt, this.pri, this.sec, {this.eq = '', this.name = '', super.key});
   @override
   State<Viewer> createState() => _VS();
 }
 
 class _VS extends State<Viewer> with SingleTickerProviderStateMixin {
-  late final Pat def;
+  late final Rig rig;
   late final Ticker tk;
   double t = 0, yaw = .7, pitch = .15, speed = 1;
   bool paused = false;
   Duration last = Duration.zero;
-  late List<double> ce;
+  late V ce;
   late double rad;
 
   @override
   void initState() {
     super.initState();
-    def = PT[widget.pt]!;
-    final mn = <double>[1e9, 1e9, 1e9], mx = <double>[-1e9, -1e9, -1e9];
-    for (var i = 0; i < 12; i++) {
-      for (final s in buildFrame(mixPose(def.poses, i / 12), def.bench).segs) {
-        for (final q in [s.a, s.b]) {
-          for (var j = 0; j < 3; j++) {
-            mn[j] = m.min(mn[j], q[j]);
-            mx[j] = m.max(mx[j], q[j]);
-          }
-        }
+    rig = Rig(widget.pt, eq: widget.eq, name: widget.name);
+    // إطار الكاميرا بيغطي الحركة كلها، فمفيش طرف بيخرج بره الصورة في أي زاوية
+    final all = <V>[];
+    for (var i = 0; i < 8; i++) {
+      final s = buildScene(rig, i / 8);
+      for (final tri in s.t) {
+        if (tri.tag == 'cable') continue;
+        all..add(s.v[tri.a])..add(s.v[tri.b])..add(s.v[tri.c]);
       }
     }
-    ce = [for (var j = 0; j < 3; j++) (mn[j] + mx[j]) / 2];
-    rad = m.max(mx[0] - mn[0], m.max(mx[1] - mn[1], mx[2] - mn[2])) / 2 + .2;
+    var lo = all.first, hi = all.first;
+    for (final q in all) {
+      lo = V(m.min(lo.x, q.x), m.min(lo.y, q.y), m.min(lo.z, q.z));
+      hi = V(m.max(hi.x, q.x), m.max(hi.y, q.y), m.max(hi.z, q.z));
+    }
+    ce = (lo + hi) * .5;
+    rad = all.fold<double>(0, (r, q) => m.max(r, (q - ce).len)) + .03;
     tk = createTicker((d) {
       final dt = m.min(.05, (d - last).inMicroseconds / 1e6);
       last = d;
@@ -145,7 +150,7 @@ class _VS extends State<Viewer> with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext c) {
-    final fr = buildFrame(mixPose(def.poses, t), def.bench);
+    final scene = buildScene(rig, t);
     return Column(children: [
       GestureDetector(
           onPanUpdate: (d) {
@@ -158,7 +163,7 @@ class _VS extends State<Viewer> with SingleTickerProviderStateMixin {
               decoration: BoxDecoration(color: c.c2, borderRadius: BorderRadius.circular(14)),
               child: ClipRRect(
                   borderRadius: BorderRadius.circular(14),
-                  child: CustomPaint(painter: _Pt(fr, yaw, pitch, ce, rad, c.dk, widget.pri, widget.sec, def.bench))))),
+                  child: CustomPaint(painter: _Pt(scene, yaw, pitch, ce, rad, c.dk, widget.pri, widget.sec))))),
       const SizedBox(height: 8),
       Row(children: [
         Expanded(
@@ -181,82 +186,70 @@ class _VS extends State<Viewer> with SingleTickerProviderStateMixin {
   }
 }
 
-class _L {
-  final List<double> a, b;
-  final double r;
-  final List<String> tags;
-  _L(this.a, this.b, this.r, this.tags);
-}
-
 class _Pt extends CustomPainter {
-  final Frame fr;
+  final Mesh msh;
   final double yaw, pitch, rad;
-  final List<double> ce;
-  final bool dark, bench;
+  final V ce;
+  final bool dark;
   final List<String> pri, sec;
-  _Pt(this.fr, this.yaw, this.pitch, this.ce, this.rad, this.dark, this.pri, this.sec, this.bench);
+  _Pt(this.msh, this.yaw, this.pitch, this.ce, this.rad, this.dark, this.pri, this.sec);
 
   @override
   void paint(Canvas cv, Size sz) {
-    final W = sz.width, Hh = sz.height;
+    final w = sz.width, h = sz.height;
     final cy = m.cos(yaw), sy = m.sin(yaw), cp = m.cos(pitch), sp = m.sin(pitch);
-    final d = rad * 4, sc0 = m.min(W, Hh) * .44 / rad;
-    List<double> pj(List<double> q) {
-      final x = q[0] - ce[0], y = q[1] - ce[1], z = q[2] - ce[2];
-      final x1 = x * cy + z * sy, z1 = -x * sy + z * cy;
-      final y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
-      final f = d / (d + z2);
-      return [W / 2 + x1 * sc0 * f, Hh * .5 - y2 * sc0 * f, z2, sc0 * f];
+    final d = rad * 5, sc = m.min(w, h) * .49 / rad;
+    V view(V q) {
+      final p = q - ce;
+      final x1 = p.x * cy + p.z * sy, z1 = -p.x * sy + p.z * cy;
+      return V(x1, p.y * cp - z1 * sp, p.y * sp + z1 * cp);
     }
 
-    final base = dark ? const Color(0xFF5F6D86) : const Color(0xFFA5B0C2);
-    final floor = dark ? const Color(0xFF1C2330) : const Color(0xFFE1E6EE);
-    final path = Path();
+    Offset proj(V q) {
+      final f = d / (d + q.z);
+      return Offset(w / 2 + q.x * sc * f, h / 2 - q.y * sc * f);
+    }
+
+    final floor = Path();
     for (var i = 0; i < 24; i++) {
       final a = i / 24 * 6.2832;
-      final q = pj([ce[0] + m.cos(a) * rad * 1.3, 0, ce[2] + m.sin(a) * rad * 1.3]);
-      i == 0 ? path.moveTo(q[0], q[1]) : path.lineTo(q[0], q[1]);
+      final q = proj(view(V(ce.x + m.cos(a) * rad * .9, 0, ce.z + m.sin(a) * rad * .9)));
+      i == 0 ? floor.moveTo(q.dx, q.dy) : floor.lineTo(q.dx, q.dy);
     }
-    cv.drawPath(path, Paint()..color = floor);
-    final L = <_L>[for (final s in fr.segs) _L(pj(s.a), pj(s.b), s.r, s.tags)];
-    if (bench && fr.lying) {
-      final tor = fr.segs.firstWhere((s) => s.tags.contains('back'));
-      final by = m.min(tor.a[1], tor.b[1]) - .18;
-      final zs = <double>[];
-      for (final s in fr.segs.where((s) => s.tags.contains('abs') || s.tags.contains('back'))) {
-        zs..add(s.a[2])..add(s.b[2]);
+    cv.drawPath(floor, Paint()..color = dark ? const Color(0xFF1C2330) : const Color(0xFFE1E6EE));
+
+    final vv = [for (final q in msh.v) view(q)];
+    final pp = [for (final q in vv) proj(q)];
+    final order = List<int>.generate(msh.t.length, (i) => i);
+    final depth = [for (final t in msh.t) vv[t.a].z + vv[t.b].z + vv[t.c].z];
+    order.sort((a, b) => depth[b].compareTo(depth[a]));
+
+    final light = const V(-.4, .7, -.6).unit;
+    final pulse = .88 + .12 * m.sin(DateTime.now().millisecondsSinceEpoch / 180);
+    final all = pri.contains('full') || pri.contains('fullbody');
+    final base = dark ? const Color(0xFF969CAC) : const Color(0xFFA5ADBE);
+    final pos = <Offset>[], col = <Color>[];
+    for (final i in order) {
+      final t = msh.t[i];
+      var n = (vv[t.b] - vv[t.a]).cross(vv[t.c] - vv[t.a]).unit;
+      if (n.z > 0) n = n * -1;
+      var k = .45 + .55 * m.max(0.0, n.dot(light));
+      var c = base;
+      if (t.tag == 'eq') {
+        c = dark ? const Color(0xFFE4E2DC) : const Color(0xFF3A3F48);
+      } else if (t.tag == 'bench' || t.tag == 'cable') {
+        c = dark ? const Color(0xFF5F5F6C) : const Color(0xFF8A909C);
+      } else if (pri.contains(t.tag) || all) {
+        c = const Color(0xFFFF4D6D);
+        k *= pulse;
+      } else if (sec.contains(t.tag)) {
+        c = const Color(0xFFFFB020);
       }
-      var zmin = zs.first, zmax = zs.first;
-      for (final z in zs) {
-        if (z < zmin) zmin = z;
-        if (z > zmax) zmax = z;
-      }
-      final z0 = zmin - .25, z1 = zmax + .1;
-      L.add(_L(pj([0, by, z0]), pj([0, by, z1]), .07, ['bench']));
+      final shade = Color.fromARGB(255, (c.red * k).round(), (c.green * k).round(), (c.blue * k).round());
+      pos..add(pp[t.a])..add(pp[t.b])..add(pp[t.c]);
+      col..add(shade)..add(shade)..add(shade);
     }
-    L.sort((p, q) => (q.a[2] + q.b[2]).compareTo(p.a[2] + p.b[2]));
-    final pulse = .78 + .22 * m.sin(DateTime.now().millisecondsSinceEpoch / 180);
-    for (final s in L) {
-      var col = s.tags.isNotEmpty && s.tags[0] == 'bench'
-          ? (dark ? const Color(0xFF3A4254) : const Color(0xFFC3CBD8))
-          : base;
-      var al = 1.0;
-      final isP = pri.contains('full') || pri.contains('fullbody') || s.tags.any((x) => pri.contains(x));
-      final isS = !isP && s.tags.any((x) => sec.contains(x));
-      if (isP) {
-        col = const Color(0xFFFF4D6D);
-        al = pulse;
-      } else if (isS) {
-        col = const Color(0xFFFFB020);
-        al = .9;
-      }
-      final p = Paint()
-        ..color = col.withOpacity(al)
-        ..strokeWidth = m.max(2.0, s.r * 2 * (s.a[3] + s.b[3]) / 2)
-        ..strokeCap = StrokeCap.round
-        ..style = PaintingStyle.stroke;
-      cv.drawLine(Offset(s.a[0], s.a[1]), Offset(s.b[0], s.b[1]), p);
-    }
+    cv.drawVertices(ui.Vertices(ui.VertexMode.triangles, pos, colors: col), BlendMode.dst, Paint());
   }
 
   @override

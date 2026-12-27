@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
@@ -83,18 +84,99 @@ Future<Book?> findBook(String q) async {
   return best;
 }
 
-Future<List<Source>> searchWeb(String q) async {
-  if (searchUrl.isEmpty) throw Exception('no search url');
+const _blocked = ['reddit.com', 'quora.com', 'pinterest.com', 'tiktok.com', 'facebook.com', 'instagram.com', 'youtube.com', 'x.com', 'twitter.com'];
+const _trusted = ['nhs.uk', 'mayoclinic.org', 'acsm.org', 'nsca.com', 'clevelandclinic.org', 'examine.com'];
+const _official = ['who.int', 'nih.gov', 'cochranelibrary.com', 'cochrane.org', 'bmj.com', 'thelancet.com', 'springer.com', 'frontiersin.org'];
+
+/// جودة المصدر من اسم الموقع: 3 رسمي أو بحثي، 2 جهة معروفة، 1 عام، 0 مستبعد.
+int sourceTier(String url) {
+  final h = Uri.tryParse(url)?.host.toLowerCase() ?? '';
+  bool on(List<String> l) => l.any((d) => h == d || h.endsWith('.$d'));
+  if (h.isEmpty || on(_blocked)) return 0;
+  if (on(_official) || h.endsWith('.gov') || h.endsWith('.edu') || h.contains('.gov.') || h.contains('.edu.') || h.contains('.ac.')) return 3;
+  return on(_trusted) ? 2 : 1;
+}
+
+String tierName(int t) => t == 3 ? 'رسمي أو بحثي' : (t == 2 ? 'جهة معروفة' : 'موقع عام');
+
+enum SearchState { ok, empty, offline, failed, notSet }
+
+Future<({SearchState state, List<Source> sources})> searchWeb(String q, {http.Client? client, String url = searchUrl}) async {
+  const none = <Source>[];
+  if (url.isEmpty) return (state: SearchState.notSet, sources: none);
   final key = 'w:${normAr(q)}';
-  if (_cache[key] != null) return _cache[key] as List<Source>;
-  final r = await http.post(Uri.parse(searchUrl), headers: {'content-type': 'application/json'}, body: jsonEncode({'q': q})).timeout(const Duration(seconds: 10));
-  if (r.statusCode != 200) throw Exception('search ${r.statusCode}');
-  final out = [
-    for (final x in (jsonDecode(utf8.decode(r.bodyBytes))['results'] as List))
-      if ('${x['url']}'.startsWith('https://') && '${x['content']}'.length > 80) Source('${x['title']}', '${x['url']}', '${x['content']}')
-  ].take(3).toList();
-  if (out.isNotEmpty) _cache[key] = out;
-  return out;
+  if (_cache[key] != null) return (state: SearchState.ok, sources: _cache[key] as List<Source>);
+  final c = client ?? http.Client();
+  try {
+    final r = await c.post(Uri.parse(url), headers: {'content-type': 'application/json'}, body: jsonEncode({'q': q})).timeout(const Duration(seconds: 10));
+    if (r.statusCode != 200) return (state: SearchState.failed, sources: none);
+    final all = [
+      for (final x in (jsonDecode(utf8.decode(r.bodyBytes))['results'] as List))
+        if ('${x['url']}'.startsWith('https://') && '${x['content']}'.length > 80 && sourceTier('${x['url']}') > 0) Source('${x['title']}', '${x['url']}', '${x['content']}')
+    ];
+    // ترتيب ثابت: الأعلى جودة الأول، ومع التساوي ترتيب محرك البحث
+    final out = [for (var t = 3; t > 0; t--) ...all.where((s) => sourceTier(s.url) == t)].take(3).toList();
+    if (out.isEmpty) return (state: SearchState.empty, sources: none);
+    _cache[key] = out;
+    return (state: SearchState.ok, sources: out);
+  } on http.ClientException {
+    return (state: SearchState.offline, sources: none);
+  } on TimeoutException {
+    return (state: SearchState.failed, sources: none);
+  } catch (_) {
+    return (state: SearchState.failed, sources: none);
+  } finally {
+    if (client == null) c.close();
+  }
+}
+
+String _digits(String s) {
+  const ar = '٠١٢٣٤٥٦٧٨٩';
+  for (var i = 0; i < 10; i++) {
+    s = s.replaceAll(ar[i], '$i');
+  }
+  return s.replaceAll('٫', '.');
+}
+
+/// فحص محدود: أرقام في الإجابة مش موجودة في أي مصدر، أو إجابة من غير استشهاد.
+/// ما بيتأكدش من المعنى.
+String supportWarning(String answer, List<Source> src) {
+  if (src.isEmpty || answer.isEmpty) return '';
+  final numRe = RegExp(r'\d+(?:\.\d+)?');
+  final known = {for (final s in src) ...numRe.allMatches(_digits('${s.title} ${s.text}')).map((m) => m[0]!)};
+  final body = _digits(answer.replaceAll(RegExp(r'\[\d+\]'), ''));
+  final missing = numRe.allMatches(body).map((m) => m[0]!).where((n) => n.length > 1 && !known.contains(n)).toSet();
+  if (missing.isNotEmpty) return 'تنبيه: الأرقام دي مش موجودة في المصادر: ${missing.join('، ')}.';
+  if (!RegExp(r'\[\d+\]').hasMatch(answer)) return 'تنبيه: الإجابة مش مربوطة بمصدر محدد، راجع المصادر.';
+  return '';
+}
+
+// الكروت بتتحفظ جوه نص الرسالة نفسه، من غير تغيير في قاعدة البيانات.
+const _mark = '\u0001';
+
+String encodeMsg(String text, List<Source> src, Book? book) {
+  if (src.isEmpty && book == null) return text;
+  return '$text$_mark${jsonEncode({
+        's': [for (final s in src) [s.title, s.url]],
+        if (book != null) 'b': [book.title, book.author, book.url, book.about.length > 300 ? book.about.substring(0, 300) : book.about],
+      })}';
+}
+
+({String text, List<Source> sources, Book? book}) decodeMsg(String raw) {
+  final i = raw.indexOf(_mark);
+  if (i < 0) return (text: raw, sources: const <Source>[], book: null);
+  final text = raw.substring(0, i);
+  try {
+    final m = jsonDecode(raw.substring(i + 1)) as Map;
+    final b = m['b'] as List?;
+    return (
+      text: text,
+      sources: [for (final s in m['s'] as List) Source('${s[0]}', '${s[1]}', '')],
+      book: b == null ? null : Book('${b[0]}', '${b[1]}', '${b[2]}', '${b[3]}'),
+    );
+  } catch (_) {
+    return (text: text, sources: const <Source>[], book: null);
+  }
 }
 
 Future<T?> timed<T>(String name, Future<T> Function() f) async {

@@ -3,6 +3,8 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'store.dart' show store;
+import 'profile.dart' show ProfileAvatar, ProfileSections;
 
 const _purple = Color(0xFF9B6DFF);
 
@@ -155,18 +157,15 @@ class AccountPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext c) => Scaffold(
-      appBar: AppBar(title: const Text('الحساب')),
+      appBar: AppBar(title: const Text('الملف الشخصي')),
       body: ListenableBuilder(
-          listenable: auth,
+          listenable: Listenable.merge([auth, store]),
           builder: (ctx, _) {
             final u = auth.user;
             return ListView(padding: const EdgeInsets.all(20), children: [
+              Center(child: ProfileAvatar(googleUrl: u?.photoURL)),
               ListTile(
                   contentPadding: EdgeInsets.zero,
-                  leading: CircleAvatar(
-                      foregroundImage: u?.photoURL == null ? null : NetworkImage(u!.photoURL!),
-                      onForegroundImageError: u?.photoURL == null ? null : (_, __) {},
-                      child: const Icon(Icons.person)),
                   title: Text(u?.displayName ?? 'ضيف'),
                   subtitle: Text(u?.email ?? 'مش مسجّل دخول')),
               const SizedBox(height: 8),
@@ -175,7 +174,9 @@ class AccountPage extends StatelessWidget {
               if (u == null) _googleButton(ctx) else ...[
                 OutlinedButton(onPressed: () => _run(ctx, auth.signOut), child: const Text('تسجيل الخروج')),
                 TextButton(onPressed: () => _delete(ctx), child: const Text('حذف الحساب', style: TextStyle(color: Colors.redAccent)))
-              ]
+              ],
+              const SizedBox(height: 12),
+              const ProfileSections()
             ]);
           }));
 }

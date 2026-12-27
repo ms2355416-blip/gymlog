@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'data.dart';
+import 'profile.dart' show restPref;
 import 'search.dart';
 import 'store.dart';
 import 'ui.dart';
@@ -167,12 +168,19 @@ class HomePage extends StatefulWidget {
 
 class _HS extends State<HomePage> {
   final ex = TextEditingController(), w = TextEditingController(), r = TextEditingController();
-  String rs = '90';
+  String rs = '$restPref';
+  int _restPref = restPref;
   Timer? tm;
   DateTime end = DateTime.now();
   int left = 0;
 
   void sync() {
+    // لو الراحة الافتراضية اتغيرت من الإعدادات
+    if (_restPref != restPref) {
+      _restPref = restPref;
+      rs = '$_restPref';
+      if (mounted) setState(() {});
+    }
     if (ex.text != store.curEx) ex.text = store.curEx;
   }
 

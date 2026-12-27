@@ -1,11 +1,15 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'adapt.dart';
 import 'data.dart';
 import 'foodsearch.dart' show toNum;
 import 'history2.dart';
 import 'notify.dart';
 import 'program.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
+import 'ai/model_manager.dart';
+import 'profile.dart' show keepAwakePref, restPref;
 import 'store.dart';
 import 'strength.dart' show e1rm;
 import 'ui.dart';
@@ -188,11 +192,13 @@ class _LS extends State<LivePage> {
   @override
   void initState() {
     super.initState();
+    if (keepAwakePref) WakelockPlus.enable();
     _t = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
   }
 
   @override
   void dispose() {
+    if (keepAwakePref && !modelManager.busy) WakelockPlus.disable();
     _t?.cancel();
     store.flush();
     super.dispose();
@@ -465,22 +471,66 @@ class _LS extends State<LivePage> {
                                   subtitle: Text('${eqName[l[i].eq] ?? l[i].eq}${l[i].eq == cur.eq ? ' (نفس الجهاز)' : ' (بدل ${eqName[cur.eq] ?? cur.eq})'}', style: TextStyle(color: ctx.mu, fontSize: 12.5)))))
                     ]))));
     if (pick == null) return;
+    _swapTo(ex, pick.n);
+  }
+
+  void _swapTo(Map ex, String name) {
+    final l = L;
+    if (l == null) return;
+    final exs = l['ex'] as List;
+    final list = exs.cast<Map>().toList();
+    final ei = list.indexOf(ex);
+    if (ei < 0) return;
     setState(() {
-      ex['orig'] ??= ex['n'];
-      ex['n'] = pick.n;
-      final last = lastSets(pick.n);
-      var i = 0;
-      for (final s in (ex['sets'] as List).cast<Map>()) {
-        if (s['done'] != true) {
-          final ns = newSet(last, i);
-          s['w'] = ns['w'];
-          s['r'] = ns['r'];
-          s['rev'] = num0(s['rev']).toInt() + 1;
-        }
-        i++;
+      final i = swapExercise(list, ei, name, lastSets(name), factor: l['cbf'] == null ? 1 : num0(l['cbf']));
+      l['ex'] = list;
+      l['cur'] = i;
+      _noteOpen.clear();
+    });
+    _save();
+  }
+
+  Future<void> _busy(List<Map> exs, int ei) async {
+    final ex = exs[ei];
+    final cur = BY['${ex['n']}'];
+    if (cur == null) {
+      _snack('التمرين ده مش في المكتبة، ما فيش بدائل مقترحة');
+      return;
+    }
+    final canPostpone = ei + 1 < exs.length && _pending(ex);
+    final r = await showBusySheet(context, cur, {for (final x in exs) '${x['n']}'}, canPostpone);
+    final l = L;
+    if (r == null || !mounted || l == null) return;
+    if (r == 'all') {
+      await _substitute(ex);
+    } else if (r == 'end') {
+      setState(() {
+        final list = (l['ex'] as List).cast<Map>().toList();
+        moveToEnd(list, ei);
+        l['ex'] = list;
+        _noteOpen.clear();
+      });
+      _save();
+    } else {
+      _swapTo(ex, r);
+    }
+  }
+
+  Future<void> _adapt() async {
+    final l = L;
+    if (l == null) return;
+    final msg = await showAdaptSheet(context, l);
+    if (msg == null || !mounted) return;
+    setState(() {
+      final exs = (l['ex'] as List).cast<Map>();
+      final cur = num0(l['cur']).toInt().clamp(0, exs.length - 1).toInt();
+      if (!_pending(exs[cur])) {
+        final j = exs.indexWhere(_pending);
+        if (j >= 0) l['cur'] = j;
       }
     });
     _save();
+    if (msg.isNotEmpty) _snack(msg);
   }
 
   Future<void> _addTemp(List<Map> exs) async {
@@ -491,7 +541,7 @@ class _LS extends State<LivePage> {
       exs.add({
         'n': e.n,
         'note': '',
-        'rest': 90,
+        'rest': restPref,
         'reps': '',
         'ss': false,
         'skipped': false,
@@ -631,6 +681,8 @@ class _LS extends State<LivePage> {
                   })),
           Expanded(
               child: ListView(padding: const EdgeInsets.fromLTRB(12, 4, 12, 16), children: [
+            btn(c, 'ظبّط التمرين على يومك', _adapt, ghost: true, i: Icons.tune),
+            gap(8),
             // بطاقة التمرين الحالي
             Container(
                 padding: const EdgeInsets.all(14),
@@ -693,7 +745,7 @@ class _LS extends State<LivePage> {
             gap(8),
             Wrap(spacing: 8, runSpacing: 0, children: [
               TextButton.icon(onPressed: () => _skipEx(exs, cur), icon: Icon(ex['skipped'] == true ? Icons.undo : Icons.skip_next, size: 18), label: Text(ex['skipped'] == true ? 'استعادة التمرين' : 'تخطي التمرين')),
-              TextButton.icon(onPressed: () => _substitute(ex), icon: const Icon(Icons.swap_horiz, size: 18), label: const Text('بديل')),
+              TextButton.icon(onPressed: () => _busy(exs, cur), icon: const Icon(Icons.swap_horiz, size: 18), label: const Text('الجهاز مشغول / بديل')),
               TextButton.icon(
                   onPressed: () {
                     setState(() {

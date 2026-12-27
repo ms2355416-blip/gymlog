@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'anat.dart';
+import 'anim.dart';
+import 'anim_map.dart';
 import 'data.dart';
 import 'names.dart';
 import 'search.dart';
@@ -96,7 +98,7 @@ class ExSheet extends StatefulWidget {
 }
 
 class _XS extends State<ExSheet> {
-  bool real = false;
+  late bool real = kExerciseAnim.containsKey(widget.e.n); // الفيديو المحلي يظهر الأول لو موجود
 
   Widget info(BuildContext c, String l, String v) => Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
@@ -170,7 +172,7 @@ class _XS extends State<ExSheet> {
             Text('تمارين الفك للتحكم والراحة بس: مش بتغيّر شكل عظم الفك ولا بتشيل دهون تحت الذقن. اعملها بخفة، ووقّف لو فيه ألم أو طقطقة أو قفلة في الفك واسأل دكتور أسنان.', style: TextStyle(color: c.tx, height: 1.6))
           else ...[
             segCtl(c, ['مجسم 3D', 'أنيميشن حقيقي'], real ? 1 : 0, (i) => setState(() => real = i == 1)),
-            if (real) WxGif(e.en) else Viewer(e.pt, [e.pri], e.sec),
+            if (real) kExerciseAnim[e.n] != null ? LocalAnim(kExerciseAnim[e.n]!, key: ValueKey(e.n)) : WxGif(e.en) else Viewer(e.pt, [e.pri], e.sec, eq: e.eq, name: e.n),
           ],
           if (e.cat == 'tendon')
             Padding(padding: const EdgeInsets.only(top: 8), child: Text('الأوتار بتتقوى ببطء: ابدأ خفيف وزوّد بالتدريج. لو عندك إصابة أو ألم مستمر أو بيزيد تاني يوم، ارجع لدكتور أو أخصائي علاج طبيعي.', style: TextStyle(color: c.tx, height: 1.6))),

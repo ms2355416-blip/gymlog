@@ -17,6 +17,7 @@ import 'store.dart';
 import 'ui.dart';
 import 'work.dart';
 import 'auth.dart';
+import 'profile.dart' show textScalePref;
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -112,7 +113,12 @@ class _AppS extends State<App> with WidgetsBindingObserver {
           theme: _th(Brightness.light),
           darkTheme: _th(Brightness.dark),
           themeMode: store.themeIdx == 1 ? ThemeMode.dark : store.themeIdx == 2 ? ThemeMode.light : ThemeMode.system,
-          builder: (ctx2, ch) => Directionality(textDirection: TextDirection.rtl, child: ch!),
+          builder: (ctx2, ch) {
+            final page = Directionality(textDirection: TextDirection.rtl, child: ch!);
+            if (textScalePref == 1.0) return page;
+            final mq = MediaQuery.of(ctx2);
+            return MediaQuery(data: mq.copyWith(textScaler: TextScaler.linear(mq.textScaler.scale(14) / 14 * textScalePref)), child: page);
+          },
           home: FutureBuilder<void>(
               future: boot,
               builder: (ctx3, snap) => AnimatedSwitcher(

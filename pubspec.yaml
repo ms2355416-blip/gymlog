@@ -1,7 +1,7 @@
 name: gymlog
 description: Gym Log
 publish_to: 'none'
-version: 2.1.0+12
+version: 2.5.0+16
 environment:
   sdk: '>=3.10.7 <4.0.0'
 dependencies:
@@ -23,6 +23,7 @@ dependencies:
   ffi: ^2.1.0
   package_info_plus: '>=8.0.0 <11.0.0'
   wakelock_plus: ^1.2.0
+  video_player: ^2.9.2
   firebase_core: ^4.0.0
   firebase_auth: ^6.0.0
   google_sign_in: ^7.0.0
@@ -75,6 +76,7 @@ flutter:
           weight: 700
   assets:
     - assets/kb/
+    - assets/anim/
     - assets/logo.png
 flutter_launcher_icons:
   android: true
