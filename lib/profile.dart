@@ -188,7 +188,7 @@ Widget prefSettings(BuildContext c) {
     ]),
     label('حجم الخط'),
     chipsWrap([
-      for (final x in const {1.0: 'عادي', 1.1: 'كبير', 1.2: 'أكبر'}.entries) pill(c, x.value, textScalePref == x.key, () => set('textScale', x.key))
+      for (final x in {1.0: 'عادي', 1.1: 'كبير', 1.2: 'أكبر'}.entries) pill(c, x.value, textScalePref == x.key, () => set('textScale', x.key))
     ]),
     label('الشاشة أثناء التمرين المباشر'),
     chipsWrap([
